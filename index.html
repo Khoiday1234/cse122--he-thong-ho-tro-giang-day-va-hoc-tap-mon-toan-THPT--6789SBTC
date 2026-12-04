@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="EduMath LMS — nền tảng học toán trực tuyến cho học sinh, giáo viên và quản trị viên: bài học, trắc nghiệm, sơ đồ và mô phỏng từng bước." />
   <title>EduMath LMS — Nền tảng học Toán trực tuyến</title>
+  <link rel="stylesheet" href="css/reset.css" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/responsive.css" />
+  <script src="js/api.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body data-root="root">
   <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 
   <header class="site-header">
@@ -24,11 +26,19 @@
 
       <nav id="primary-nav" class="primary-nav" aria-label="Điều hướng chính">
         <ul class="nav-list">
-          <li><a class="nav-link is-active" href="index.html" aria-current="page">Trang chủ</a></li>
+          <li><a class="nav-link" href="index.html">Trang chủ</a></li>
           <li><a class="nav-link" href="pages/lessons.html">Bài học</a></li>
           <li><a class="nav-link" href="pages/quiz.html">Trắc nghiệm</a></li>
           <li><a class="nav-link" href="index.html#features">Tính năng</a></li>
-          <li class="nav-cta"><a class="btn btn--ghost btn--sm" href="pages/login.html">Đăng nhập</a></li>
+          <li><a class="nav-link" data-role="student" href="pages/dashboard.html">Tiến độ học tập</a></li>
+          <li><a class="nav-link" data-role="teacher" href="pages/teacher.html">Bảng giảng dạy</a></li>
+          <li><a class="nav-link" data-role="admin" href="pages/admin.html">Quản trị</a></li>
+          <li class="nav-cta" id="nav-auth">
+            <a class="btn btn--ghost btn--sm" href="pages/login.html">Đăng nhập</a>
+          </li>
+          <li class="nav-cta" data-role="student,teacher,admin">
+            <button type="button" class="btn btn--ghost btn--sm" data-logout>Đăng xuất</button>
+          </li>
         </ul>
       </nav>
 
@@ -147,7 +157,7 @@
               <li>Làm quiz, xem lại câu sai</li>
               <li>Theo dõi tiến độ học tập</li>
             </ul>
-            <a class="card__link" href="pages/login.html">Đăng nhập học sinh →</a>
+            <a class="card__link" href="pages/dashboard.html">Mở bảng tiến độ học sinh →</a>
           </article>
           <article class="card card--role">
             <span class="badge">Giáo viên</span>
@@ -157,7 +167,7 @@
               <li>Giao quiz cho từng lớp</li>
               <li>Xem bảng điểm và tỉ lệ hoàn thành</li>
             </ul>
-            <a class="card__link" href="pages/login.html">Đăng nhập giáo viên →</a>
+            <a class="card__link" href="pages/teacher.html">Mở bảng giảng dạy →</a>
           </article>
           <article class="card card--role">
             <span class="badge">Quản trị</span>
@@ -167,7 +177,7 @@
               <li>Duyệt nội dung giáo viên gửi</li>
               <li>Xem thống kê toàn hệ thống</li>
             </ul>
-            <a class="card__link" href="pages/login.html">Đăng nhập quản trị →</a>
+            <a class="card__link" href="pages/admin.html">Mở trang quản trị →</a>
           </article>
         </div>
       </div>

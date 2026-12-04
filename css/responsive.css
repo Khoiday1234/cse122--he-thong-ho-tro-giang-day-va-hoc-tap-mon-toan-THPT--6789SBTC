@@ -1,6 +1,6 @@
 /* ============================================================
    LMS Toán — Responsive
-   Mobile-first overrides cho css/style.css
+   Override cho css/style.css
    Breakpoint: 1024px / 860px / 640px / 420px
    ============================================================ */
 
@@ -25,9 +25,22 @@
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Trang đăng nhập / đăng ký: bỏ cột phụ */
+  .auth-split {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-aside {
+    order: -1;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
 }
 
-/* ---------- Mobile nav + single column ---------- */
+/* ---------- Mobile nav + một cột ---------- */
 @media (max-width: 860px) {
   :root {
     --header-height: 60px;
@@ -75,6 +88,12 @@
     margin-top: var(--space-2);
   }
 
+  .nav-cta .btn,
+  .nav-cta .user-chip {
+    width: 100%;
+    justify-content: center;
+  }
+
   .hero__inner {
     grid-template-columns: 1fr;
   }
@@ -82,12 +101,28 @@
   .hero__panel {
     order: -1;
   }
+
+  .quiz__bar {
+    top: var(--header-height);
+  }
+
+  .modal {
+    align-items: end;
+  }
+
+  .modal__dialog {
+    width: 100%;
+  }
 }
 
 /* ---------- Phone ---------- */
 @media (max-width: 640px) {
   .section {
     padding-block: var(--space-7);
+  }
+
+  .page {
+    padding-block: var(--space-5);
   }
 
   h1 {
@@ -127,6 +162,45 @@
   .footer-grid {
     gap: var(--space-5);
   }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar__result {
+    margin-left: 0;
+  }
+
+  .auth-card {
+    padding: var(--space-5);
+  }
+
+  .tabs {
+    gap: 0;
+  }
+
+  .tab {
+    flex: 1 1 auto;
+    padding: var(--space-3) var(--space-2);
+    text-align: center;
+    font-size: var(--text-xs);
+  }
+
+  .question,
+  .card,
+  .flipcard {
+    padding: var(--space-4);
+  }
+
+  .toast-stack {
+    left: var(--space-4);
+    right: var(--space-4);
+  }
+
+  .toast {
+    max-width: none;
+  }
 }
 
 /* ---------- Small phone ---------- */
@@ -151,6 +225,19 @@
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .quiz__bar {
+    position: static;
+  }
+
+  .timer {
+    margin-left: 0;
+  }
+
+  .pagination .page-btn {
+    min-width: 36px;
+    height: 36px;
+  }
 }
 
 /* ---------- Print ---------- */
@@ -158,7 +245,11 @@
   .site-header,
   .site-footer,
   .cta,
-  .hero__actions {
+  .hero__actions,
+  .toolbar,
+  .quiz__bar,
+  .modal,
+  .toast-stack {
     display: none;
   }
 

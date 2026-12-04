@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Đăng ký tài khoản học sinh EduMath LMS — chọn lớp 10, 11 hoặc 12 để bắt đầu học Toán theo từng bước." />
+  <title>Đăng ký — EduMath LMS</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="../js/api.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+</head>
+<body data-page="register">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">∑</span>
+        <span class="brand__text">
+          EduMath
+          <small>Nền tảng học Toán</small>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Trang chủ</a></li>
+          <li><a class="nav-link" href="lessons.html">Bài học</a></li>
+          <li><a class="nav-link" href="quiz.html">Trắc nghiệm</a></li>
+          <li><a class="nav-link" href="../index.html#features">Tính năng</a></li>
+          <li><a class="nav-link" data-role="student" href="dashboard.html">Tiến độ học tập</a></li>
+          <li><a class="nav-link" data-role="teacher" href="teacher.html">Bảng giảng dạy</a></li>
+          <li><a class="nav-link" data-role="admin" href="admin.html">Quản trị</a></li>
+          <li class="nav-cta" id="nav-auth">
+            <a class="btn btn--ghost btn--sm" href="login.html">Đăng nhập</a>
+          </li>
+          <li class="nav-cta" data-role="student,teacher,admin">
+            <button type="button" class="btn btn--ghost btn--sm" data-logout>Đăng xuất</button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Chuyển sang giao diện tối" aria-pressed="false">
+          <span class="theme-toggle__icon--light" aria-hidden="true">🌙</span>
+          <span class="theme-toggle__icon--dark" aria-hidden="true">☀️</span>
+        </button>
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page" aria-labelledby="register-title">
+      <div class="container container--narrow">
+        <nav class="breadcrumb" aria-label="Đường dẫn">
+          <a href="../index.html">Trang chủ</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Đăng ký</span>
+        </nav>
+
+        <div id="state-loading">
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--line"></div>
+          <div class="skeleton skeleton--line"></div>
+        </div>
+
+        <div id="state-error" class="alert alert--error" hidden>
+          <span aria-hidden="true">⚠️</span>
+          <p>Không tải được dữ liệu. Kiểm tra lại server hoặc bấm thử lại.</p>
+          <button type="button" class="btn btn--ghost btn--sm" data-retry>Thử lại</button>
+        </div>
+
+        <div id="state-empty" class="empty-state" hidden>
+          <p class="empty-state__icon" aria-hidden="true">📭</p>
+          <h3>Chưa có dữ liệu</h3>
+          <p>Đổi từ khoá hoặc bỏ bớt bộ lọc.</p>
+        </div>
+
+        <div id="state-success" hidden>
+          <div class="auth-split split">
+            <div class="auth-card">
+              <h1 id="register-title">Tạo tài khoản học sinh</h1>
+
+              <div id="register-alert" class="alert alert--error" hidden>
+                <span aria-hidden="true">⚠️</span>
+                <p id="register-alert-text"></p>
+              </div>
+
+              <form id="register-form" class="form" novalidate>
+                <div class="field">
+                  <label class="field__label" for="reg-name">Họ và tên <span aria-hidden="true">*</span></label>
+                  <input
+                    class="input"
+                    id="reg-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Nguyễn Văn An"
+                    required
+                    aria-required="true"
+                    aria-invalid="false"
+                    aria-describedby="reg-name-error"
+                  />
+                  <p class="field__error" id="reg-name-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="reg-email">Email <span aria-hidden="true">*</span></label>
+                  <input
+                    class="input"
+                    id="reg-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="ban@truong.edu.vn"
+                    required
+                    aria-required="true"
+                    aria-invalid="false"
+                    aria-describedby="reg-email-error"
+                  />
+                  <p class="field__error" id="reg-email-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="reg-grade">Lớp đang học <span aria-hidden="true">*</span></label>
+                  <select
+                    class="select"
+                    id="reg-grade"
+                    name="grade"
+                    autocomplete="on"
+                    required
+                    aria-required="true"
+                    aria-invalid="false"
+                    aria-describedby="reg-grade-error"
+                  >
+                    <option value="">— Chọn lớp —</option>
+                    <option value="10">Lớp 10</option>
+                    <option value="11">Lớp 11</option>
+                    <option value="12">Lớp 12</option>
+                  </select>
+                  <p class="field__error" id="reg-grade-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="reg-password">Mật khẩu <span aria-hidden="true">*</span></label>
+                  <div class="row">
+                    <input
+                      class="input"
+                      id="reg-password"
+                      name="password"
+                      type="password"
+                      autocomplete="new-password"
+                      placeholder="Ít nhất 8 ký tự, có chữ số"
+                      required
+                      aria-required="true"
+                      aria-invalid="false"
+                      aria-describedby="reg-password-hint reg-password-error"
+                    />
+                    <button type="button" id="reg-pw-toggle" class="icon-btn" aria-label="Hiện mật khẩu" aria-pressed="false">
+                      <span aria-hidden="true">👁️</span>
+                    </button>
+                  </div>
+                  <div class="pw-strength" role="img" aria-label="Thanh đo độ mạnh mật khẩu">
+                    <div id="reg-pw-bar" class="pw-strength__bar"></div>
+                  </div>
+                  <p class="field__hint" id="reg-password-hint">Độ mạnh: chưa nhập. Mật khẩu cần tối thiểu 8 ký tự và có ít nhất 1 chữ số.</p>
+                  <p class="field__error" id="reg-password-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="reg-password2">Nhập lại mật khẩu <span aria-hidden="true">*</span></label>
+                  <input
+                    class="input"
+                    id="reg-password2"
+                    name="passwordConfirm"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="Gõ lại mật khẩu một lần nữa"
+                    required
+                    aria-required="true"
+                    aria-invalid="false"
+                    aria-describedby="reg-password2-error"
+                  />
+                  <p class="field__error" id="reg-password2-error" role="alert"></p>
+                </div>
+
+                <div class="field field--check">
+                  <input
+                    id="reg-terms"
+                    name="terms"
+                    type="checkbox"
+                    autocomplete="off"
+                    required
+                    aria-required="true"
+                    aria-invalid="false"
+                    aria-describedby="reg-terms-error"
+                  />
+                  <label class="field__label" for="reg-terms">Tôi đồng ý với điều khoản sử dụng và quy chế của lớp <span aria-hidden="true">*</span></label>
+                  <p class="field__error" id="reg-terms-error" role="alert"></p>
+                </div>
+
+                <div class="form__foot">
+                  <button type="submit" id="register-submit" class="btn btn--primary btn--block">Đăng ký</button>
+                  <p>Đã có tài khoản? <a class="card__link" href="login.html">Đăng nhập</a></p>
+                </div>
+              </form>
+            </div>
+
+            <aside class="auth-aside" aria-labelledby="register-why-title">
+              <h2 id="register-why-title">Vì sao nên có tài khoản?</h2>
+              <ul class="stack">
+                <li>Lưu tiến độ học tập và kết quả từng bài quiz.</li>
+                <li>Nhận bài giao từ giáo viên đúng lớp của bạn.</li>
+                <li>Xem lại lời giải từng bước và sơ đồ hàm số bất cứ lúc nào.</li>
+              </ul>
+              <p>Tài khoản đăng ký từ trang này thuộc vai trò <strong>Học sinh</strong>. Giáo viên và quản trị viên được cấp tài khoản riêng.</p>
+
+              <div class="demo-account">
+                <strong>Cần xem thử trước?</strong>
+                <p>Dùng tài khoản demo ở <a class="card__link" href="login.html">trang Đăng nhập</a>, mật khẩu <code>123456</code>.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section aria-labelledby="footer-about">
+          <h3 id="footer-about">EduMath LMS</h3>
+          <p>Đồ án học phần CSE122 — hệ thống quản lý học tập môn Toán phổ thông, xây dựng bằng HTML, CSS và JavaScript thuần.</p>
+        </section>
+        <nav aria-labelledby="footer-learn">
+          <h3 id="footer-learn">Học tập</h3>
+          <ul class="footer-list">
+            <li><a href="lessons.html">Danh sách bài học</a></li>
+            <li><a href="lesson-detail.html">Chi tiết bài học</a></li>
+            <li><a href="quiz.html">Trắc nghiệm</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-account">
+          <h3 id="footer-account">Tài khoản</h3>
+          <ul class="footer-list">
+            <li><a href="login.html">Đăng nhập</a></li>
+            <li><a href="register.html">Đăng ký</a></li>
+            <li><a href="login.html#quen-mat-khau">Quên mật khẩu</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-docs">
+          <h3 id="footer-docs">Tài liệu</h3>
+          <ul class="footer-list">
+            <li><a href="../README.md">Hướng dẫn chạy dự án</a></li>
+            <li><a href="../docs/ai-usage-report.md">Báo cáo sử dụng AI</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> EduMath LMS — Nhóm CSE122.</span>
+        <span>Đại học · Học kỳ I 2026–2027</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" role="status" aria-live="polite"></div>
+</body>
+</html>

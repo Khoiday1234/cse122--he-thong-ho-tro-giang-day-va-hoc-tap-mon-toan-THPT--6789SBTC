@@ -1,9 +1,43 @@
-// EduMath LMS — interactions dùng chung (menu responsive, dark mode, năm ở footer)
+// EduMath LMS — shell dùng chung: theme, menu responsive, điều hướng theo vai trò, toast
 (() => {
   "use strict";
 
   const THEME_KEY = "edumath-theme";
   const root = document.documentElement;
+  const LMS = (window.LMS = window.LMS || {});
+
+  // ---------- Helpers ----------
+  LMS.el = (tag, props = {}, children = []) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === "class") node.className = value;
+      else if (key === "text") node.textContent = value;
+      else if (key === "dataset") Object.assign(node.dataset, value);
+      else if (key.startsWith("on") && typeof value === "function")
+        node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? "" : String(value));
+    }
+    for (const child of [].concat(children)) {
+      if (child === null || child === undefined) continue;
+      node.append(typeof child === "object" ? child : document.createTextNode(String(child)));
+    }
+    return node;
+  };
+
+  LMS.fmtDate = (iso) =>
+    new Date(iso).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+  LMS.toast = (message, tone = "info") => {
+    let stack = document.querySelector(".toast-stack");
+    if (!stack) {
+      stack = LMS.el("div", { class: "toast-stack", role: "status", "aria-live": "polite" });
+      document.body.append(stack);
+    }
+    const node = LMS.el("p", { class: `toast${tone === "info" ? "" : ` toast--${tone}`}`, text: message });
+    stack.append(node);
+    setTimeout(() => node.remove(), 4200);
+  };
 
   // ---------- Dark mode ----------
   const themeToggle = document.getElementById("theme-toggle");
@@ -11,19 +45,16 @@
   const preferredTheme = () => {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === "light" || saved === "dark") return saved;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   };
 
   const applyTheme = (theme) => {
     root.dataset.theme = theme;
     if (!themeToggle) return;
-    const toDark = theme !== "dark";
     themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
     themeToggle.setAttribute(
       "aria-label",
-      toDark ? "Chuyển sang giao diện tối" : "Chuyển sang giao diện sáng"
+      theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"
     );
   };
 
@@ -50,7 +81,6 @@
     setMenu(navToggle.getAttribute("aria-expanded") !== "true")
   );
 
-  // Đóng menu sau khi chọn liên kết trên mobile
   nav?.addEventListener("click", (event) => {
     if (event.target.closest("a")) setMenu(false);
   });
@@ -63,7 +93,62 @@
     if (window.innerWidth > 860) setMenu(false);
   });
 
-  // ---------- Footer ----------
-  const year = document.getElementById("current-year");
-  if (year) year.textContent = String(new Date().getFullYear());
+  // ---------- Điều hướng theo phiên đăng nhập ----------
+  const markActiveLink = () => {
+    const here = location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      if (link.getAttribute("href")?.split("?")[0].endsWith(here)) {
+        link.classList.add("is-active");
+        link.setAttribute("aria-current", "page");
+      }
+    });
+  };
+
+  const renderAuthSlot = (session) => {
+    const slot = document.getElementById("nav-auth");
+    if (!slot) return;
+    const base = document.body.dataset.root === "root" ? "pages/" : "";
+    slot.textContent = "";
+    if (!session) {
+      slot.append(LMS.el("a", { class: "btn btn--ghost btn--sm", href: `${base}login.html`, text: "Đăng nhập" }));
+      return;
+    }
+    const initial = session.name.trim().charAt(0).toUpperCase() || "?";
+    slot.append(
+      LMS.el("a", { class: "user-chip", href: session.home }, [
+        LMS.el("span", { class: "avatar", "aria-hidden": "true", text: initial }),
+        LMS.el("span", { text: session.name.split(" ").pop() }),
+      ])
+    );
+  };
+
+  const applyRoleVisibility = (session) => {
+    const role = session?.role || "guest";
+    document.querySelectorAll("[data-role]").forEach((node) => {
+      const allowed = node.dataset.role.split(",").map((s) => s.trim());
+      node.hidden = !allowed.includes(role);
+    });
+  };
+
+  LMS.logout = () => {
+    if (window.LMSApi) LMSApi.clearSession();
+    localStorage.removeItem("edumath-session");
+    localStorage.removeItem("edumath-session-v1");
+    location.href = `${document.body.dataset.root === "root" ? "" : "../"}index.html`;
+  };
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    markActiveLink();
+    let session = null;
+    if (window.LMSApi) {
+      session = await LMSApi.currentSession();
+      const logoutBtns = document.querySelectorAll("[data-logout]");
+      logoutBtns.forEach((btn) => btn.addEventListener("click", LMS.logout));
+    }
+    applyRoleVisibility(session);
+    renderAuthSlot(session);
+
+    const year = document.getElementById("current-year");
+    if (year) year.textContent = String(new Date().getFullYear());
+  });
 })();

@@ -1,42 +1,45 @@
 # EduMath LMS
 
-Đồ án học phần **CSE122** — hệ thống quản lý học tập (LMS) môn Toán phổ thông, hỗ trợ ba vai trò: học sinh, giáo viên, quản trị.
+Đồ án học phần **CSE122** — hệ thống quản lý học tập môn Toán phổ thông (lớp 10, 11, 12) hỗ trợ ba vai trò: **học sinh**, **giáo viên**, **quản trị**.
 
-Chỉ dùng **HTML5 + CSS3 + JavaScript thuần (ES6+)**, không framework, build không cần bước trung gian.
+Chỉ dùng **HTML5 + CSS3 + JavaScript thuần (ES6+)**, không framework, không bước build. Dữ liệu giả lập lấy từ `data/db.json` rồi lưu vào `localStorage`.
 
 ---
 
 ## Chạy dự án
 
-Cách 1 — mở trực tiếp:
+Cách 1 — **Live Server (khuyến nghị, cần thiết cho các trang có dữ liệu)**:
 
 ```
-Mở index.html bằng trình duyệt
+VS Code → cài extension "Live Server" → chuột phải index.html → Open with Live Server
 ```
 
-Cách 2 — dùng Live Server (khuyên dùng, VS Code):
-
-```
-Install extension "Live Server" → chuột phải index.html → Open with Live Server
-```
-
-Cách 3 — dùng Node:
+Cách 2 — Node:
 
 ```bash
 npx serve .
 ```
 
-Cách 4 — bản một file để xem nhanh (double-click là chạy, không cần thư mục `css/`, `js/`):
-
-```
-Mở demo.html
-```
-
-`demo.html` được tổng hợp cơ học từ `index.html` + `css/style.css` + `css/responsive.css` + `js/main.js`. **Bản chuẩn để nộp và review vẫn là `index.html` cùng các file `.css`/`.js` tách riêng** (đề bài Mốc 2 yêu cầu không viết CSS inline). Khi sửa giao diện, sửa ở file nguồn rồi tạo lại `demo.html`, không sửa ngược trong `demo.html`.
+Cách 3 — JSON Server cho mock API thật sự (mốc 3 yêu cầu):
 
 ```bash
-awk -f scripts/bundle-demo.awk index.html > demo.html
+npm install -g json-server
+json-server --watch data/db.json --port 3000
 ```
+
+Cách 4 — bản một file không cần thư mục: mở `demo.html` bằng double-click. Xem mục "Bản gộp một file" bên dưới.
+
+> Các trang `pages/lessons.html`, `lesson-detail.html`, `quiz.html`, `dashboard.html`, `teacher.html`, `admin.html` gọi `fetch("data/db.json")`. Trình duyệt chặn `fetch` trên giao thức `file://`, nên **phải chạy qua Live Server / npx serve**, nếu mở trực tiếp trang sẽ hiện khối "Không tải được dữ liệu".
+
+### Tài khoản demo
+
+| Vai trò | Email / tên đăng nhập | Mật khẩu | Về sau |
+| --- | --- | --- | --- |
+| Học sinh | `student@edumath.vn` (`student`) | `123456` | `pages/dashboard.html` |
+| Giáo viên | `teacher@edumath.vn` (`teacher`) | `123456` | `pages/teacher.html` |
+| Quản trị | `admin@edumath.vn` (`admin`) | `123456` | `pages/admin.html` |
+
+Dữ liệu mẫu gồm 6 bài học (`l01`–`l06`, trong đó `l06` ở trạng thái bản nháp), 3 đề quiz (`q01`–`q03`), 6 người dùng, 3 lượt làm bài. Nút **"Khôi phục dữ liệu mẫu"** ở trang quản trị xoá `localStorage` và nạp lại `data/db.json`.
 
 ---
 
@@ -44,46 +47,83 @@ awk -f scripts/bundle-demo.awk index.html > demo.html
 
 ```
 .
-├── index.html              # Trang chủ — đã code
-├── demo.html               # Bản gộp 1 file, sinh tự động, không sửa tay
-├── assets/                 # Ảnh, font
+├── index.html                  # Trang chủ
+├── demo.html                   # Bản gộp một file, sinh tự động
+├── assets/                     # Ảnh, font
 ├── css/
-│   ├── reset.css           # (trống) reset tách riêng nếu cần
-│   ├── style.css           # Design tokens + layout + components
-│   └── responsive.css      # Media queries (1024 / 860 / 640 / 420)
+│   ├── reset.css               # Chuẩn hoá hành vi mặc định của trình duyệt
+│   ├── style.css               # Design tokens + layout + components
+│   └── responsive.css          # Media queries (1024 / 860 / 640 / 420)
 ├── js/
-│   ├── main.js             # Menu responsive, dark mode
-│   ├── auth.js             # (trống) validate form login/register — Mốc 3
-│   ├── lessons.js          # (trống) danh sách + chi tiết bài học — Mốc 3
-│   └── quiz.js             # (trống) chấm điểm, hẹn giờ — Mốc 3
-├── pages/                  # login, register, lessons, lesson-detail, quiz — file trống, cần code ở Mốc 2
-├── scripts/
-│   └── bundle-demo.awk     # Script gộp demo.html
-├── docs/
-│   ├── report.md           # (trống) báo cáo đồ án
-│   └── ai-usage-report.md  # Khung báo cáo sử dụng AI — Mốc 4
-└── db.json                 # (Mốc 3) dữ liệu giả lập cho JSON Server
+│   ├── api.js                  # Tầng mock API: fetch db.json + localStorage + phiên đăng nhập
+│   ├── main.js                 # Shell: theme, menu responsive, nav theo vai trò, toast
+│   ├── auth.js                 # Validation form đăng nhập / đăng ký
+│   ├── lessons.js              # Danh sách bài học: tìm kiếm, lọc, phân trang
+│   ├── lesson-detail.js        # Tabs, flashcard, vẽ đồ thị Canvas, mô phỏng từng bước
+│   ├── quiz.js                 # Đề quiz, hẹn giờ, chấm điểm, lưu lượt làm
+│   └── dashboard.js            # Ba bảng điều khiển học sinh / giáo viên / quản trị
+├── pages/
+│   ├── login.html   register.html
+│   ├── lessons.html  lesson-detail.html  quiz.html
+│   └── dashboard.html  teacher.html  admin.html
+├── data/db.json                # Dữ liệu giả lập (nguồn cho JSON Server và fetch)
+├── scripts/bundle-demo.awk      # Script gộp demo.html
+└── docs/
+    ├── report.md               # Báo cáo đồ án
+    └── ai-usage-report.md      # Báo cáo sử dụng AI (mốc 4)
 ```
 
-File ghi `(trống)` là placeholder đã tạo trong commit `feat: tạo cấu trúc thư mục dự án HTML/CSS/JS` trên `main`, chưa có nội dung.
+Quy ước: **tên file và thư mục bằng tiếng Anh**, **nội dung hiển thị bằng tiếng Việt**, **không viết CSS inline** — mọi style nằm trong `css/`. Chi tiết cho từng trang ở [`pages/README.md`](pages/README.md).
 
-Quy ước: **tên file và thư mục bằng tiếng Anh**, **nội dung hiển thị bằng tiếng Việt**, **không viết CSS inline** — mọi style nằm trong `css/`.
+---
+
+## Bản gộp một file (`demo.html`)
+
+`demo.html` chứa toàn bộ CSS và JS của **trang chủ** trong một file, double-click là chạy. Nó được sinh cơ học:
+
+```bash
+awk -f scripts/bundle-demo.awk index.html > demo.html
+```
+
+- Nguồn chuẩn vẫn là `index.html` + `css/` + `js/` (đề bài yêu cầu file `.css` riêng). **Không sửa tay `demo.html`.**
+- Chỉ trang chủ mới gộp được một file, vì các trang khác cần `fetch("data/db.json")`.
 
 ---
 
 ## Design system
 
-Toàn bộ màu sắc, khoảng cách, bo góc, đổ bóng định nghĩa bằng CSS custom properties trong [`css/style.css`](css/style.css). Dark mode chỉ ghi đè biến màu qua `[data-theme="dark"]`, không viết lại rule riêng.
+Toàn bộ màu, khoảng cách, bo góc, đổ bóng là CSS custom properties trong [`css/style.css`](css/style.css). Dark mode chỉ ghi đè biến màu qua `[data-theme="dark"]`, không viết lại rule riêng.
 
 | Token | Dùng cho |
 | --- | --- |
-| `--color-primary` | nút chính, liên kết, tiêu đề nhấn |
+| `--color-primary` | nút chính, liên kết, đồ thị |
 | `--color-surface` / `--color-surface-muted` | nền card / nền phụ |
-| `--color-success` `--color-warning` `--color-danger` | trạng thái báo cáo |
+| `--color-success` `--color-warning` `--color-danger` | trạng thái, điểm, lỗi |
 | `--space-1` … `--space-8` | padding, margin, gap |
 | `--radius-sm/md/lg/full` | bo góc |
+| `--header-height` | sticky header, offset cho quiz bar và menu mobile |
 
-Các lớp trạng thái dùng chung cho mọi trang trong `pages/`: `.alert--success`, `.alert--warning`, `.alert--error`, `.empty-state`, `.skeleton` — xem mục "UI states" cuối `css/style.css`.
+Lớp trạng thái dùng chung: `.skeleton` (đang tải), `.empty-state` (rỗng), `.alert--success` / `.alert--warning` / `.alert--error` (thành công, cảnh báo, lỗi). Mỗi trang dữ liệu đều có đủ 4 khối `#state-loading`, `#state-error`, `#state-empty`, `#state-success`.
+
+---
+
+## Màn hình và chức năng
+
+| # | Màn hình | Chức năng chính |
+| --- | --- | --- |
+| 1 | `index.html` | Hero, tính năng nổi bật, ba vai trò, menu responsive, dark mode |
+| 2 | `pages/login.html` | Đăng nhập theo email/tài khoản, show/hide mật khẩu, thông báo lỗi tiếng Việt |
+| 3 | `pages/register.html` | Validation từng trường, thanh đo độ mạnh mật khẩu, chọn lớp, tự đăng ký + đăng nhập |
+| 4 | `pages/lessons.html` | Tìm kiếm debounce, lọc theo lớp và chủ đề, card bài học, phân trang |
+| 5 | `pages/lesson-detail.html` | 5 tab: lý thuyết, ví dụ, bài tập, flashcard lật, đồ thị Canvas + mô phỏng từng bước |
+| 6 | `pages/quiz.html` | Chọn đề, hẹn giờ đếm ngược, chấm và tô màu đáp án, giải thích, lưu lượt làm |
+| 7 | `pages/dashboard.html` | KPI học sinh, bài học theo lớp, bảng kết quả quiz |
+| 8 | `pages/teacher.html` | CRUD bài học qua modal, bảng lượt làm bài, lọc theo đề |
+| 9 | `pages/admin.html` | Bảng người dùng, đổi vai trò, khoá/mở khoá, thống kê, khôi phục dữ liệu mẫu |
+
+Trực quan hoá môn học: **đồ thị hàm số bằng Canvas** (bậc hai, sin, bậc nhất, bậc ba — kéo slider đổi hệ số, vẽ lại theo dark mode), **flashcard công thức** lật được, **mô phỏng từng bước** giải phương trình bậc hai, **mini-quiz** có giải thích từng câu.
+
+Module AI mở rộng: `LMSApi.explainStep()` nhận biểu thức → kiểm tra đầu vào → tách các bước giải → sinh lời giải và giải thích, người dùng chấp nhận hoặc nhập lại.
 
 ---
 
@@ -95,22 +135,24 @@ Các lớp trạng thái dùng chung cho mọi trang trong `pages/`: `.alert--su
    git pull origin dev
    git checkout -b feature/ten-nhanh
    ```
-2. Commit thường xuyên theo Conventional Commits:
+2. Commit theo Conventional Commits:
+
    | Prefix | Khi nào | Ví dụ |
    | --- | --- | --- |
    | `feat:` | thêm tính năng mới | `feat: thêm menu responsive` |
    | `fix:` | sửa lỗi | `fix: sửa lỗi nút đăng nhập` |
    | `style:` | thay đổi giao diện | `style: đổi màu header` |
    | `docs:` | tài liệu | `docs: thêm hướng dẫn cài đặt` |
-   | `chore:` | cấu trúc, cấu hình | `chore: khởi tạo cấu trúc thư mục` |
 
    ❌ Không dùng: `update`, `done`, `fix code`, `abc`.
 3. Đặt tên nhánh rõ nghĩa: `feature/trang-chu`, `feature/dang-nhap`, `feature/bai-hoc`, `feature/quiz`, `fix/loi-menu`.
-4. Push và mở Pull Request vào `dev`:
+4. Push rồi mở Pull Request vào `dev`:
    ```bash
    git push origin feature/ten-nhanh
    ```
 5. Thành viên khác review → merge → xóa nhánh feature.
+
+Nhánh hiện tại: `feature/trang-chu` → PR #1 (`feature/trang-chu` → `dev`).
 
 ---
 
@@ -118,26 +160,42 @@ Các lớp trạng thái dùng chung cho mọi trang trong `pages/`: `.alert--su
 
 | Thành viên | Nhiệm vụ | Nhánh |
 | --- | --- | --- |
-| **Khoiday1234** (leader) | Trang chủ, menu responsive, dark mode, merge PR, báo cáo | `feature/trang-chu` |
-| **Tronhuyg** | `pages/login.html`, `pages/register.html`, form validation JS, video OBS | `feature/dang-nhap` |
+| **Khoiday1234** (leader) | Trang chủ, menu responsive, dark mode, design system, tầng mock API, merge PR, báo cáo | `feature/trang-chu` |
+| **Tronhuyg** | `pages/login.html`, `pages/register.html`, form validation JavaScript, quay video OBS | `feature/dang-nhap` |
 
 ---
 
-## Tiến độ mốc
+## Checklist tiến độ
 
-- [x] **Mốc 2** — HTML/CSS chuẩn ngữ nghĩa, responsive, design system — *deadline 20/12/2026*
-  - [x] Cấu trúc thư mục + design tokens
-  - [x] `index.html` (header/nav/hero/features/roles/CTA/footer)
-  - [x] `css/style.css` + `css/responsive.css`
-  - [x] Menu responsive + dark mode
-  - [ ] `pages/login.html`, `pages/register.html` — Tronhuyg
-  - [ ] `pages/lessons.html`, `pages/lesson-detail.html`, `pages/quiz.html`
-  - [ ] Test responsive trên thiết bị thật
-- [ ] **Mốc 3** — JavaScript, mock API, trực quan hóa — *deadline 03/01/2027*
-- [ ] **Mốc 4** — video OBS, báo cáo AI, deploy demo — *deadline 15/01/2027*
+### Mốc 2 — deadline 20/12/2026
+- [x] Cấu trúc thư mục + design tokens
+- [x] Đủ 9/9 màn hình trong `index.html` + `pages/` (yêu cầu tối thiểu 70%)
+- [x] `css/style.css` + `css/responsive.css` + `css/reset.css`, không CSS inline
+- [x] Bốn trạng thái rỗng / đang tải / thành công / lỗi trên mọi trang dữ liệu
+- [x] Menu responsive + dark mode
+- [ ] Test responsive trên thiết bị thật (mobile 390px)
+- [x] PR giao diện: #1
+
+### Mốc 3 — deadline 03/01/2027
+- [x] Tầng JavaScript: `js/api.js`, `js/main.js`, `js/auth.js`, `js/lessons.js`, `js/lesson-detail.js`, `js/quiz.js`, `js/dashboard.js`
+- [x] Mock data `data/db.json` + LocalStorage (tuỳ chọn JSON Server)
+- [x] CRUD bài học (giáo viên), CRUD người dùng (quản trị), lưu tiến độ và lượt làm quiz
+- [x] Tìm kiếm, lọc, phân trang
+- [x] Trực quan hoá: đồ thị Canvas, flashcard, mô phỏng từng bước, mini-quiz
+- [x] AI mở rộng: input → validation → processing → result → explanation → accept/edit → save
+- [ ] Mọi thành viên có commit JavaScript
+
+### Mốc 4 — deadline 15/01/2027
+- [ ] Video OBS từng màn hình (`SV1-01-home.mp4`, …)
+- [x] Khung `docs/ai-usage-report.md`
+- [x] `README.md` hướng dẫn chạy + phân công
+- [ ] Screenshots giao diện
+- [ ] Merge `dev` → `main`
+- [ ] Deploy Demo (GitHub Pages / Vercel / Netlify)
+- [ ] Cập nhật link GitHub, Figma, Demo trên LMS
 
 ---
 
 ## Screenshots
 
-_(Bổ sung ở Mốc 4 — chụp trang chủ và các trang trong `pages/` trên desktop 1440px và mobile 390px.)_
+_(Bổ sung ở Mốc 4 — mỗi màn hình chụp ở desktop 1440px và mobile 390px, cả nền sáng và nền tối.)_

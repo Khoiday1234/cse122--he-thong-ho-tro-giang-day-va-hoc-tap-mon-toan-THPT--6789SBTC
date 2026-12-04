@@ -1,26 +1,102 @@
-# pages/
+# Quy ước code trang trong `pages/`
 
-Mỗi trang trong thư mục này là một file HTML độc lập, dùng chung stylesheet đặt ở `../css/`:
+Mọi trang dùng chung design system ở `css/` và tầng dữ liệu giả lập ở `js/api.js`.
+**Không viết CSS inline, không thêm class mới tuỳ tiện** — nếu thiếu class, ghi chú lại để leader bổ sung vào `css/style.css`.
+
+## 1. Phần head và shell (copy nguyên mẫu từ `index.html`)
 
 ```html
-<link rel="stylesheet" href="../css/style.css" />
-<link rel="stylesheet" href="../css/responsive.css" />
-<script src="../js/main.js" defer></script>
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mô tả ngắn đúng nội dung trang." />
+  <title>Tên trang — EduMath LMS</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="../js/api.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/ten-module.js" defer></script>
+</head>
+<body data-page="ten-trang">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+  <header class="site-header">...</header>
+  <main id="main" class="container">...</main>
+  <footer class="site-footer">...</footer>
+  <div class="toast-stack" role="status" aria-live="polite"></div>
+</body>
+</html>
 ```
 
-| File | Màn hình | Phụ trách | Mốc |
-| --- | --- | --- | --- |
-| `login.html` | Đăng nhập | Tronhuyg | 2 |
-| `register.html` | Đăng ký | Tronhuyg | 2 |
-| `lessons.html` | Danh sách bài học |  | 2 |
-| `lesson-detail.html` | Chi tiết bài học |  | 2 |
-| `quiz.html` | Trắc nghiệm |  | 2 |
-| `admin-dashboard.html` | Bảng điều hành quản trị (chưa có trong skeleton) |  | 2 |
+- Đường dẫn từ `pages/` luôn bắt đầu bằng `../`.
+- Trong nav, giữ nguyên `id="nav-auth"` (chỗ trống cho nút Đăng nhập / chip người dùng) và thuộc tính `data-role="student,teacher,admin"` trên những link chỉ hiện theo vai trò. `js/main.js` tự đánh dấu link đang xem bằng class `is-active`.
+- Nút Đăng xuất dùng `data-logout`, không cần viết JS.
 
-Quy ước chung:
+## 2. Bốn trạng thái bắt buộc có trên mỗi trang dữ liệu
 
-- Thẻ ngữ nghĩa: `<header> <nav> <main> <section> <article> <footer>`.
-- `class` giống trang chủ để reuse design system (`.container`, `.card`, `.btn`, `.alert`, `.empty-state`, `.skeleton`).
-- Mọi form phải có đủ 4 trạng thái: **đang tải** (`.skeleton`), **rỗng** (`.empty-state`), **thành công** (`.alert--success`), **lỗi** (`.alert--error`).
-- Không viết CSS inline; style mới thêm vào `../css/style.css`.
-- Header/footer copy từ `index.html` rồi đổi `is-active` / `aria-current` sang trang hiện tại.
+```html
+<div id="state-loading">
+  <div class="skeleton skeleton--card"></div>
+  <div class="skeleton skeleton--line"></div>
+</div>
+
+<div id="state-error" class="alert alert--error" hidden>
+  <span aria-hidden="true">⚠️</span>
+  <p>Không tải được dữ liệu. Kiểm tra lại server hoặc bấm thử lại.</p>
+</div>
+
+<div id="state-empty" class="empty-state" hidden>
+  <p class="empty-state__icon" aria-hidden="true">📭</p>
+  <h3>Chưa có dữ liệu</h3>
+  <p>Đổi từ khoá hoặc bỏ bớt bộ lọc.</p>
+</div>
+
+<div id="state-success" hidden><!-- nội dung chính --></div>
+```
+
+Quy tắc: bật/ẩn bằng `node.hidden = true/false`, không xoá node.
+
+## 3. Tầng dữ liệu — API có sẵn trong `js/api.js`
+
+| Hàm | Kết quả |
+| --- | --- |
+| `LMSApi.list(resource, filter)` | mảng; `resource` ∈ `users`, `lessons`, `quizzes`, `attempts`, `progress`, `announcements`. `filter` dạng `{ grade: 11 }` hoặc `{ q: "parabol" }` để tìm kiếm tự do |
+| `LMSApi.find(resource, id)` | một bản ghi hoặc `null` |
+| `LMSApi.create(resource, payload, prefix)` | bản ghi mới |
+| `LMSApi.update(resource, id, patch)` | bản ghi đã sửa |
+| `LMSApi.remove(resource, id)` | `true`/`false` |
+| `LMSApi.login(dangNhapHoacEmail, matKhau)` | session `{ id, name, email, role, grade, home }` hoặc ném `Error` có `message` tiếng Việt |
+| `LMSApi.register({ name, email, password, role, grade })` | user mới (không kèm password) |
+| `LMSApi.currentSession()` | session hoặc `null` |
+| `LMSApi.submitAttempt({ quizId, answers, durationUsed })` | `{ score, total, percent, detail }` |
+| `LMSApi.explainStep("x^2-5x+6=0")` | `{ status: "result" \| "need-input" \| "rejected", steps, explanation, message }` |
+| `LMSApi.resetDemoData()` | reset localStorage về `data/db.json` |
+
+Helper trong `js/main.js`: `LMS.el(tag, props, children)` tạo DOM an toàn (dùng `text:` thay vì `innerHTML`), `LMS.fmtDate(iso)`, `LMS.toast(message, "success"|"error")`.
+
+**Không dùng `innerHTML` với dữ liệu lấy từ DB** — dùng `LMS.el` hay gán `textContent` để tránh XSS.
+
+## 4. Class có sẵn (không tự chế thêm)
+
+| Nhóm | Class |
+| --- | --- |
+| Bố cục | `.container`, `.container--narrow`, `.page`, `.page-head`, `.section`, `.section--alt`, `.grid`, `.grid--2/3/4`, `.stack`, `.row`, `.split`, `.breadcrumb` |
+| Nút | `.btn`, `.btn--primary`, `.btn--ghost`, `.btn--danger`, `.btn--sm`, `.btn--block`, `.icon-btn` |
+| Card | `.card`, `.card--static`, `.card--role`, `.card__icon`, `.card__title`, `.card__text`, `.card__link`, `.card__meta` |
+| Label | `.badge`, `.badge--accent`, `.badge--success`, `.badge--danger`, `.avatar`, `.user-chip` |
+| Form | `.form`, `.field`, `.field__label`, `.field__hint`, `.field__error`, `.field--check`, `.input`, `.select`, `.textarea`, `.form__foot`, `.auth-card`, `.auth-aside`, `.auth-split`, `.demo-account`, `.pw-strength`, `.pw-strength__bar` |
+| Lọc | `.toolbar`, `.chips`, `.chip` (`aria-pressed="true"` khi chọn), `.toolbar__result` |
+| Tabs | `.tabs`, `.tab` (`aria-selected`), `.tabpanel`, `.prose`, `.formula` |
+| Trực quan | `.flipcard`, `.flipcard__face`, `.flipcard__front`, `.flipcard__back`, `.flipcard__nav`, `.graph`, `.graph__canvas-wrap`, `.graph__controls`, `.graph__legend`, `.steps`, `.step`, `.step__no`, `.step__body`, `.is-current`, `.is-done` |
+| Quiz | `.quiz`, `.quiz__bar`, `.timer` (+ `.is-warning`, `.is-danger`), `.question`, `.question__title`, `.question__no`, `.options`, `.option` (+ `.is-correct`, `.is-wrong`), `.option__explain`, `.quiz__result`, `.score`, `.progress`, `.progress__bar` (`data-tone="success|danger"`) |
+| Bảng | `.table-wrap`, `.table`, `.table__actions` |
+| Phân trang | `.pagination`, `.page-btn` |
+| Phủ | `.modal`, `.modal__dialog`, `.modal__head`, `.modal__foot`, `.toast-stack`, `.toast`, `.toast--success`, `.toast--error` |
+| Trạng thái | `.alert`, `.alert--success/--warning/--error`, `.empty-state`, `.empty-state__icon`, `.skeleton`, `.skeleton--line`, `.skeleton--card`, `.visually-hidden` |
+
+## 5. Bài tập mẫu để test nhanh
+
+Tài khoản demo: `student@edumath.vn` / `teacher@edumath.vn` / `admin@edumath.vn`, mật khẩu `123456`.
+Bài học: `l01`→`l06` (l06 đang `draft`). Quiz: `q01`, `q02`, `q03`.
