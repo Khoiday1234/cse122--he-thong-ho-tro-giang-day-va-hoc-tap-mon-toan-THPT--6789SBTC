@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Làm bài trắc nghiệm Toán phổ thông có hẹn giờ, chấm điểm tức thì và giải thích từng câu." />
+  <title>Trắc nghiệm — EduMath LMS</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="../js/api.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/quiz.js" defer></script>
+</head>
+<body data-page="quiz">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">∑</span>
+        <span class="brand__text">
+          EduMath
+          <small>Nền tảng học Toán</small>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Trang chủ</a></li>
+          <li><a class="nav-link" href="lessons.html">Bài học</a></li>
+          <li><a class="nav-link" href="quiz.html">Trắc nghiệm</a></li>
+          <li><a class="nav-link" href="../index.html#features">Tính năng</a></li>
+          <li><a class="nav-link" data-role="student" href="dashboard.html">Tiến độ học tập</a></li>
+          <li><a class="nav-link" data-role="teacher" href="teacher.html">Bảng giảng dạy</a></li>
+          <li><a class="nav-link" data-role="admin" href="admin.html">Quản trị</a></li>
+          <li class="nav-cta" id="nav-auth">
+            <a class="btn btn--ghost btn--sm" href="login.html">Đăng nhập</a>
+          </li>
+          <li class="nav-cta" data-role="student,teacher,admin">
+            <button type="button" class="btn btn--ghost btn--sm" data-logout>Đăng xuất</button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Chuyển sang giao diện tối" aria-pressed="false">
+          <span class="theme-toggle__icon--light" aria-hidden="true">🌙</span>
+          <span class="theme-toggle__icon--dark" aria-hidden="true">☀️</span>
+        </button>
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page">
+      <header class="page-head">
+        <nav class="breadcrumb" aria-label="Định vị trang">
+          <a href="../index.html">Trang chủ</a>
+          <span aria-hidden="true">/</span>
+          <a href="lessons.html">Bài học</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Trắc nghiệm</span>
+        </nav>
+        <h1>Trắc nghiệm Toán phổ thông</h1>
+        <p>Chọn một đề thi, trả lời toàn bộ câu hỏi trong thời gian quy định. Nộp bài xong sẽ có điểm kèm giải thích từng câu.</p>
+      </header>
+
+      <div class="chips" id="quiz-picker" role="group" aria-label="Chọn đề thi"></div>
+
+      <div id="state-loading">
+        <div class="skeleton skeleton--card"></div>
+        <div class="skeleton skeleton--line"></div>
+        <div class="skeleton skeleton--line"></div>
+      </div>
+
+      <div id="state-error" class="alert alert--error" hidden>
+        <span aria-hidden="true">⚠️</span>
+        <p>Không tải được dữ liệu. Kiểm tra lại server hoặc bấm thử lại.</p>
+      </div>
+
+      <div id="state-empty" class="empty-state" hidden>
+        <p class="empty-state__icon" aria-hidden="true">📭</p>
+        <h3>Chưa có dữ liệu</h3>
+        <p>Đổi từ khoá hoặc bỏ bớt bộ lọc.</p>
+      </div>
+
+      <div id="state-success" hidden>
+        <section class="quiz" aria-label="Bài làm trắc nghiệm">
+          <div class="quiz__bar">
+            <strong id="quiz-title"></strong>
+            <span class="badge" id="answered-count">Đã trả lời 0/0</span>
+            <div class="progress" id="answered-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Tỉ lệ câu đã trả lời">
+              <div class="progress__bar" id="answered-progress"></div>
+            </div>
+            <span class="timer" id="timer" role="timer" aria-label="Thời gian làm bài còn lại">--:--</span>
+          </div>
+
+          <div class="alert alert--warning" id="session-alert" hidden>
+            <span aria-hidden="true">ℹ️</span>
+            <p>Bạn chưa đăng nhập nên kết quả chỉ hiển thị trên màn hình và chưa được lưu. Hãy đăng nhập để lưu tiến độ học tập.</p>
+          </div>
+
+          <div class="stack" id="questions"></div>
+
+          <div class="row">
+            <button type="button" class="btn btn--primary" id="submit-btn" disabled aria-disabled="true">Nộp bài</button>
+            <button type="button" class="btn btn--ghost" id="reset-btn">Chọn lại</button>
+            <a class="btn btn--ghost" href="lessons.html">Về danh sách bài học</a>
+          </div>
+
+          <section class="quiz__result" id="result" hidden aria-live="polite" tabindex="-1"></section>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section aria-labelledby="footer-about">
+          <h3 id="footer-about">EduMath LMS</h3>
+          <p>Đồ án học phần CSE122 — hệ thống quản lý học tập môn Toán phổ thông, xây dựng bằng HTML, CSS và JavaScript thuần.</p>
+        </section>
+        <nav aria-labelledby="footer-learn">
+          <h3 id="footer-learn">Học tập</h3>
+          <ul class="footer-list">
+            <li><a href="lessons.html">Danh sách bài học</a></li>
+            <li><a href="lesson-detail.html">Chi tiết bài học</a></li>
+            <li><a href="quiz.html">Trắc nghiệm</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-account">
+          <h3 id="footer-account">Tài khoản</h3>
+          <ul class="footer-list">
+            <li><a href="login.html">Đăng nhập</a></li>
+            <li><a href="register.html">Đăng ký</a></li>
+            <li><a href="login.html">Quên mật khẩu</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-docs">
+          <h3 id="footer-docs">Tài liệu</h3>
+          <ul class="footer-list">
+            <li><a href="../README.md">Hướng dẫn chạy dự án</a></li>
+            <li><a href="../docs/ai-usage-report.md">Báo cáo sử dụng AI</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> EduMath LMS — Nhóm CSE122.</span>
+        <span>Đại học · Học kỳ I 2026–2027</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

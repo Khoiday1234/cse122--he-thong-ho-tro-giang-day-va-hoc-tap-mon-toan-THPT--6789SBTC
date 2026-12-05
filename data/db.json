@@ -1,0 +1,503 @@
+{
+  "meta": {
+    "name": "EduMath LMS demo data",
+    "version": 2,
+    "note": "Dữ liệu giả lập cho Mốc 3. Mỗi bài học có ownerId/ownerName để gắn theo tài khoản giáo viên. Chạy JSON Server: npx json-server --watch data/db.json --port 3000"
+  },
+  "users": [
+    {
+      "id": "u01",
+      "name": "Nguyễn Khôi",
+      "email": "student@edumath.vn",
+      "username": "student",
+      "password": "123456",
+      "role": "student",
+      "grade": 11,
+      "active": true,
+      "createdAt": "2026-10-05T07:20:00.000Z"
+    },
+    {
+      "id": "u02",
+      "name": "Lê Thị Hương",
+      "email": "teacher@edumath.vn",
+      "username": "teacher",
+      "password": "123456",
+      "role": "teacher",
+      "active": true,
+      "createdAt": "2026-09-15T02:10:00.000Z"
+    },
+    {
+      "id": "u03",
+      "name": "Phạm Quản Trị",
+      "email": "admin@edumath.vn",
+      "username": "admin",
+      "password": "123456",
+      "role": "admin",
+      "active": true,
+      "createdAt": "2026-09-01T01:00:00.000Z"
+    },
+    {
+      "id": "u04",
+      "name": "Trần Bảo Ngọc",
+      "email": "ngoc.tran@edumath.vn",
+      "username": "ngoc.tran",
+      "password": "123456",
+      "role": "student",
+      "grade": 10,
+      "active": true,
+      "createdAt": "2026-10-11T09:30:00.000Z"
+    },
+    {
+      "id": "u05",
+      "name": "Đỗ Minh Anh",
+      "email": "anh.do@edumath.vn",
+      "username": "anh.do",
+      "password": "123456",
+      "role": "student",
+      "grade": 12,
+      "active": false,
+      "createdAt": "2026-10-20T14:05:00.000Z"
+    },
+    {
+      "id": "u06",
+      "name": "Võ Gia Hân",
+      "email": "han.vo@edumath.vn",
+      "username": "han.vo",
+      "password": "123456",
+      "role": "teacher",
+      "active": true,
+      "createdAt": "2026-11-02T03:45:00.000Z"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l01",
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "title": "Khảo sát hàm số bậc hai",
+      "grade": 10,
+      "topic": "Hàm số",
+      "summary": "Định nghĩa, đồ thị parabol, toạ độ đỉnh và trục đối xứng của y = ax² + bx + c.",
+      "durationMin": 45,
+      "status": "published",
+      "updatedAt": "2026-11-25T08:00:00.000Z",
+      "theory": [
+        "Hàm số bậc hai có dạng y = ax² + bx + c với a ≠ 0, tập xác định là ℝ. Đồ thị của nó là một parabol có bề lõm quay lên trên khi a > 0 và quay xuống dưới khi a < 0.",
+        "Đỉnh của parabol là I(-b/2a; -Δ/4a) với Δ = b² − 4ac. Trục đối xứng là đường thẳng x = -b/2a. Nhờ trục đối xứng, chỉ cần vẽ nửa parabol rồi lấy đối xứng qua trục là được đồ thị đầy đủ.",
+        "Giao điểm với trục hoành chính là nghiệm của phương trình ax² + bx + c = 0: nếu Δ > 0 đồ thị cắt trục hoành tại hai điểm, Δ = 0 tiếp xúc tại một điểm, Δ < 0 thì không cắt trục hoành.",
+        "Giao điểm với trục tung luôn là A(0; c). Đây là điểm dễ xác định nhất nên thường được dùng làm điểm neo khi vẽ đồ thị."
+      ],
+      "examples": [
+        {
+          "title": "Xác định đỉnh và trục đối xứng",
+          "problem": "Tìm toạ độ đỉnh của parabol y = x² − 4x + 3.",
+          "solution": "a = 1, b = −4, c = 3 nên x đỉnh = −b/2a = 2. Thay vào hàm số: y = 4 − 8 + 3 = −1. Đỉnh I(2; −1), trục đối xứng x = 2, Δ = 16 − 12 = 4 > 0 nên parabol cắt trục hoành tại x = 1 và x = 3."
+        },
+        {
+          "title": "Lập phương trình parabol",
+          "problem": "Parabol y = ax² + bx + c đi qua A(0; 1), B(1; 0), C(−1; 4). Tìm a, b, c.",
+          "solution": "Từ A(0; 1) suy ra c = 1. Từ B(1; 0): a + b + 1 = 0. Từ C(−1; 4): a − b + 1 = 4. Cộng hai phương trình được 2a + 2 = 4 nên a = 1, suy ra b = −2. Parabol cần tìm là y = x² − 2x + 1."
+        }
+      ],
+      "exercises": [
+        { "question": "Xác định đỉnh của parabol y = −2x² + 4x − 1.", "answer": "I(1; 1). a = −2 < 0 nên bề lõm quay xuống dưới." },
+        { "question": "Tìm m để parabol y = x² − 2x + m tiếp xúc trục hoành.", "answer": "Tiếp xúc khi Δ = 0 ⇔ 4 − 4m = 0 ⇔ m = 1." }
+      ],
+      "formulas": [
+        { "front": "x đỉnh = −b / 2a", "back": "Hoành độ đỉnh parabol, đồng thời là phương trình trục đối xứng." },
+        { "front": "Δ = b² − 4ac", "back": "Δ > 0: hai nghiệm; Δ = 0: nghiệm kép; Δ < 0: vô nghiệm." },
+        { "front": "y đỉnh = −Δ / 4a", "back": "Tung độ đỉnh; cũng là giá trị nhỏ nhất (a > 0) hoặc lớn nhất (a < 0)." }
+      ],
+      "steps": [],
+      "graph": { "kind": "quadratic", "a": 1, "b": -4, "c": 3 }
+    },
+    {
+      "id": "l02",
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "title": "Phương trình bậc hai một ẩn",
+      "grade": 10,
+      "topic": "Phương trình",
+      "summary": "Biệt thức Δ, công thức nghiệm, định lý Viète và cách biện luận số nghiệm.",
+      "durationMin": 40,
+      "status": "published",
+      "updatedAt": "2026-11-26T08:00:00.000Z",
+      "theory": [
+        "Phương trình bậc hai một ẩn có dạng ax² + bx + c = 0 với a ≠ 0. Bước đầu tiên luôn là kiểm tra a: nếu a = 0 thì phương trình quy về bậc nhất.",
+        "Với Δ = b² − 4ac: Δ > 0 phương trình có hai nghiệm phân biệt x = (−b ± √Δ)/2a; Δ = 0 có nghiệm kép x = −b/2a; Δ < 0 phương trình vô nghiệm trên ℝ.",
+        "Định lý Viète: nếu phương trình có hai nghiệm thì S = x₁ + x₂ = −b/a và P = x₁·x₂ = c/a. Ngược lại, nếu hai số có tổng S và tích P thì chúng là nghiệm của phương trình X² − SX + P = 0.",
+        "Mẹo tính nhẩm: nếu a + b + c = 0 thì x₁ = 1, x₂ = c/a; nếu a − b + c = 0 thì x₁ = −1, x₂ = −c/a."
+      ],
+      "examples": [
+        {
+          "title": "Giải phương trình đầy đủ",
+          "problem": "Giải phương trình 2x² − 5x + 2 = 0.",
+          "solution": "Δ = 25 − 16 = 9 > 0, √Δ = 3. Suy ra x₁ = (5 − 3)/4 = 1/2 và x₂ = (5 + 3)/4 = 2."
+        },
+        {
+          "title": "Dùng định lý Viète",
+          "problem": "Tìm m để phương trình x² − 4x + m = 0 có hai nghiệm thoả x₁² + x₂² = 10.",
+          "solution": "S = 4, P = m. Ta có x₁² + x₂² = S² − 2P = 16 − 2m = 10 nên m = 3. Điều kiện Δ = 16 − 4m ≥ 0 ⇔ m ≤ 4, giá trị m = 3 thoả mãn."
+        }
+      ],
+      "exercises": [
+        { "question": "Giải phương trình x² + 3x − 10 = 0.", "answer": "Δ = 49, nghiệm x = 2 và x = −5." },
+        { "question": "Tính tổng và tích nghiệm của 3x² − 7x + 2 = 0.", "answer": "S = 7/3, P = 2/3." }
+      ],
+      "formulas": [
+        { "front": "x = (−b ± √Δ) / 2a", "back": "Công thức nghiệm đầy đủ khi Δ ≥ 0." },
+        { "front": "Δ′ = b′² − ac (b = 2b′)", "back": "Công thức thu gọn: x = (−b′ ± √Δ′)/a." },
+        { "front": "x₁ + x₂ = −b/a; x₁x₂ = c/a", "back": "Định lý Viète, dùng để nhẩm nghiệm và tìm điều kiện tham số." }
+      ],
+      "steps": [
+        { "title": "Đưa về dạng chuẩn", "expr": "ax² + bx + c = 0 (a ≠ 0)" },
+        { "title": "Tính biệt thức", "expr": "Δ = b² − 4ac" },
+        { "title": "Biện luận", "expr": "Δ > 0: 2 nghiệm · Δ = 0: nghiệm kép · Δ < 0: vô nghiệm" },
+        { "title": "Kết luận nghiệm", "expr": "x = (−b ± √Δ) / 2a" }
+      ],
+      "graph": { "kind": "quadratic", "a": 2, "b": -5, "c": 2 }
+    },
+    {
+      "id": "l03",
+      "ownerId": "u06",
+      "ownerName": "Võ Gia Hân",
+      "title": "Hàm số lượng giác y = A·sin(Bx + C)",
+      "grade": 11,
+      "topic": "Lượng giác",
+      "summary": "Biên độ, chu kỳ, pha của đồ thị sin và cách dịch chuyển đồ thị.",
+      "durationMin": 45,
+      "status": "published",
+      "updatedAt": "2026-11-27T08:00:00.000Z",
+      "theory": [
+        "Hàm số y = A·sin(Bx + C) có tập giá trị [−|A|; |A|] với A gọi là biên độ. Chu kỳ của hàm là T = 2π/|B|, tức đồ thị lặp lại sau mỗi khoảng 2π/|B|.",
+        "Tham số C tạo ra phép tịnh tiến ngang: đồ thị dịch sang trái đoạn C/B so với y = A·sin(Bx). Vì vậy khi vẽ, ta giải Bx + C = 0 để tìm điểm mở đầu của một chu kỳ.",
+        "Hàm sin lẻ, hàm cos chẵn: sin(−x) = −sin x và cos(−x) = cos x. Từ đó suy ra mọi điểm đối xứng của đồ thị.",
+        "Bảng giá trị đặc biệt trên một chu kỳ: tại x = 0, π/2B, π/B, 3π/2B, 2π/B thì A·sin(Bx) lần lượt nhận giá trị 0, A, 0, −A, 0."
+      ],
+      "examples": [
+        {
+          "title": "Tìm chu kỳ và biên độ",
+          "problem": "Xác định biên độ và chu kỳ của y = 3sin(2x − π/4).",
+          "solution": "Biên độ A = 3. Chu kỳ T = 2π/2 = π. Đồ thị dịch sang phải đoạn (π/4)/2 = π/8 so với y = 3sin 2x."
+        },
+        {
+          "title": "Giải phương trình lượng giác cơ bản",
+          "problem": "Giải 2sin x − 1 = 0 trên [0; 2π].",
+          "solution": "sin x = 1/2 ⇔ x = π/6 + k2π hoặc x = 5π/6 + k2π. Trên [0; 2π] nghiệm là x = π/6 và x = 5π/6."
+        }
+      ],
+      "exercises": [
+        { "question": "Chu kỳ của y = sin(x/2) là bao nhiêu?", "answer": "T = 2π / (1/2) = 4π." },
+        { "question": "Giá trị lớn nhất của y = 2sin x + 3?", "answer": "2 + 3 = 5, đạt được tại x = π/2 + k2π." }
+      ],
+      "formulas": [
+        { "front": "T = 2π / |B|", "back": "Chu kỳ của y = A·sin(Bx + C)." },
+        { "front": "sin²x + cos²x = 1", "back": "Hệ thức lượng giác cơ bản, dùng để biến đổi và tìm điều kiện." },
+        { "front": "sin(x + k2π) = sin x", "back": "Tính tuần hoàn với chu kỳ 2π của hàm sin." }
+      ],
+      "steps": [],
+      "graph": { "kind": "sine", "A": 3, "B": 2, "C": -0.7854 }
+    },
+    {
+      "id": "l04",
+      "ownerId": "u06",
+      "ownerName": "Võ Gia Hân",
+      "title": "Cấp số cộng",
+      "grade": 11,
+      "topic": "Dãy số",
+      "summary": "Số hạng tổng quát, tính chất ba số hạng liên tiếp và tổng n số hạng đầu.",
+      "durationMin": 35,
+      "status": "published",
+      "updatedAt": "2026-11-20T08:00:00.000Z",
+      "theory": [
+        "Cấp số cộng là dãy số mà kể từ số hạng thứ hai, mỗi số hạng bằng số hạng trước cộng một hằng số d (công sai): u(n+1) = u(n) + d.",
+        "Số hạng tổng quát: u(n) = u(1) + (n − 1)d. Công thức này cho phép tính nhanh một số hạng bất kỳ mà không cần liệt kê dãy.",
+        "Tính chất ba số hạng liên tiếp: u(k) = (u(k−1) + u(k+1))/2, tức số ở giữa là trung bình cộng hai số kề.",
+        "Tổng n số hạng đầu: S(n) = n(u(1) + u(n))/2 = n[2u(1) + (n − 1)d]/2."
+      ],
+      "examples": [
+        {
+          "title": "Tìm số hạng thứ 20",
+          "problem": "Cho cấp số cộng u(1) = 3, d = 4. Tính u(20).",
+          "solution": "u(20) = 3 + 19·4 = 79."
+        },
+        {
+          "title": "Tính tổng 30 số hạng đầu",
+          "problem": "u(1) = 2, d = 5. Tính S(30).",
+          "solution": "u(30) = 2 + 29·5 = 147. S(30) = 30·(2 + 147)/2 = 2235."
+        }
+      ],
+      "exercises": [
+        { "question": "Dãy 5; 9; 13; 17 có phải cấp số cộng không? Vì sao?", "answer": "Có, vì hiệu hai số hạng liên tiếp luôn bằng 4." },
+        { "question": "Tìm d biết u(1) = 1 và u(6) = 21.", "answer": "u(6) = 1 + 5d = 21 ⇒ d = 4." }
+      ],
+      "formulas": [
+        { "front": "u(n) = u(1) + (n − 1)d", "back": "Số hạng tổng quát của cấp số cộng." },
+        { "front": "S(n) = n(u(1) + u(n)) / 2", "back": "Tổng n số hạng đầu." },
+        { "front": "u(k) = (u(k−1) + u(k+1)) / 2", "back": "Tính chất trung bình cộng của ba số hạng liên tiếp." }
+      ],
+      "steps": [],
+      "graph": { "kind": "linear", "a": 4, "b": -1 }
+    },
+    {
+      "id": "l05",
+      "ownerId": "u06",
+      "ownerName": "Võ Gia Hân",
+      "title": "Nguyên hàm cơ bản",
+      "grade": 12,
+      "topic": "Tích phân",
+      "summary": "Bảng nguyên hàm của hàm luỹ thừa, sin, cos, e^x và tính chất tuyến tính.",
+      "durationMin": 50,
+      "status": "published",
+      "updatedAt": "2026-11-28T08:00:00.000Z",
+      "theory": [
+        "Hàm F(x) được gọi là một nguyên hàm của f(x) trên khoảng K nếu F′(x) = f(x) với mọi x thuộc K. Họ nguyên hàm kí hiệu ∫f(x)dx = F(x) + C.",
+        "Tính chất tuyến tính: ∫[a·f(x) + b·g(x)]dx = a∫f(x)dx + b∫g(x)dx. Nhờ đó ta tách tổng thành từng phần để tra bảng.",
+        "Với hàm luỹ thừa: ∫xⁿdx = xⁿ⁺¹/(n + 1) + C với n ≠ −1; riêng ∫dx/x = ln|x| + C.",
+        "Hai nguyên hàm của cùng một hàm số chỉ chênh nhau một hằng số, vì đồ thị của chúng là các đường tịnh tiến đứng."
+      ],
+      "examples": [
+        {
+          "title": "Nguyên hàm của đa thức",
+          "problem": "Tính ∫(3x² − 4x + 5)dx.",
+          "solution": "= x³ − 2x² + 5x + C."
+        },
+        {
+          "title": "Nguyên hàm lượng giác",
+          "problem": "Tính ∫2sin(3x)dx.",
+          "solution": "= −(2/3)cos(3x) + C, kiểm tra lại bằng cách lấy đạo hàm."
+        }
+      ],
+      "exercises": [
+        { "question": "Tìm họ nguyên hàm của f(x) = 1/x².", "answer": "∫x⁻²dx = −1/x + C." },
+        { "question": "Tính ∫(2x + eˣ)dx.", "answer": "= x² + eˣ + C." }
+      ],
+      "formulas": [
+        { "front": "∫xⁿdx = xⁿ⁺¹/(n+1) + C", "back": "Điều kiện n ≠ −1." },
+        { "front": "∫sin x dx = −cos x + C", "back": "∫cos x dx = sin x + C." },
+        { "front": "∫eˣdx = eˣ + C", "back": "∫aˣdx = aˣ/ln a + C với 0 < a ≠ 1." }
+      ],
+      "steps": [],
+      "graph": { "kind": "cubic", "a": 0.15, "b": -1, "c": 0, "d": 2 }
+    },
+    {
+      "id": "l06",
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "title": "Xác suất của biến cố",
+      "grade": 11,
+      "topic": "Tổ hợp — Xác suất",
+      "summary": "Phép thử, không gian mẫu, định nghĩa cổ điển và công thức cộng xác suất.",
+      "durationMin": 40,
+      "status": "draft",
+      "updatedAt": "2026-12-01T08:00:00.000Z",
+      "theory": [
+        "Phép thử ngẫu nhiên là phép thử mà ta không đoán trước được kết quả dù biết hết điều kiện. Tập hợp mọi kết quả có thể có gọi là không gian mẫu Ω.",
+        "Nếu các kết quả đồng khả năng, xác suất của biến cố A bằng số phần tử của A chia cho số phần tử của Ω: P(A) = n(A)/n(Ω).",
+        "Với hai biến cố bất kỳ: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Nếu A và B xung khắc thì P(A ∪ B) = P(A) + P(B).",
+        "Biến cố đối: P(Ā) = 1 − P(A). Đây là công thức hữu ích khi đếm trực tiếp biến cố A phức tạp."
+      ],
+      "examples": [
+        {
+          "title": "Gieo hai đồng xu",
+          "problem": "Tìm xác suất để có ít nhất một mặt sấp khi gieo hai đồng xu cân đối.",
+          "solution": "n(Ω) = 4. Biến cố đối là hai mặt ngửa, xác suất 1/4. Vậy P = 1 − 1/4 = 3/4."
+        },
+        {
+          "title": "Rút thẻ không hoàn lại",
+          "problem": "Lọ có 5 đỏ và 3 xanh. Rút 2 thẻ, tính xác suất được 2 thẻ đỏ.",
+          "solution": "n(Ω) = C(8,2) = 28, n(A) = C(5,2) = 10. P = 10/28 = 5/14."
+        }
+      ],
+      "exercises": [
+        { "question": "Gieo một xúc xắc, xác suất được mặt chẵn?", "answer": "3/6 = 1/2." },
+        { "question": "P(A) = 0.35, P(B) = 0.4 và A, B xung khắc. Tính P(A ∪ B).", "answer": "0.75." }
+      ],
+      "formulas": [
+        { "front": "P(A) = n(A) / n(Ω)", "back": "Định nghĩa cổ điển, áp dụng khi các kết quả đồng khả năng." },
+        { "front": "P(Ā) = 1 − P(A)", "back": "Xác suất của biến cố đối." },
+        { "front": "C(n, k) = n! / (k!(n−k)!)", "back": "Số tổ hợp chập k của n phần tử." }
+      ],
+      "steps": [],
+      "graph": null
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q01",
+      "title": "Hàm số bậc hai — 5 câu",
+      "grade": 10,
+      "lessonId": "l01",
+      "durationMin": 8,
+      "updatedAt": "2026-11-25T09:00:00.000Z",
+      "questions": [
+        {
+          "id": "q01c01",
+          "prompt": "Đồ thị hàm số y = ax² + bx + c (a ≠ 0) là:",
+          "options": ["Một đường thẳng", "Một parabol", "Một hypep", "Một đường sin"],
+          "correct": 1,
+          "explain": "Với a ≠ 0, đồ thị hàm số bậc hai là parabol."
+        },
+        {
+          "id": "q01c02",
+          "prompt": "Đỉnh của parabol y = x² − 6x + 5 có hoành độ bằng:",
+          "options": ["3", "−3", "6", "5"],
+          "correct": 0,
+          "explain": "x = −b/2a = 6/2 = 3."
+        },
+        {
+          "id": "q01c03",
+          "prompt": "Parabol y = −2x² + 4x − 1 có:",
+          "options": ["Giá trị nhỏ nhất bằng 1", "Giá trị lớn nhất bằng 1", "Giá trị lớn nhất bằng −1", "Không có cực trị"],
+          "correct": 1,
+          "explain": "a = −2 < 0 nên parabol có đỉnh là điểm cao nhất, y đỉnh = 1."
+        },
+        {
+          "id": "q01c04",
+          "prompt": "Số giao điểm của parabol y = x² + 2x + 5 với trục hoành là:",
+          "options": ["0", "1", "2", "3"],
+          "correct": 0,
+          "explain": "Δ = 4 − 20 = −16 < 0 nên parabol không cắt trục hoành."
+        },
+        {
+          "id": "q01c05",
+          "prompt": "Trục đối xứng của parabol y = 2x² − 8x + 3 là:",
+          "options": ["x = 2", "x = 4", "x = −2", "x = 8"],
+          "correct": 0,
+          "explain": "x = −b/2a = 8/4 = 2."
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "title": "Phương trình bậc hai & Viète — 5 câu",
+      "grade": 10,
+      "lessonId": "l02",
+      "durationMin": 10,
+      "updatedAt": "2026-11-26T09:00:00.000Z",
+      "questions": [
+        {
+          "id": "q02c01",
+          "prompt": "Phương trình x² − 5x + 6 = 0 có tập nghiệm là:",
+          "options": ["{2; 3}", "{1; 6}", "{−2; −3}", "{0; 5}"],
+          "correct": 0,
+          "explain": "Δ = 25 − 24 = 1, suy ra x = 2 và x = 3."
+        },
+        {
+          "id": "q02c02",
+          "prompt": "Tổng hai nghiệm của 3x² − 7x + 2 = 0 bằng:",
+          "options": ["7/3", "−7/3", "2/3", "−2/3"],
+          "correct": 0,
+          "explain": "Theo Viète, S = −b/a = 7/3."
+        },
+        {
+          "id": "q02c03",
+          "prompt": "Phương trình 4x² − 4x + 1 = 0 có:",
+          "options": ["Hai nghiệm phân biệt", "Nghiệm kép x = 1/2", "Vô nghiệm", "Nghiệm kép x = 2"],
+          "correct": 1,
+          "explain": "Δ = 16 − 16 = 0 nên nghiệm kép x = −b/2a = 1/2."
+        },
+        {
+          "id": "q02c04",
+          "prompt": "Điều kiện để ax² + bx + c = 0 có hai nghiệm trái dấu là:",
+          "options": ["P = c/a < 0", "S > 0", "Δ ≥ 0", "P > 0"],
+          "correct": 0,
+          "explain": "Hai nghiệm trái dấu khi tích nghiệm c/a < 0."
+        },
+        {
+          "id": "q02c05",
+          "prompt": "Nhẩm nghiệm của x² − 5x + 4 = 0:",
+          "options": ["x = 1 và x = 4", "x = 2 và x = 2", "x = −1 và x = −4", "x = 5 và x = −1"],
+          "correct": 0,
+          "explain": "a + b + c = 1 − 5 + 4 = 0 nên phương trình có nghiệm 1 và c/a = 4."
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "title": "Lượng giác cơ bản — 4 câu",
+      "grade": 11,
+      "lessonId": "l03",
+      "durationMin": 7,
+      "updatedAt": "2026-11-27T09:00:00.000Z",
+      "questions": [
+        {
+          "id": "q03c01",
+          "prompt": "Chu kỳ của hàm y = sin 2x là:",
+          "options": ["π", "2π", "π/2", "4π"],
+          "correct": 0,
+          "explain": "T = 2π/|B| = 2π/2 = π."
+        },
+        {
+          "id": "q03c02",
+          "prompt": "Giá trị lớn nhất của y = 3sin x là:",
+          "options": ["1", "3", "6", "2π"],
+          "correct": 1,
+          "explain": "Biên độ A = 3 nên max y = 3."
+        },
+        {
+          "id": "q03c03",
+          "prompt": "Nghiệm của phương trình sin x = 1 là:",
+          "options": ["x = π/2 + k2π", "x = kπ", "x = π/4 + kπ", "x = 0"],
+          "correct": 0,
+          "explain": "sin x = 1 khi x = π/2 + k2π."
+        },
+        {
+          "id": "q03c04",
+          "prompt": "Biểu thức sin²x + cos²x nhận giá trị:",
+          "options": ["0", "1", "2", "Thay đổi theo x"],
+          "correct": 1,
+          "explain": "Đây là hệ thức lượng giác cơ bản, luôn bằng 1."
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "id": "a01",
+      "quizId": "q01",
+      "quizTitle": "Hàm số bậc hai — 5 câu",
+      "userId": "u01",
+      "userName": "Nguyễn Khôi",
+      "score": 4,
+      "total": 5,
+      "percent": 80,
+      "durationUsed": 214,
+      "submittedAt": "2026-11-29T09:12:00.000Z"
+    },
+    {
+      "id": "a02",
+      "quizId": "q01",
+      "quizTitle": "Hàm số bậc hai — 5 câu",
+      "userId": "u04",
+      "userName": "Trần Bảo Ngọc",
+      "score": 5,
+      "total": 5,
+      "percent": 100,
+      "durationUsed": 180,
+      "submittedAt": "2026-11-29T10:02:00.000Z"
+    },
+    {
+      "id": "a03",
+      "quizId": "q02",
+      "quizTitle": "Phương trình bậc hai & Viète — 5 câu",
+      "userId": "u01",
+      "userName": "Nguyễn Khôi",
+      "score": 2,
+      "total": 5,
+      "percent": 40,
+      "durationUsed": 400,
+      "submittedAt": "2026-11-30T14:20:00.000Z"
+    }
+  ],
+  "progress": [
+    { "id": "p01", "userId": "u01", "lessonId": "l01", "done": true, "updatedAt": "2026-11-25T10:00:00.000Z" },
+    { "id": "p02", "userId": "u01", "lessonId": "l02", "done": true, "updatedAt": "2026-11-26T10:00:00.000Z" },
+    { "id": "p03", "userId": "u01", "lessonId": "l03", "done": false, "updatedAt": "2026-11-27T10:00:00.000Z" },
+    { "id": "p04", "userId": "u04", "lessonId": "l01", "done": true, "updatedAt": "2026-11-28T10:00:00.000Z" }
+  ],
+  "announcements": [
+    { "id": "n01", "title": "Khai trương kho bài học Toán 10–12", "body": "120 bài học có lý thuyết, ví dụ và bài tập áp dụng.", "createdAt": "2026-11-22T08:00:00.000Z" },
+    { "id": "n02", "title": "Mốc 2: giao diện responsive", "body": "Hạn nộp 23:59 ngày 20/12/2026.", "createdAt": "2026-12-02T08:00:00.000Z" }
+  ]
+}

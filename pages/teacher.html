@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="Bảng giảng dạy EduMath dành cho giáo viên: thêm, sửa, xoá bài học và theo dõi kết quả làm quiz của học sinh theo từng đề." />
+  <title>Bảng giảng dạy — EduMath LMS</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="../js/api.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/dashboard.js" defer></script>
+</head>
+<body data-page="teacher">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">∑</span>
+        <span class="brand__text">
+          EduMath
+          <small>Nền tảng học Toán</small>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Trang chủ</a></li>
+          <li><a class="nav-link" href="lessons.html">Bài học</a></li>
+          <li><a class="nav-link" href="quiz.html">Trắc nghiệm</a></li>
+          <li><a class="nav-link" href="../index.html#features">Tính năng</a></li>
+          <li><a class="nav-link" data-role="student" href="dashboard.html">Tiến độ học tập</a></li>
+          <li><a class="nav-link" data-role="teacher" href="teacher.html">Bảng giảng dạy</a></li>
+          <li><a class="nav-link" data-role="admin" href="admin.html">Quản trị</a></li>
+          <li class="nav-cta" id="nav-auth">
+            <a class="btn btn--ghost btn--sm" href="login.html">Đăng nhập</a>
+          </li>
+          <li class="nav-cta" data-role="student,teacher,admin">
+            <button type="button" class="btn btn--ghost btn--sm" data-logout>Đăng xuất</button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Chuyển sang giao diện tối" aria-pressed="false">
+          <span class="theme-toggle__icon--light" aria-hidden="true">🌙</span>
+          <span class="theme-toggle__icon--dark" aria-hidden="true">☀️</span>
+        </button>
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="Đường dẫn">
+      <a href="../index.html">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Bảng giảng dạy</span>
+    </nav>
+
+    <div id="state-guard" class="alert alert--warning" hidden>
+      <span aria-hidden="true">🔒</span>
+      <p>Bảng giảng dạy chỉ hiển thị với giáo viên đã đăng nhập. Bạn chưa đăng nhập hoặc tài khoản hiện tại không có vai trò giáo viên.</p>
+      <a class="btn btn--primary btn--sm" href="login.html">Đăng nhập giáo viên</a>
+    </div>
+
+    <div id="state-loading">
+      <div class="skeleton skeleton--card"></div>
+      <div class="skeleton skeleton--line"></div>
+      <div class="skeleton skeleton--line"></div>
+    </div>
+
+    <div id="state-error" class="alert alert--error" hidden>
+      <span aria-hidden="true">⚠️</span>
+      <p>Không tải được dữ liệu. Kiểm tra lại server hoặc bấm thử lại.</p>
+      <button type="button" class="btn btn--ghost btn--sm" id="retry-btn">Thử lại</button>
+    </div>
+
+    <div id="state-empty" class="empty-state" hidden>
+      <p class="empty-state__icon" aria-hidden="true">📭</p>
+      <h3>Chưa có dữ liệu</h3>
+      <p>Chưa có bài học nào trong hệ thống. Hãy tạo bài học đầu tiên để học sinh bắt đầu học.</p>
+      <button type="button" class="btn btn--primary btn--sm" id="empty-add-btn">+ Thêm bài học</button>
+    </div>
+
+    <div id="state-success" hidden>
+      <header class="page-head">
+        <h1>Bảng giảng dạy</h1>
+        <p>Quản lý kho bài học và theo dõi kết quả làm quiz của học sinh.</p>
+        <div class="row">
+          <button type="button" class="btn btn--primary" id="new-lesson-btn">+ Thêm bài học</button>
+        </div>
+      </header>
+
+      <section class="section" aria-labelledby="lessons-title">
+        <header class="section-head">
+          <h2 id="lessons-title">Danh sách bài học</h2>
+          <p>Bài “Đã đăng” hiển thị với học sinh; bài “Nháp” chỉ giáo viên thấy. Mỗi bài gắn với tài khoản đã tạo ra nó.</p>
+        </header>
+        <div class="toolbar">
+          <div class="field">
+            <label class="field__label" for="owner-filter">Phạm vi hiển thị</label>
+            <select class="select" id="owner-filter">
+              <option value="mine" selected>Bài của tôi</option>
+              <option value="all">Tất cả bài học</option>
+              <option value="others">Bài của đồng nghiệp</option>
+            </select>
+            <p class="field__hint" id="lessons-author-hint"></p>
+          </div>
+          <p class="toolbar__result" id="lessons-count" role="status" aria-live="polite">Đang tải…</p>
+        </div>
+        <div id="lessons-empty" class="empty-state" hidden>
+          <p class="empty-state__icon" aria-hidden="true">📚</p>
+          <h3 id="lessons-empty-title">Chưa có bài học</h3>
+          <p id="lessons-empty-hint">Bấm “Thêm bài học” để tạo bài đầu tiên.</p>
+        </div>
+        <div id="lessons-table" class="table-wrap" hidden></div>
+      </section>
+
+      <section class="section section--alt" aria-labelledby="attempts-title">
+        <header class="section-head">
+          <h2 id="attempts-title">Học sinh làm bài</h2>
+          <p>Toàn bộ lượt nộp quiz, lọc theo từng đề.</p>
+        </header>
+        <div class="toolbar">
+          <div class="field">
+            <label class="field__label" for="quiz-filter">Lọc theo đề</label>
+            <select class="select" id="quiz-filter">
+              <option value="all">Tất cả đề</option>
+            </select>
+          </div>
+          <p class="toolbar__result" id="attempts-count">Đang tải…</p>
+        </div>
+        <div id="attempts-empty" class="empty-state" hidden>
+          <p class="empty-state__icon" aria-hidden="true">📝</p>
+          <h3>Chưa có lượt làm bài</h3>
+          <p>Chưa học sinh nào nộp quiz với bộ lọc hiện tại.</p>
+        </div>
+        <div id="attempts-table" class="table-wrap" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal" id="lesson-modal" role="dialog" aria-modal="true" aria-labelledby="lesson-modal-title" hidden>
+    <div class="modal__dialog" tabindex="-1">
+      <div class="modal__head">
+        <h2 id="lesson-modal-title">Thêm bài học</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Đóng hộp thoại">✕</button>
+      </div>
+      <form class="form" id="lesson-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="f-title">Tiêu đề bài học</label>
+          <input class="input" id="f-title" name="title" type="text" placeholder="Ví dụ: Khảo sát hàm số bậc hai" required />
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-grade">Khối lớp</label>
+          <select class="select" id="f-grade" name="grade">
+            <option value="10">Lớp 10</option>
+            <option value="11">Lớp 11</option>
+            <option value="12">Lớp 12</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-topic">Chủ đề</label>
+          <input class="input" id="f-topic" name="topic" type="text" placeholder="Ví dụ: Hàm số" required />
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-summary">Mô tả ngắn</label>
+          <textarea class="textarea" id="f-summary" name="summary" rows="3" placeholder="Tóm tắt nội dung chính của bài học."></textarea>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-duration">Thời lượng (phút)</label>
+          <input class="input" id="f-duration" name="durationMin" type="number" min="5" max="120" step="5" value="45" />
+          <p class="field__hint">Khuyến nghị từ 5 đến 120 phút.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-status">Trạng thái</label>
+          <select class="select" id="f-status" name="status">
+            <option value="draft">Nháp</option>
+            <option value="published">Đã đăng</option>
+          </select>
+        </div>
+        <p class="field__hint" id="f-owner-note">Bài học mới sẽ được gắn vào tài khoản giáo viên đang đăng nhập.</p>
+        <p class="field__error" id="f-error" hidden>Vui lòng điền tiêu đề, chủ đề và thời lượng hợp lệ.</p>
+        <div class="form__foot">
+          <button type="button" class="btn btn--ghost" data-close-modal>Huỷ</button>
+          <button type="submit" class="btn btn--primary">Lưu bài học</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <div class="modal__dialog" tabindex="-1">
+      <div class="modal__head">
+        <h2 id="confirm-title">Xoá bài học?</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Đóng hộp thoại">✕</button>
+      </div>
+      <p id="confirm-text">Hành động này không thể hoàn tác.</p>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--ghost" id="confirm-cancel" data-close-modal>Huỷ</button>
+        <button type="button" class="btn btn--danger" id="confirm-delete">Xoá</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section aria-labelledby="footer-about">
+          <h3 id="footer-about">EduMath LMS</h3>
+          <p>Đồ án học phần CSE122 — hệ thống quản lý học tập môn Toán phổ thông, xây dựng bằng HTML, CSS và JavaScript thuần.</p>
+        </section>
+        <nav aria-labelledby="footer-learn">
+          <h3 id="footer-learn">Học tập</h3>
+          <ul class="footer-list">
+            <li><a href="lessons.html">Danh sách bài học</a></li>
+            <li><a href="lesson-detail.html">Chi tiết bài học</a></li>
+            <li><a href="quiz.html">Trắc nghiệm</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-account">
+          <h3 id="footer-account">Tài khoản</h3>
+          <ul class="footer-list">
+            <li><a href="login.html">Đăng nhập</a></li>
+            <li><a href="register.html">Đăng ký</a></li>
+            <li><a href="login.html">Quên mật khẩu</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-docs">
+          <h3 id="footer-docs">Tài liệu</h3>
+          <ul class="footer-list">
+            <li><a href="../README.md">Hướng dẫn chạy dự án</a></li>
+            <li><a href="../docs/ai-usage-report.md">Báo cáo sử dụng AI</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> EduMath LMS — Nhóm CSE122.</span>
+        <span>Đại học · Học kỳ I 2026–2027</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Thư mục chứa thư viện (rất nặng, tuyệt đối không đẩy lên GitHub)
+node_modules/
+
+# File log lỗi
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# File khóa phiên bản (chỉ cần nếu không dùng chung package.json)
+# package-lock.json
+# yarn.lock
+
+.cache/
+*.tmp
+*.log

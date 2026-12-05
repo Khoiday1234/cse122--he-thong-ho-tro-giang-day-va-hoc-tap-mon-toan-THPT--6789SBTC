@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<!-- Ban gop tu chua (self-contained), duoc tong hop tu index.html + css/ + js/.
+     Source of truth van la index.html, css/*.css, js/api.js, js/main.js. -->
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EduMath LMS — nền tảng học toán trực tuyến cho học sinh, giáo viên và quản trị viên: bài học, trắc nghiệm, sơ đồ và mô phỏng từng bước." />
+  <title>EduMath LMS — Nền tảng học Toán trực tuyến</title>
+  <style>
+/* ============================================================
+   LMS Toán — Reset
+   Chuẩn hoá hành vi mặc định của trình duyệt. Nạp trước style.css
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  background-color: transparent;
+  text-decoration: none;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:not(:disabled),
+[role="button"]:not(:disabled) {
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+  </style>
+  <style>
+/* ============================================================
+   LMS Toán — Design System
+   Tokens, layout, components. Reset ở css/reset.css,
+   media queries ở css/responsive.css
+   ============================================================ */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  --color-primary: #2563eb;
+  --color-primary-strong: #1d4ed8;
+  --color-primary-soft: #eff6ff;
+  --color-accent: #0d9488;
+  --color-accent-soft: #ecfdf5;
+
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+
+  --color-success: #16a34a;
+  --color-success-soft: #f0fdf4;
+  --color-warning: #d97706;
+  --color-warning-soft: #fffbeb;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 18px 40px rgba(37, 99, 235, 0.16);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --container: 1140px;
+  --container-narrow: 760px;
+  --header-height: 68px;
+
+  --font-base: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-math: "Cambria Math", "Times New Roman", Georgia, serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+
+  --transition: 180ms ease;
+}
+
+[data-theme="dark"] {
+  --color-primary: #60a5fa;
+  --color-primary-strong: #3b82f6;
+  --color-primary-soft: #16233c;
+  --color-accent: #2dd4bf;
+  --color-accent-soft: #10312f;
+
+  --color-bg: #0b1120;
+  --color-surface: #131c31;
+  --color-surface-muted: #1b2540;
+  --color-border: #263250;
+  --color-text: #e2e8f0;
+  --color-text-muted: #94a3b8;
+
+  --color-success: #4ade80;
+  --color-success-soft: #10281c;
+  --color-warning: #fbbf24;
+  --color-warning-soft: #2a2110;
+  --color-danger: #f87171;
+  --color-danger-soft: #2c1517;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 2. Nền tảng typography ---------- */
+body {
+  font-family: var(--font-base);
+  font-size: var(--text-md);
+  line-height: 1.65;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+h1 {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-3xl);
+}
+
+h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-2xl);
+}
+
+h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+p {
+  margin-bottom: var(--space-4);
+}
+
+a {
+  color: var(--color-primary);
+  transition: color var(--transition);
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--color-primary-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+code,
+.math {
+  font-family: var(--font-math);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: #fff;
+  transition: top var(--transition);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+  color: #fff;
+}
+
+/* ---------- 3. Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.page {
+  padding-block: var(--space-7);
+  min-height: calc(100vh - var(--header-height));
+}
+
+.page-head {
+  margin-bottom: var(--space-6);
+}
+
+.page-head p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.section {
+  padding-block: var(--space-8);
+}
+
+.section--alt {
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}
+
+.section-head {
+  max-width: 640px;
+  margin: 0 auto var(--space-6);
+  text-align: center;
+}
+
+.section-head p {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.stack--tight {
+  gap: var(--space-1);
+  justify-items: start;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.breadcrumb [aria-current="page"] {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* ---------- 4. Header & navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: var(--text-lg);
+}
+
+.brand:hover,
+.brand:focus-visible {
+  color: var(--color-text);
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.brand__text small {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.primary-nav {
+  margin-left: auto;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav-link {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+
+.nav-link.is-active {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-3) 6px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.user-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.icon-btn:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-primary);
+}
+
+.nav-toggle {
+  display: none;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-text);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.theme-toggle {
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+.theme-toggle__icon--dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle__icon--dark {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle__icon--light {
+  display: none;
+}
+
+/* ---------- 5. Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 12px var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background var(--transition), border-color var(--transition),
+    transform var(--transition), color var(--transition), opacity var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background: var(--color-primary-strong);
+  color: #fff;
+}
+
+.btn--ghost {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn--danger {
+  border-color: color-mix(in srgb, var(--color-danger) 45%, transparent);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.btn--danger:hover {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.btn--sm {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ---------- 6. Hero ---------- */
+.hero {
+  padding-block: var(--space-8);
+  background: radial-gradient(
+      circle at 12% 12%,
+      color-mix(in srgb, var(--color-primary) 14%, transparent),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 88% 8%,
+      color-mix(in srgb, var(--color-accent) 14%, transparent),
+      transparent 40%
+    );
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero .badge {
+  margin-bottom: var(--space-4);
+}
+
+.badge--accent {
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.badge--success {
+  border-color: color-mix(in srgb, var(--color-success) 40%, transparent);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.badge--danger {
+  border-color: color-mix(in srgb, var(--color-danger) 40%, transparent);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.hero__title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  letter-spacing: -0.02em;
+}
+
+.hero__title em {
+  font-style: normal;
+  color: var(--color-primary);
+}
+
+.hero__lead {
+  max-width: 52ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.stat__value {
+  display: block;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+.stat__label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.hero__panel {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.hero__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.hero__panel-head h2 {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.flashcard {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+  font-family: var(--font-math);
+  font-size: var(--text-lg);
+  text-align: center;
+}
+
+.flashcard__caption {
+  display: block;
+  margin-top: var(--space-2);
+  font-family: var(--font-base);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.mini-list {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.mini-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+}
+
+.mini-list__item span:last-child {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+/* ---------- 7. Cards ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition: transform var(--transition), border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+  box-shadow: var(--shadow-md);
+}
+
+.card--static:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: var(--text-xl);
+}
+
+.card__title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.card__text {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.card__link {
+  margin-top: auto;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.card--role {
+  gap: var(--space-2);
+}
+
+.card--role .badge {
+  align-self: flex-start;
+  margin-bottom: var(--space-2);
+}
+
+.card--role h3 {
+  margin-bottom: var(--space-2);
+}
+
+.card--role ul {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.card--role li {
+  padding-left: var(--space-5);
+  position: relative;
+}
+
+.card--role li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+/* ---------- 8. Form ---------- */
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.field__label span {
+  color: var(--color-danger);
+}
+
+.field__hint {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 12px var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: color-mix(in srgb, var(--color-text-muted) 70%, transparent);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+.input[aria-invalid="true"],
+.select[aria-invalid="true"],
+.textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.textarea {
+  min-height: 120px;
+}
+
+.field__error {
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+  min-height: 1.2em;
+}
+
+.field--check {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.field--check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+.form__foot {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.pw-strength {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.pw-strength__bar {
+  height: 100%;
+  width: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-danger);
+  transition: width var(--transition), background var(--transition);
+}
+
+.pw-strength__bar[data-level="1"] {
+  width: 33%;
+}
+
+.pw-strength__bar[data-level="2"] {
+  width: 66%;
+  background: var(--color-warning);
+}
+
+.pw-strength__bar[data-level="3"] {
+  width: 100%;
+  background: var(--color-success);
+}
+
+.auth-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.field__control .input {
+  flex: 1;
+}
+
+.auth-card {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.auth-card h1 {
+  font-size: var(--text-2xl);
+}
+
+.auth-card .form {
+  margin-top: var(--space-5);
+}
+
+.auth-aside {
+  align-self: center;
+  color: var(--color-text-muted);
+}
+
+.auth-aside h2 {
+  color: var(--color-text);
+}
+
+.demo-account {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+}
+
+/* ---------- 9. Toolbar (tìm kiếm / lọc) ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.toolbar .field {
+  flex: 1 1 220px;
+}
+
+.toolbar__result {
+  margin-left: auto;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  padding: 6px var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+/* ---------- 10. Tabs ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tab[aria-selected="true"] {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.tabpanel:focus {
+  outline: none;
+}
+
+.prose h2,
+.prose h3 {
+  margin-top: var(--space-5);
+}
+
+.prose p {
+  margin-bottom: var(--space-4);
+}
+
+.prose ul {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  list-style: disc;
+  padding-left: var(--space-5);
+}
+
+.formula {
+  padding: var(--space-4);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  font-family: var(--font-math);
+  font-size: var(--text-lg);
+}
+
+/* ---------- 11. Flashcard lật ---------- */
+.flipcard {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.flipcard__face {
+  font-family: var(--font-math);
+  font-size: var(--text-xl);
+  min-height: 64px;
+  display: grid;
+  place-items: center;
+}
+
+.flipcard__back {
+  display: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-family: var(--font-base);
+}
+
+.flipcard.is-flipped .flipcard__back {
+  display: block;
+}
+
+.flipcard.is-flipped .flipcard__front {
+  color: var(--color-primary);
+}
+
+.flipcard__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ---------- 12. Đồ thị & mô phỏng từng bước ---------- */
+.graph {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.graph__canvas-wrap {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: var(--space-3);
+}
+
+.graph canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.graph__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: end;
+}
+
+.graph__controls .field {
+  flex: 1 1 160px;
+}
+
+.graph__legend {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.steps {
+  counter-reset: step;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  opacity: 0.45;
+}
+
+.step.is-current {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  opacity: 1;
+}
+
+.step.is-done {
+  opacity: 1;
+}
+
+.step__no {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.step.is-current .step__no {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.step__body strong {
+  display: block;
+  font-size: var(--text-sm);
+}
+
+.step__body span {
+  font-family: var(--font-math);
+  font-size: var(--text-lg);
+}
+
+/* ---------- 13. Quiz ---------- */
+.quiz {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.quiz__bar {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-2));
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.quiz__bar .progress {
+  flex: 1 1 10rem;
+  min-width: 8rem;
+}
+
+.timer {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.timer.is-warning {
+  color: var(--color-warning);
+}
+
+.timer.is-danger {
+  color: var(--color-danger);
+}
+
+.question {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.question__title {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  font-weight: 600;
+}
+
+.question__no {
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.options {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.option:hover {
+  border-color: var(--color-primary);
+}
+
+.option input {
+  margin-top: 5px;
+  accent-color: var(--color-primary);
+}
+
+.option.is-correct {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.option.is-wrong {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.option__explain {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.quiz__result {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.quiz__result .progress {
+  margin-block: var(--space-3) var(--space-4);
+}
+
+.quiz__result ul {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-4);
+  text-align: left;
+  font-size: var(--text-sm);
+}
+
+.quiz__result .row {
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
+.score {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.progress {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.progress__bar {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  transition: width 240ms ease;
+}
+
+.progress__bar[data-tone="success"] {
+  background: var(--color-success);
+}
+
+.progress__bar[data-tone="danger"] {
+  background: var(--color-danger);
+}
+
+/* ---------- 14. Bảng dữ liệu (teacher / admin) ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  font-size: var(--text-sm);
+}
+
+.table caption {
+  padding: var(--space-4);
+  text-align: left;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background: var(--color-surface-muted);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.table tbody tr:hover {
+  background: color-mix(in srgb, var(--color-primary) 6%, transparent);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ---------- 15. Pagination ---------- */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+}
+
+.page-btn {
+  min-width: 40px;
+  height: 40px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.page-btn[aria-current="page"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- 16. Modal ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__dialog {
+  width: min(560px, 100%);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.modal__head h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.modal__foot {
+  display: flex;
+  justify-content: end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+/* ---------- 17. Toast ---------- */
+.toast-stack {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 80;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.toast {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  font-size: var(--text-sm);
+  max-width: 340px;
+}
+
+.toast--success {
+  border-left-color: var(--color-success);
+}
+
+.toast--error {
+  border-left-color: var(--color-danger);
+}
+
+/* ---------- 18. CTA band ---------- */
+.cta {
+  padding: var(--space-7);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    color-mix(in srgb, var(--color-accent) 60%, var(--color-primary))
+  );
+  color: #fff;
+  text-align: center;
+}
+
+.cta h2 {
+  color: #fff;
+}
+
+.cta p {
+  max-width: 56ch;
+  margin-inline: auto;
+  opacity: 0.92;
+}
+
+.cta .btn--ghost {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: transparent;
+  color: #fff;
+}
+
+.cta .btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* ---------- 19. Footer ---------- */
+.site-footer {
+  padding-block: var(--space-7) var(--space-5);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--space-6);
+}
+
+.site-footer h3 {
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
+  font-size: var(--text-md);
+}
+
+.site-footer a {
+  color: var(--color-text-muted);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--color-primary);
+}
+
+.footer-list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- 20. UI states ---------- */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-left-width: 4px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.alert p {
+  margin: 0;
+}
+
+.alert--success {
+  border-left-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+.alert--warning {
+  border-left-color: var(--color-warning);
+  background: var(--color-warning-soft);
+}
+
+.alert--error {
+  border-left-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.empty-state {
+  padding: var(--space-7) var(--space-5);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.empty-state__icon {
+  font-size: var(--text-3xl);
+}
+
+.empty-state h3 {
+  margin-top: var(--space-3);
+  color: var(--color-text);
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-border) 60%, transparent),
+    transparent
+  );
+  animation: skeleton-sweep 1.2s infinite;
+}
+
+.skeleton--line {
+  height: 12px;
+  margin-bottom: var(--space-2);
+}
+
+.skeleton--card {
+  height: 148px;
+}
+
+@keyframes skeleton-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+  </style>
+  <style>
+/* ============================================================
+   LMS Toán — Responsive
+   Override cho css/style.css
+   Breakpoint: 1024px / 860px / 640px / 420px
+   ============================================================ */
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  .hero__inner {
+    gap: var(--space-5);
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Trang đăng nhập / đăng ký: bỏ cột phụ */
+  .auth-split {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-aside {
+    order: -1;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Mobile nav + một cột ---------- */
+@media (max-width: 860px) {
+  :root {
+    --header-height: 60px;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .primary-nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    margin-left: 0;
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    padding: var(--space-4);
+    transform: translateY(-105%);
+    visibility: hidden;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+    transition: transform 220ms ease, visibility 220ms ease;
+  }
+
+  .primary-nav.is-open {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+  }
+
+  .nav-link {
+    display: block;
+    padding: var(--space-3);
+    font-size: var(--text-md);
+  }
+
+  .nav-cta {
+    margin-top: var(--space-2);
+  }
+
+  .nav-cta .btn,
+  .nav-cta .user-chip {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__panel {
+    order: -1;
+  }
+
+  .quiz__bar {
+    top: var(--header-height);
+  }
+
+  .modal {
+    align-items: end;
+  }
+
+  .modal__dialog {
+    width: 100%;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 640px) {
+  .section {
+    padding-block: var(--space-7);
+  }
+
+  .page {
+    padding-block: var(--space-5);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+  }
+
+  .grid--2,
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-block: var(--space-6);
+  }
+
+  .hero__lead {
+    font-size: var(--text-md);
+  }
+
+  .hero__stats {
+    gap: var(--space-4);
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .cta {
+    padding: var(--space-5);
+  }
+
+  .footer-grid {
+    gap: var(--space-5);
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar__result {
+    margin-left: 0;
+  }
+
+  .auth-card {
+    padding: var(--space-5);
+  }
+
+  .tabs {
+    gap: 0;
+  }
+
+  .tab {
+    flex: 1 1 auto;
+    padding: var(--space-3) var(--space-2);
+    text-align: center;
+    font-size: var(--text-xs);
+  }
+
+  .question,
+  .card,
+  .flipcard {
+    padding: var(--space-4);
+  }
+
+  .toast-stack {
+    left: var(--space-4);
+    right: var(--space-4);
+  }
+
+  .toast {
+    max-width: none;
+  }
+}
+
+/* ---------- Small phone ---------- */
+@media (max-width: 420px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+
+  .brand__text small {
+    display: none;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .quiz__bar {
+    position: static;
+  }
+
+  .timer {
+    margin-left: 0;
+  }
+
+  .pagination .page-btn {
+    min-width: 36px;
+    height: 36px;
+  }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .site-header,
+  .site-footer,
+  .cta,
+  .hero__actions,
+  .toolbar,
+  .quiz__bar,
+  .modal,
+  .toast-stack {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+  </style>
+  <script>
+// EduMath LMS — tầng dữ liệu giả lập (mock API)
+// Nguồn chuẩn: data/db.json. Lần chạy đầu sẽ nạp vào localStorage;
+// các thao tác CRUD ghi vào localStorage nên dữ liệu vẫn còn sau khi reload.
+(() => {
+  "use strict";
+
+  const DB_KEY = "edumath-db-v2";
+  const SESSION_KEY = "edumath-session-v1";
+  const LATENCY = 260; // mô phỏng độ trễ mạng để thấy trạng thái "đang tải"
+
+  const isRoot = document.body.dataset.root === "root";
+  const DB_URL = `${isRoot ? "" : "../"}data/db.json`;
+
+  const HOME = { student: "dashboard.html", teacher: "teacher.html", admin: "admin.html" };
+  const homeFor = (role) => `${isRoot ? "pages/" : ""}${HOME[role] || "dashboard.html"}`;
+
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  const clone = (value) => JSON.parse(JSON.stringify(value));
+
+  const readSession = () => {
+    const raw = localStorage.getItem(SESSION_KEY);
+    return raw ? JSON.parse(raw) : null;
+  };
+
+  // DB_KEY đổi sang v2 vì bài học có thêm ownerId/ownerName — dọn bản cache cũ để nạp lại seed.
+  localStorage.removeItem("edumath-db-v1");
+
+  const publicUser = (user) => {
+    if (!user) return null;
+    const { password, ...rest } = user;
+    return rest;
+  };
+
+  // ---------- Nạp / lưu DB ----------
+  async function loadDb() {
+    const cached = localStorage.getItem(DB_KEY);
+    if (cached) return JSON.parse(cached);
+
+    const response = await fetch(DB_URL, { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    localStorage.setItem(DB_KEY, JSON.stringify(data));
+    return data;
+  }
+
+  const saveDb = (db) => localStorage.setItem(DB_KEY, JSON.stringify(db));
+
+  async function mutate(fn) {
+    await wait(LATENCY);
+    const db = await loadDb();
+    const result = fn(db);
+    saveDb(db);
+    return result;
+  }
+
+  const nextId = (list, prefix) =>
+    `${prefix}${String(list.length + 1).padStart(2, "0")}${Date.now().toString().slice(-3)}`;
+
+  const matches = (value, filter) => {
+    if (filter === undefined || filter === null || filter === "") return true;
+    if (filter.q) {
+      const q = String(filter.q).toLowerCase();
+      return Object.values(value).some((f) => String(f).toLowerCase().includes(q));
+    }
+    return Object.entries(filter).every(([key, expected]) => expected === "" || value[key] === expected);
+  };
+
+  // ---------- API công khai ----------
+  const LMSApi = (window.LMSApi = {
+    homeFor,
+
+    async list(resource, filter = {}) {
+      const db = await loadDb();
+      const rows = (db[resource] || []).filter((row) => matches(row, filter));
+      return clone(rows);
+    },
+
+    async find(resource, id) {
+      const db = await loadDb();
+      return clone((db[resource] || []).find((row) => row.id === id) || null);
+    },
+
+    async create(resource, payload, prefix = "x") {
+      return mutate((db) => {
+        const row = { ...payload, id: payload.id || nextId(db[resource] || [], prefix) };
+        if (resource === "lessons" && !row.ownerId) {
+          const author = readSession();
+          if (author) {
+            row.ownerId = author.id;
+            row.ownerName = author.name;
+          }
+        }
+        db[resource] = db[resource] || [];
+        db[resource].unshift(row);
+        return clone(row);
+      });
+    },
+
+    async update(resource, id, patch) {
+      return mutate((db) => {
+        const row = (db[resource] || []).find((item) => item.id === id);
+        if (!row) throw new Error("Không tìm thấy bản ghi");
+        Object.assign(row, patch);
+        return clone(row);
+      });
+    },
+
+    async remove(resource, id) {
+      return mutate((db) => {
+        const before = (db[resource] || []).length;
+        db[resource] = (db[resource] || []).filter((item) => item.id !== id);
+        return db[resource].length < before;
+      });
+    },
+
+    async resetDemoData() {
+      localStorage.removeItem(DB_KEY);
+      localStorage.removeItem("edumath-flips-v1");
+      localStorage.removeItem("edumath-flip-seen-v1");
+      sessionStorage.removeItem("edumath-quiz-draft-v1");
+      const db = await loadDb();
+      return clone(Object.keys(db));
+    },
+
+    // ---------- Phiên đăng nhập ----------
+    async login(identifier, password) {
+      const db = await loadDb();
+      const key = String(identifier).trim().toLowerCase();
+      const user = db.users.find(
+        (u) => (u.email || "").toLowerCase() === key || (u.username || "").toLowerCase() === key
+      );
+      if (!user) throw new Error("Tài khoản không tồn tại");
+      if (!user.active) throw new Error("Tài khoản đã bị khoá, liên hệ quản trị viên");
+      if (user.password !== password) throw new Error("Mật khẩu không đúng");
+      if (user.role === "student" && user.classLocked) throw new Error("Lớp của bạn đang tạm khoá");
+
+      const session = {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        grade: user.grade || null,
+        home: homeFor(user.role),
+        loginAt: new Date().toISOString(),
+      };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      return clone(session);
+    },
+
+    async register(payload) {
+      const db = await loadDb();
+      const email = payload.email.trim().toLowerCase();
+      if (db.users.some((u) => (u.email || "").toLowerCase() === email))
+        throw new Error("Email này đã được sử dụng");
+
+      const created = await mutate((store) => {
+        const user = {
+          id: nextId(store.users, "u"),
+          name: payload.name.trim(),
+          email,
+          username: email.split("@")[0],
+          password: payload.password,
+          role: payload.role || "student",
+          grade: payload.grade ? Number(payload.grade) : null,
+          active: true,
+          createdAt: new Date().toISOString(),
+        };
+        store.users.unshift(user);
+        return publicUser(user);
+      });
+      return created;
+    },
+
+    async currentSession() {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      const session = JSON.parse(raw);
+      session.home = homeFor(session.role);
+      return session;
+    },
+
+    clearSession() {
+      localStorage.removeItem(SESSION_KEY);
+    },
+
+    // ---------- Nghiệp vụ quiz & tiến độ ----------
+    async submitAttempt({ quizId, answers, durationUsed }) {
+      const session = await this.currentSession();
+      if (!session) throw new Error("Phiên đăng nhập đã hết hạn");
+      const db = await loadDb();
+      const quiz = db.quizzes.find((q) => q.id === quizId);
+      if (!quiz) throw new Error("Không tìm thấy đề thi");
+
+      const detail = quiz.questions.map((question) => {
+        const chosen = answers[question.id];
+        return {
+          questionId: question.id,
+          chosen: chosen === undefined ? null : chosen,
+          correct: question.correct,
+          isCorrect: chosen === question.correct,
+        };
+      });
+      const score = detail.filter((item) => item.isCorrect).length;
+      const total = quiz.questions.length;
+
+      return mutate((store) => {
+        const attempt = {
+          id: nextId(store.attempts, "a"),
+          quizId,
+          quizTitle: quiz.title,
+          userId: session.id,
+          userName: session.name,
+          score,
+          total,
+          percent: Math.round((score / total) * 100),
+          durationUsed,
+          detail,
+          submittedAt: new Date().toISOString(),
+        };
+        store.attempts.unshift(attempt);
+        return clone(attempt);
+      });
+    },
+
+    // ---------- AI mở rộng: chấm lời giải nhập tay ----------
+    async explainStep(input) {
+      await wait(420);
+      const expression = String(input).trim();
+      if (!expression) return { status: "rejected", reason: "empty" };
+
+      // Suy luận mô phỏng: nhận diện phương trình bậc hai ax^2+bx+c=0
+      const match = expression
+        .replace(/\s+/g, "")
+        .match(/^(-?\d*)x\^2([+-]\d*)x([+-]\d*)=0$/);
+      if (!match) {
+        return {
+          status: "need-input",
+          message: "Mình chưa nhận ra dạng toán. Hãy nhập phương trình dạng a·x² + b·x + c = 0.",
+        };
+      }
+      const a = Number(match[1] || 1) || 1;
+      const b = Number(match[2]) || 0;
+      const c = Number(match[3]) || 0;
+      const delta = b * b - 4 * a * c;
+      const steps = [
+        { title: "Xác định hệ số", expr: `a = ${a}, b = ${b}, c = ${c}` },
+        { title: "Tính biệt thức", expr: `Δ = b² − 4ac = ${b}² − 4·${a}·${c} = ${delta}` },
+      ];
+      if (delta > 0) {
+        const x1 = (-b - Math.sqrt(delta)) / (2 * a);
+        const x2 = (-b + Math.sqrt(delta)) / (2 * a);
+        steps.push(
+          { title: "Δ > 0 nên phương trình có hai nghiệm phân biệt", expr: `√Δ = ${Math.sqrt(delta).toFixed(3)}` },
+          { title: "Áp dụng công thức nghiệm", expr: `x₁ = ${x1.toFixed(3)}, x₂ = ${x2.toFixed(3)}` }
+        );
+      } else if (delta === 0) {
+        steps.push({ title: "Δ = 0 nên phương trình có nghiệm kép", expr: `x = −b / (2a) = ${(-b / (2 * a)).toFixed(3)}` });
+      } else {
+        steps.push({ title: "Δ < 0 nên phương trình vô nghiệm trên ℝ", expr: `Δ = ${delta}` });
+      }
+      return { status: "result", input: expression, steps, explanation: `Hệ số a = ${a} ≠ 0 nên đây là phương trình bậc hai một ẩn.` };
+    },
+  });
+})();
+  </script>
+  <script>
+// EduMath LMS — shell dùng chung: theme, menu responsive, điều hướng theo vai trò, toast
+(() => {
+  "use strict";
+
+  const THEME_KEY = "edumath-theme";
+  const root = document.documentElement;
+  const LMS = (window.LMS = window.LMS || {});
+
+  // ---------- Helpers ----------
+  LMS.el = (tag, props = {}, children = []) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === "class") node.className = value;
+      else if (key === "text") node.textContent = value;
+      else if (key === "dataset") Object.assign(node.dataset, value);
+      else if (key.startsWith("on") && typeof value === "function")
+        node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? "" : String(value));
+    }
+    for (const child of [].concat(children)) {
+      if (child === null || child === undefined) continue;
+      node.append(typeof child === "object" ? child : document.createTextNode(String(child)));
+    }
+    return node;
+  };
+
+  LMS.fmtDate = (iso) =>
+    new Date(iso).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" });
+
+  LMS.toast = (message, tone = "info") => {
+    let stack = document.querySelector(".toast-stack");
+    if (!stack) {
+      stack = LMS.el("div", { class: "toast-stack", role: "status", "aria-live": "polite" });
+      document.body.append(stack);
+    }
+    const node = LMS.el("p", { class: `toast${tone === "info" ? "" : ` toast--${tone}`}`, text: message });
+    stack.append(node);
+    setTimeout(() => node.remove(), 4200);
+  };
+
+  // ---------- Dark mode ----------
+  const themeToggle = document.getElementById("theme-toggle");
+
+  const preferredTheme = () => {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "light" || saved === "dark") return saved;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  };
+
+  const applyTheme = (theme) => {
+    root.dataset.theme = theme;
+    if (!themeToggle) return;
+    themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+    themeToggle.setAttribute(
+      "aria-label",
+      theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"
+    );
+  };
+
+  applyTheme(preferredTheme());
+
+  themeToggle?.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  });
+
+  // ---------- Menu responsive ----------
+  const navToggle = document.getElementById("nav-toggle");
+  const nav = document.getElementById("primary-nav");
+
+  const setMenu = (open) => {
+    if (!navToggle || !nav) return;
+    nav.classList.toggle("is-open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+  };
+
+  navToggle?.addEventListener("click", () =>
+    setMenu(navToggle.getAttribute("aria-expanded") !== "true")
+  );
+
+  nav?.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenu(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 860) setMenu(false);
+  });
+
+  // ---------- Điều hướng theo phiên đăng nhập ----------
+  const markActiveLink = () => {
+    const here = location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      if (link.getAttribute("href")?.split("?")[0].endsWith(here)) {
+        link.classList.add("is-active");
+        link.setAttribute("aria-current", "page");
+      }
+    });
+  };
+
+  const renderAuthSlot = (session) => {
+    const slot = document.getElementById("nav-auth");
+    if (!slot) return;
+    const base = document.body.dataset.root === "root" ? "pages/" : "";
+    slot.textContent = "";
+    if (!session) {
+      slot.append(LMS.el("a", { class: "btn btn--ghost btn--sm", href: `${base}login.html`, text: "Đăng nhập" }));
+      return;
+    }
+    const initial = session.name.trim().charAt(0).toUpperCase() || "?";
+    slot.append(
+      LMS.el("a", { class: "user-chip", href: session.home }, [
+        LMS.el("span", { class: "avatar", "aria-hidden": "true", text: initial }),
+        LMS.el("span", { text: session.name.split(" ").pop() }),
+      ])
+    );
+  };
+
+  const applyRoleVisibility = (session) => {
+    const role = session?.role || "guest";
+    document.querySelectorAll("[data-role]").forEach((node) => {
+      const allowed = node.dataset.role.split(",").map((s) => s.trim());
+      node.hidden = !allowed.includes(role);
+    });
+  };
+
+  LMS.logout = () => {
+    if (window.LMSApi) LMSApi.clearSession();
+    localStorage.removeItem("edumath-session");
+    localStorage.removeItem("edumath-session-v1");
+    location.href = `${document.body.dataset.root === "root" ? "" : "../"}index.html`;
+  };
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    markActiveLink();
+    let session = null;
+    if (window.LMSApi) {
+      session = await LMSApi.currentSession();
+      const logoutBtns = document.querySelectorAll("[data-logout]");
+      logoutBtns.forEach((btn) => btn.addEventListener("click", LMS.logout));
+    }
+    applyRoleVisibility(session);
+    renderAuthSlot(session);
+
+    const year = document.getElementById("current-year");
+    if (year) year.textContent = String(new Date().getFullYear());
+  });
+})();
+  </script>
+</head>
+<body data-root="root">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">∑</span>
+        <span class="brand__text">
+          EduMath
+          <small>Nền tảng học Toán</small>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li><a class="nav-link" href="pages/lessons.html">Bài học</a></li>
+          <li><a class="nav-link" href="pages/quiz.html">Trắc nghiệm</a></li>
+          <li><a class="nav-link" href="index.html#features">Tính năng</a></li>
+          <li><a class="nav-link" data-role="student" href="pages/dashboard.html">Tiến độ học tập</a></li>
+          <li><a class="nav-link" data-role="teacher" href="pages/teacher.html">Bảng giảng dạy</a></li>
+          <li><a class="nav-link" data-role="admin" href="pages/admin.html">Quản trị</a></li>
+          <li class="nav-cta" id="nav-auth">
+            <a class="btn btn--ghost btn--sm" href="pages/login.html">Đăng nhập</a>
+          </li>
+          <li class="nav-cta" data-role="student,teacher,admin">
+            <button type="button" class="btn btn--ghost btn--sm" data-logout>Đăng xuất</button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Chuyển sang giao diện tối" aria-pressed="false">
+          <span class="theme-toggle__icon--light" aria-hidden="true">🌙</span>
+          <span class="theme-toggle__icon--dark" aria-hidden="true">☀️</span>
+        </button>
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div>
+          <span class="badge badge--accent">Lớp 10 · 11 · 12 — Chương trình phổ thông</span>
+          <h1 id="hero-title" class="hero__title">Học Toán theo <em>từng bước</em>, không học vẹt</h1>
+          <p class="hero__lead">
+            EduMath gom bài học, mô phỏng công thức, sơ đồ hàm số và mini-quiz vào cùng một nơi.
+            Giáo viên giao bài, học sinh làm và xem lời giải ngay lập tức.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="pages/lessons.html">Khám phá bài học</a>
+            <a class="btn btn--ghost" href="pages/register.html">Tạo tài khoản miễn phí</a>
+          </div>
+          <dl class="hero__stats">
+            <div class="stat">
+              <dt class="stat__label">Bài học</dt>
+              <dd class="stat__value">120+</dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__label">Câu hỏi trắc nghiệm</dt>
+              <dd class="stat__value">800+</dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__label">Vai trò</dt>
+              <dd class="stat__value">3</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero__panel" aria-label="Xem trước flashcard công thức">
+          <div class="hero__panel-head">
+            <h2>Flashcard công thức</h2>
+            <span class="badge">Đang học: Đạo hàm</span>
+          </div>
+          <div class="flashcard">
+            (u · v)' = u'v + uv'
+            <span class="flashcard__caption">Đạo hàm của một tích — bấm để lật thẻ</span>
+          </div>
+          <ul class="mini-list">
+            <li class="mini-list__item"><span>Giới hạn hữu hạn</span><span>12 thẻ</span></li>
+            <li class="mini-list__item"><span>Nguyên hàm cơ bản</span><span>18 thẻ</span></li>
+            <li class="mini-list__item"><span>Lượng giác</span><span>24 thẻ</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section section--alt" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="features-title">Tính năng nổi bật</h2>
+          <p>Bốn nhóm công cụ phục vụ trực tiếp việc học và kiểm tra trên lớp.</p>
+        </header>
+        <div class="grid grid--4">
+          <article class="card">
+            <span class="card__icon" aria-hidden="true">📘</span>
+            <h3 class="card__title">Bài học có cấu trúc</h3>
+            <p class="card__text">Lý thuyết, ví dụ minh họa và bài tập áp dụng tách theo tab để dễ tra cứu.</p>
+            <a class="card__link" href="pages/lesson-detail.html">Xem chi tiết bài học →</a>
+          </article>
+          <article class="card">
+            <span class="card__icon" aria-hidden="true">📝</span>
+            <h3 class="card__title">Mini-quiz tính điểm</h3>
+            <p class="card__text">Bộ câu hỏi trắc nghiệm kèm hẹn giờ, chấm điểm và nêu lý do đáp án đúng.</p>
+            <a class="card__link" href="pages/quiz.html">Thử một quiz →</a>
+          </article>
+          <article class="card">
+            <span class="card__icon" aria-hidden="true">📈</span>
+            <h3 class="card__title">Sơ đồ &amp; đồ thị</h3>
+            <p class="card__text">Vẽ đồ thị hàm số bằng Canvas/SVG, quan sát ảnh hưởng của tham số.</p>
+            <a class="card__link" href="pages/lessons.html">Chọn chủ đề →</a>
+          </article>
+          <article class="card">
+            <span class="card__icon" aria-hidden="true">🧠</span>
+            <h3 class="card__title">Mô phỏng từng bước</h3>
+            <p class="card__text">Lời giải phương trình hiển thị theo từng bước, có thể quay lại bước trước.</p>
+            <a class="card__link" href="pages/lesson-detail.html">Xem lời giải →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roles -->
+    <section class="section" aria-labelledby="roles-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="roles-title">Một hệ thống, ba vai trò</h2>
+          <p>Mỗi tài khoản đăng nhập vào đúng khu vực dành cho vai trò của mình.</p>
+        </header>
+        <div class="grid grid--3">
+          <article class="card card--role">
+            <span class="badge">Học sinh</span>
+            <h3>Tự học và tự kiểm tra</h3>
+            <ul>
+              <li>Xem bài học theo lớp và theo chủ đề</li>
+              <li>Làm quiz, xem lại câu sai</li>
+              <li>Theo dõi tiến độ học tập</li>
+            </ul>
+            <a class="card__link" href="pages/dashboard.html">Mở bảng tiến độ học sinh →</a>
+          </article>
+          <article class="card card--role">
+            <span class="badge">Giáo viên</span>
+            <h3>Giao bài và chấm lớp</h3>
+            <ul>
+              <li>Thêm, sửa, xóa bài học và câu hỏi</li>
+              <li>Giao quiz cho từng lớp</li>
+              <li>Xem bảng điểm và tỉ lệ hoàn thành</li>
+            </ul>
+            <a class="card__link" href="pages/teacher.html">Mở bảng giảng dạy →</a>
+          </article>
+          <article class="card card--role">
+            <span class="badge">Quản trị</span>
+            <h3>Vận hành hệ thống</h3>
+            <ul>
+              <li>Quản lý tài khoản và phân quyền</li>
+              <li>Duyệt nội dung giáo viên gửi</li>
+              <li>Xem thống kê toàn hệ thống</li>
+            </ul>
+            <a class="card__link" href="pages/admin.html">Mở trang quản trị →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta">
+          <h2 id="cta-title">Bắt đầu với ba bước</h2>
+          <p>Đăng ký tài khoản → chọn lớp và chủ đề → làm quiz đầu tiên để xác định mức hiện tại.</p>
+          <div class="hero__actions">
+            <a class="btn btn--ghost" href="pages/register.html">Đăng ký tài khoản</a>
+            <a class="btn btn--ghost" href="pages/lessons.html">Xem danh sách bài học</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section aria-labelledby="footer-about">
+          <h3 id="footer-about">EduMath LMS</h3>
+          <p>Đồ án học phần CSE122 — hệ thống quản lý học tập môn Toán phổ thông, xây dựng bằng HTML, CSS và JavaScript thuần.</p>
+        </section>
+        <nav aria-labelledby="footer-learn">
+          <h3 id="footer-learn">Học tập</h3>
+          <ul class="footer-list">
+            <li><a href="pages/lessons.html">Danh sách bài học</a></li>
+            <li><a href="pages/lesson-detail.html">Chi tiết bài học</a></li>
+            <li><a href="pages/quiz.html">Trắc nghiệm</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-account">
+          <h3 id="footer-account">Tài khoản</h3>
+          <ul class="footer-list">
+            <li><a href="pages/login.html">Đăng nhập</a></li>
+            <li><a href="pages/register.html">Đăng ký</a></li>
+            <li><a href="pages/login.html">Quên mật khẩu</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-docs">
+          <h3 id="footer-docs">Tài liệu</h3>
+          <ul class="footer-list">
+            <li><a href="README.md">Hướng dẫn chạy dự án</a></li>
+            <li><a href="docs/ai-usage-report.md">Báo cáo sử dụng AI</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> EduMath LMS — Nhóm CSE122.</span>
+        <span>Đại học · Học kỳ I 2026–2027</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
