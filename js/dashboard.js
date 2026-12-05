@@ -366,6 +366,14 @@
         head: "Hành động",
         cell: (l) =>
           el("div", { class: "table__actions" }, [
+            owned(l)
+              ? el("a", {
+                  class: "btn btn--primary btn--sm",
+                  href: `lesson-editor.html?id=${encodeURIComponent(l.id)}`,
+                  text: "Soạn nội dung",
+                  "aria-label": `Soạn nội dung cho bài ${l.title}`,
+                })
+              : null,
             el("button", {
               type: "button",
               class: "btn btn--ghost btn--sm",

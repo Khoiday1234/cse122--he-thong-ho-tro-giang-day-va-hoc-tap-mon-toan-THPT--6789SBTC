@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Trang soạn bài học của giáo viên trên EduMath LMS: nhập lý thuyết, ví dụ, bài tập, flashcard công thức, mô phỏng từng bước và đồ thị hàm số." />
+  <title>Soạn bài học — EduMath LMS</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="../js/api.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/lesson-editor.js" defer></script>
+</head>
+<body data-page="lesson-editor">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">∑</span>
+        <span class="brand__text">
+          EduMath
+          <small>Nền tảng học Toán</small>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Trang chủ</a></li>
+          <li><a class="nav-link" href="lessons.html">Bài học</a></li>
+          <li><a class="nav-link" href="quiz.html">Trắc nghiệm</a></li>
+          <li><a class="nav-link" href="../index.html#features">Tính năng</a></li>
+          <li><a class="nav-link" data-role="student" href="dashboard.html">Tiến độ học tập</a></li>
+          <li><a class="nav-link" data-role="teacher" href="teacher.html">Bảng giảng dạy</a></li>
+          <li><a class="nav-link" data-role="teacher" href="lesson-editor.html">Soạn bài</a></li>
+          <li><a class="nav-link" data-role="admin" href="admin.html">Quản trị</a></li>
+          <li class="nav-cta" id="nav-auth">
+            <a class="btn btn--ghost btn--sm" href="login.html">Đăng nhập</a>
+          </li>
+          <li class="nav-cta" data-role="student,teacher,admin">
+            <button type="button" class="btn btn--ghost btn--sm" data-logout>Đăng xuất</button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Chuyển sang giao diện tối" aria-pressed="false">
+          <span class="theme-toggle__icon--light" aria-hidden="true">🌙</span>
+          <span class="theme-toggle__icon--dark" aria-hidden="true">☀️</span>
+        </button>
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="Đường dẫn">
+      <a href="../index.html">Trang chủ</a>
+      <span aria-hidden="true">/</span>
+      <a href="teacher.html">Bảng giảng dạy</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Soạn bài</span>
+    </nav>
+
+    <div id="state-guard" class="alert alert--warning" hidden>
+      <span aria-hidden="true">🔒</span>
+      <p id="guard-text">Trang soạn bài chỉ dành cho giáo viên hoặc quản trị viên đã đăng nhập.</p>
+      <a class="btn btn--primary btn--sm" href="login.html">Đăng nhập giáo viên</a>
+    </div>
+
+    <div id="state-loading">
+      <div class="skeleton skeleton--card"></div>
+      <div class="skeleton skeleton--line"></div>
+      <div class="skeleton skeleton--line"></div>
+    </div>
+
+    <div id="state-error" class="alert alert--error" hidden>
+      <span aria-hidden="true">⚠️</span>
+      <p id="error-text">Không tải được dữ liệu. Kiểm tra lại server hoặc bấm thử lại.</p>
+      <button type="button" class="btn btn--ghost btn--sm" id="retry-load">Thử lại</button>
+    </div>
+
+    <div id="state-empty" class="empty-state" hidden>
+      <p class="empty-state__icon" aria-hidden="true">📭</p>
+      <h3>Không có gì để soạn</h3>
+      <p>Trang này luôn hiển thị biểu mẫu soạn bài cho giáo viên đã đăng nhập.</p>
+    </div>
+
+    <div id="state-success" hidden>
+      <header class="page-head">
+        <h1 id="editor-title">Soạn bài học mới</h1>
+        <p>Điền thông tin chung rồi bổ sung từng khối nội dung: lý thuyết, ví dụ, bài tập tự luyện, flashcard công thức, mô phỏng từng bước và đồ thị. Có thể lưu nháp và quay lại sửa bất cứ lúc nào.</p>
+        <span class="badge badge--accent" id="editor-account"></span>
+      </header>
+
+      <form class="form" id="lesson-form" novalidate>
+        <section class="editor-group" aria-labelledby="grp-info">
+          <header class="editor-group__head">
+            <h2 id="grp-info">Thông tin chung</h2>
+            <p>Nhãn, lớp và chủ đề quyết định cách bài học xuất hiện trong danh sách.</p>
+          </header>
+          <div class="grid grid--2">
+            <div class="field">
+              <label class="field__label" for="f-title">Tiêu đề bài học</label>
+              <input class="input" id="f-title" name="title" type="text" placeholder="Ví dụ: Khảo sát hàm số bậc hai" required />
+              <p class="field__hint">Ngắn gọn, đúng tên bài trong sách giáo khoa.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-grade">Khối lớp</label>
+              <select class="select" id="f-grade" name="grade">
+                <option value="10">Lớp 10</option>
+                <option value="11">Lớp 11</option>
+                <option value="12">Lớp 12</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-topic">Chủ đề</label>
+              <input class="input" id="f-topic" name="topic" type="text" placeholder="Ví dụ: Hàm số" required />
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-duration">Thời lượng (phút)</label>
+              <input class="input" id="f-duration" name="durationMin" type="number" min="5" max="180" step="5" value="45" />
+              <p class="field__hint">Từ 5 đến 180 phút.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-summary">Mô tả ngắn</label>
+              <textarea class="textarea" id="f-summary" name="summary" rows="3" placeholder="Tóm tắt một–hai câu về nội dung bài học."></textarea>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-status">Trạng thái</label>
+              <select class="select" id="f-status" name="status">
+                <option value="draft">Nháp</option>
+                <option value="published">Đã đăng</option>
+              </select>
+              <p class="field__hint">Nút “Lưu nháp” / “Đăng bài” bên dưới sẽ quyết định giá trị cuối cùng.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="editor-group" aria-labelledby="grp-theory">
+          <header class="editor-group__head">
+            <h2 id="grp-theory">Lý thuyết</h2>
+            <p>Mỗi đoạn là một đoạn văn hiển thị theo thứ tự trong tab Lý thuyết.</p>
+            <button type="button" class="btn btn--ghost btn--sm" id="add-theory">＋ Thêm đoạn</button>
+          </header>
+          <div class="editor-list" id="theory-list"></div>
+        </section>
+
+        <section class="editor-group" aria-labelledby="grp-examples">
+          <header class="editor-group__head">
+            <h2 id="grp-examples">Ví dụ</h2>
+            <p>Mỗi ví dụ gồm tên, đề bài và lời giải hiển thị trong tab Ví dụ minh hoạ.</p>
+            <button type="button" class="btn btn--ghost btn--sm" id="add-example">＋ Thêm ví dụ</button>
+          </header>
+          <div class="editor-list" id="examples-list"></div>
+        </section>
+
+        <section class="editor-group" aria-labelledby="grp-exercises">
+          <header class="editor-group__head">
+            <h2 id="grp-exercises">Bài tập tự luyện</h2>
+            <p>Học sinh nhập đáp án và được đối chiếu với đáp án hoặc gợi ý của thầy/cô.</p>
+            <button type="button" class="btn btn--ghost btn--sm" id="add-exercise">＋ Thêm bài tập</button>
+          </header>
+          <div class="editor-list" id="exercises-list"></div>
+        </section>
+
+        <section class="editor-group" aria-labelledby="grp-formulas">
+          <header class="editor-group__head">
+            <h2 id="grp-formulas">Thẻ công thức (flashcard)</h2>
+            <p>Mặt trước là công thức, mặt sau là giải thích; hiển thị ở tab Flashcard.</p>
+            <button type="button" class="btn btn--ghost btn--sm" id="add-formula">＋ Thêm thẻ</button>
+          </header>
+          <div class="editor-list" id="formulas-list"></div>
+        </section>
+
+        <section class="editor-group" aria-labelledby="grp-steps">
+          <header class="editor-group__head">
+            <h2 id="grp-steps">Mô phỏng từng bước</h2>
+            <p>Không bắt buộc. Mỗi bước là một dòng lời giải hiển thị lần lượt trong tab Lời giải từng bước.</p>
+            <button type="button" class="btn btn--ghost btn--sm" id="add-step">＋ Thêm bước</button>
+          </header>
+          <div class="editor-list" id="steps-list"></div>
+        </section>
+
+        <section class="editor-group" aria-labelledby="grp-graph">
+          <header class="editor-group__head">
+            <h2 id="grp-graph">Đồ thị hàm số</h2>
+            <p>Chọn dạng hàm số và điền hệ số để học sinh khảo sát đồ thị tương tác.</p>
+          </header>
+          <div class="field">
+            <label class="field__label" for="g-kind">Dạng hàm số</label>
+            <select class="select" id="g-kind">
+              <option value="none">Không có đồ thị</option>
+              <option value="quadratic">Bậc hai y = ax² + bx + c</option>
+              <option value="linear">Bậc nhất y = ax + b</option>
+              <option value="cubic">Trùng phương y = ax³ + bx² + cx + d</option>
+              <option value="sine">Lượng giác y = A·sin(Bx + C)</option>
+            </select>
+          </div>
+          <div class="grid grid--4" id="graph-fields">
+            <div class="field" data-g-field="a" hidden>
+              <label class="field__label" for="g-a">Hệ số a</label>
+              <input class="input" id="g-a" type="number" step="0.1" placeholder="0" />
+            </div>
+            <div class="field" data-g-field="b" hidden>
+              <label class="field__label" for="g-b">Hệ số b</label>
+              <input class="input" id="g-b" type="number" step="0.1" placeholder="0" />
+            </div>
+            <div class="field" data-g-field="c" hidden>
+              <label class="field__label" for="g-c">Hệ số c</label>
+              <input class="input" id="g-c" type="number" step="0.1" placeholder="0" />
+            </div>
+            <div class="field" data-g-field="d" hidden>
+              <label class="field__label" for="g-d">Hệ số d</label>
+              <input class="input" id="g-d" type="number" step="0.1" placeholder="0" />
+            </div>
+            <div class="field" data-g-field="A" hidden>
+              <label class="field__label" for="g-A">Biên độ A</label>
+              <input class="input" id="g-A" type="number" step="0.1" placeholder="0" />
+            </div>
+            <div class="field" data-g-field="B" hidden>
+              <label class="field__label" for="g-B">Tần số B</label>
+              <input class="input" id="g-B" type="number" step="0.1" placeholder="0" />
+            </div>
+            <div class="field" data-g-field="C" hidden>
+              <label class="field__label" for="g-C">Pha C</label>
+              <input class="input" id="g-C" type="number" step="0.1" placeholder="0" />
+            </div>
+          </div>
+          <p class="field__hint" id="graph-hint">Đồ thị đa thức được vẽ trên khung x ∈ [−8; 8], y ∈ [−10; 10]; đồ thị lượng giác trên khung x ∈ [−2π; 2π]. Vì vậy nên chọn hệ số trong khoảng −10 đến 10 (riêng a của hàm trùng phương nên gần 0). Hệ số đứng đầu phải khác 0.</p>
+        </section>
+
+        <p class="field__error" id="form-error" role="alert" hidden></p>
+
+        <div class="editor-actions">
+          <button type="button" class="btn btn--ghost" id="save-draft">Lưu nháp</button>
+          <button type="button" class="btn btn--primary" id="publish">Đăng bài</button>
+          <a class="btn btn--ghost" href="teacher.html">Về bảng giảng dạy</a>
+          <button type="button" class="btn btn--danger btn--sm" id="discard-draft" hidden>Bỏ bản nháp</button>
+          <span class="editor-actions__note" id="editor-note"></span>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section aria-labelledby="footer-about">
+          <h3 id="footer-about">EduMath LMS</h3>
+          <p>Đồ án học phần CSE122 — hệ thống quản lý học tập môn Toán phổ thông, xây dựng bằng HTML, CSS và JavaScript thuần.</p>
+        </section>
+        <nav aria-labelledby="footer-learn">
+          <h3 id="footer-learn">Học tập</h3>
+          <ul class="footer-list">
+            <li><a href="lessons.html">Danh sách bài học</a></li>
+            <li><a href="lesson-detail.html">Chi tiết bài học</a></li>
+            <li><a href="quiz.html">Trắc nghiệm</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-account">
+          <h3 id="footer-account">Tài khoản</h3>
+          <ul class="footer-list">
+            <li><a href="login.html">Đăng nhập</a></li>
+            <li><a href="register.html">Đăng ký</a></li>
+            <li><a href="login.html">Quên mật khẩu</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-docs">
+          <h3 id="footer-docs">Tài liệu</h3>
+          <ul class="footer-list">
+            <li><a href="../README.md">Hướng dẫn chạy dự án</a></li>
+            <li><a href="../docs/ai-usage-report.md">Báo cáo sử dụng AI</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> EduMath LMS — Nhóm CSE122.</span>
+        <span>Đại học · Học kỳ I 2026–2027</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" role="status" aria-live="polite"></div>
+</body>
+</html>

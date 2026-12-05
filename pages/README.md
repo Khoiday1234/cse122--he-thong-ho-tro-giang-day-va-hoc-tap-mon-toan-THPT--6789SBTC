@@ -95,6 +95,7 @@ Helper trong `js/main.js`: `LMS.el(tag, props, children)` tạo DOM an toàn (d�
 | Trực quan | `.flipcard`, `.flipcard__face`, `.flipcard__front`, `.flipcard__back`, `.flipcard__nav`, `.graph`, `.graph__canvas-wrap`, `.graph__controls`, `.graph__legend`, `.steps`, `.step`, `.step__no`, `.step__body`, `.is-current`, `.is-done` |
 | Quiz | `.quiz`, `.quiz__bar`, `.timer` (+ `.is-warning`, `.is-danger`), `.question`, `.question__title`, `.question__no`, `.options`, `.option` (+ `.is-correct`, `.is-wrong`), `.option__explain`, `.quiz__result`, `.score`, `.progress`, `.progress__bar` (`data-tone="success|danger"`) |
 | Bảng | `.table-wrap`, `.table`, `.table__actions` |
+| Soạn bài | `.editor-list`, `.editor-row`, `.editor-row__head`, `.editor-row__index`, `.editor-group`, `.editor-group__head`, `.editor-actions`, `.editor-actions__note` |
 | Phân trang | `.pagination`, `.page-btn` |
 | Phủ | `.modal`, `.modal__dialog`, `.modal__head`, `.modal__foot`, `.toast-stack`, `.toast`, `.toast--success`, `.toast--error` |
 | Trạng thái | `.alert`, `.alert--success/--warning/--error`, `.empty-state`, `.empty-state__icon`, `.skeleton`, `.skeleton--line`, `.skeleton--card`, `.visually-hidden` |

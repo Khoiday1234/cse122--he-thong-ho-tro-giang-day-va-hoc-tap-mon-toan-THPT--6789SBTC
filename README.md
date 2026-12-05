@@ -72,11 +72,13 @@ Bước 2–4 chỉ là cầu nối cho tới khi có backend thật; mật kh�
 │   ├── lessons.js              # Danh sách bài học: tìm kiếm, lọc, phân trang
 │   ├── lesson-detail.js        # Tabs, flashcard, vẽ đồ thị Canvas, mô phỏng từng bước
 │   ├── quiz.js                 # Đề quiz, hẹn giờ, chấm điểm, lưu lượt làm
-│   └── dashboard.js            # Ba bảng điều khiển học sinh / giáo viên / quản trị
+│   ├── dashboard.js            # Ba bảng điều khiển học sinh / giáo viên / quản trị
+│   └── lesson-editor.js        # Trang soạn bài của giáo viên (lý thuyết, ví dụ, bài tập, flashcard, đồ thị)
 ├── pages/
 │   ├── login.html   register.html
 │   ├── lessons.html  lesson-detail.html  quiz.html
-│   └── dashboard.html  teacher.html  admin.html
+│   ├── dashboard.html  teacher.html  admin.html
+│   └── lesson-editor.html
 ├── data/db.json                # Dữ liệu giả lập (nguồn cho JSON Server và fetch)
 ├── scripts/bundle-demo.awk      # Script gộp demo.html
 └── docs/
@@ -131,6 +133,7 @@ Lớp trạng thái dùng chung: `.skeleton` (đang tải), `.empty-state` (rỗ
 | 7 | `pages/dashboard.html` | KPI học sinh, bài học theo lớp, bảng kết quả quiz |
 | 8 | `pages/teacher.html` | CRUD bài học qua modal, bài mới tự gắn vào tài khoản đang đăng nhập, lọc *Bài của tôi / Tất cả / Bài của đồng nghiệp*, bảng lượt làm bài |
 | 9 | `pages/admin.html` | Bảng người dùng, đổi vai trò, khoá/mở khoá, thống kê, khôi phục dữ liệu mẫu, xuất `db.json` |
+| 10 | `pages/lesson-editor.html` | Giáo viên soạn nội dung bài học: lý thuyết, ví dụ, bài tập, flashcard, các bước mô phỏng, hệ số đồ thị; tự lưu nháp, sửa lại bài đã đăng |
 
 Trực quan hoá môn học: **đồ thị hàm số bằng Canvas** (bậc hai, sin, bậc nhất, bậc ba — kéo slider đổi hệ số, vẽ lại theo dark mode), **flashcard công thức** lật được, **mô phỏng từng bước** giải phương trình bậc hai, **mini-quiz** có giải thích từng câu.
 
@@ -180,7 +183,7 @@ Nhánh hiện tại: `feature/trang-chu` → PR #1 (`feature/trang-chu` → `dev
 
 ### Mốc 2 — deadline 20/12/2026
 - [x] Cấu trúc thư mục + design tokens
-- [x] Đủ 9/9 màn hình trong `index.html` + `pages/` (yêu cầu tối thiểu 70%)
+- [x] Đủ 10/10 màn hình trong `index.html` + `pages/` (yêu cầu tối thiểu 70%)
 - [x] `css/style.css` + `css/responsive.css` + `css/reset.css`, không CSS inline
 - [x] Bốn trạng thái rỗng / đang tải / thành công / lỗi trên mọi trang dữ liệu
 - [x] Menu responsive + dark mode

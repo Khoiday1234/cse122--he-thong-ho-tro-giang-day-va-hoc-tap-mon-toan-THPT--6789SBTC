@@ -42,7 +42,7 @@ Mỗi trang chỉ chịu trách nhiệm render phần nội dung của mình; he
 
 ## 4. Chức năng đã hoàn thành
 
-**Giao diện (Mốc 2)** — 9/9 màn hình, HTML ngữ nghĩa (`header`, `nav`, `main`, `section`, `article`, `footer`), responsive 4 breakpoint, dark mode, đủ 4 trạng thái dữ liệu, không CSS inline.
+**Giao diện (Mốc 2)** — 10/10 màn hình, HTML ngữ nghĩa (`header`, `nav`, `main`, `section`, `article`, `footer`), responsive 4 breakpoint, dark mode, đủ 4 trạng thái dữ liệu, không CSS inline.
 
 **Tương tác & nghiệp vụ (Mốc 3)**
 - Đăng ký/đăng nhập: validate từng trường, đo độ mạnh mật khẩu, lỗi tiếng Việt, phân hướng theo vai trò.
@@ -50,6 +50,7 @@ Mỗi trang chỉ chịu trách nhiệm render phần nội dung của mình; he
 - Chi tiết bài học: tabs bàn phím điều hướng được, ví dụ ẩn/hiện lời giải, bài tập tự chấm, flashcard lật theo bộ, đồ thị Canvas theo hệ số, mô phỏng từng bước.
 - Quiz: chọn đề, đếm ngược, tự nộp khi hết giờ, tô màu đúng/sai kèm giải thích, lưu lượt làm.
 - Giáo viên: CRUD bài học qua modal có xác nhận xóa. Mỗi bài học lưu thêm `ownerId`/`ownerName`; bài tạo mới tự gắn vào tài khoản đang đăng nhập (`LMSApi.create` stamp), bảng giảng dạy lọc được *Bài của tôi / Tất cả / Bài của đồng nghiệp* và khoá nút Sửa–Xoá với bài của người khác.
+- Soạn bài (`pages/lesson-editor.html` + `js/lesson-editor.js`): giáo viên viết trực tiếp lý thuyết, ví dụ kèm lời giải, bài tập tự luyện, cặp flashcard, các bước mô phỏng và hệ số đồ thị; form kiểm tra từng khối (không cho tồn tại ví dụ thiếu lời giải, hệ số `a = 0` với parabol…), tự lưu nháp vào `sessionStorage` và xác nhận trước khi rời trang khi chưa lưu.
 - Quản trị: đổi vai trò, khóa/mở tài khoản, thống kê, khôi phục dữ liệu mẫu.
 - AI mở rộng (`LMSApi.explainStep`): input → validate → xử lý → kết quả theo bước → giải thích → người dùng chấp nhận/nhập lại.
 
