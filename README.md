@@ -6,6 +6,29 @@ Chỉ dùng **HTML5 + CSS3 + JavaScript thuần (ES6+)**, không framework, khô
 
 ---
 
+## Demo công khai
+
+<https://khoiday1234.github.io/cse122--he-thong-ho-tro-giang-day-va-hoc-tap-mon-toan-THPT--6789SBTC/>
+
+Mở link là dùng được ngay, không cần cài gì — đăng nhập bằng tài khoản demo bên dưới. Trang chạy trên GitHub Pages (giao thức `https`) nên `fetch("data/db.json")` hoạt động bình thường.
+
+| Trang | Đường dẫn |
+| --- | --- |
+| Trang chủ | `…/cse122--…-6789SBTC/` |
+| Danh sách bài học | `…/pages/lessons.html` |
+| Chi tiết bài học | `…/pages/lesson-detail.html?id=l01` |
+| Trắc nghiệm | `…/pages/quiz.html` |
+| Tiến độ học sinh | `…/pages/dashboard.html` |
+| Bảng giảng dạy | `…/pages/teacher.html` |
+| Soạn bài | `…/pages/lesson-editor.html` |
+| Quản trị | `…/pages/admin.html` |
+| Đăng nhập / đăng ký | `…/pages/login.html`, `…/pages/register.html` |
+| Bản một file | `…/demo.html` |
+
+> Nguồn Pages hiện lấy từ nhánh `feature/trang-chu`. Khi PR vào `dev` được duyệt và merge lên `main`, đổi nguồn sang `main` trong **Settings → Pages** để demo luôn gắn với bản cuối kỳ.
+
+---
+
 ## Chạy dự án
 
 Cách 1 — **Live Server (khuyến nghị, cần thiết cho các trang có dữ liệu)**:
@@ -205,7 +228,7 @@ Nhánh hiện tại: `feature/trang-chu` → PR #1 (`feature/trang-chu` → `dev
 - [x] `README.md` hướng dẫn chạy + phân công
 - [ ] Screenshots giao diện
 - [ ] Merge `dev` → `main`
-- [ ] Deploy Demo (GitHub Pages / Vercel / Netlify)
+- [x] Deploy Demo — GitHub Pages: <https://khoiday1234.github.io/cse122--he-thong-ho-tro-giang-day-va-hoc-tap-mon-toan-THPT--6789SBTC/> (nguồn: nhánh `feature/trang-chu`)
 - [ ] Cập nhật link GitHub, Figma, Demo trên LMS
 
 ---
