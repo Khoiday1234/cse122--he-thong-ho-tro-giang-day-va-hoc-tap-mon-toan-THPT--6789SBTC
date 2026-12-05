@@ -73,6 +73,7 @@ Quy tắc: bật/ẩn bằng `node.hidden = true/false`, không xoá node.
 | `LMSApi.submitAttempt({ quizId, answers, durationUsed })` | `{ score, total, percent, detail }` |
 | `LMSApi.explainStep("x^2-5x+6=0")` | `{ status: "result" \| "need-input" \| "rejected", steps, explanation, message }` |
 | `LMSApi.resetDemoData()` | reset localStorage về `data/db.json` |
+| `LMSApi.exportDb()` | chuỗi JSON đã thụt lề 2 space của toàn bộ DB hiện hành (có `meta.exportedAt`) — dùng cho nút `#export-db` |
 
 Helper trong `js/main.js`: `LMS.el(tag, props, children)` tạo DOM an toàn (dùng `text:` thay vì `innerHTML`), `LMS.fmtDate(iso)`, `LMS.toast(message, "success"|"error")`.
 

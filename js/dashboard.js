@@ -67,6 +67,39 @@
     return `${Math.floor(total / 60)}m ${String(total % 60).padStart(2, "0")}s`;
   };
 
+  // ---------- Xuất dữ liệu ----------
+  // localStorage chỉ sống trên một máy. Nút này tải toàn bộ DB hiện hành ra file để
+  // dán ngược vào data/db.json, đưa nội dung giáo viên thêm vào commit.
+  async function exportDbFile() {
+    const button = $("export-db");
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Đang xuất…";
+    }
+    try {
+      const json = await LMSApi.exportDb();
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = el("a", { href: url, download: "db.json" });
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      const count = JSON.parse(json);
+      toast(
+        `Đã tải db.json (${count.lessons.length} bài học, ${count.quizzes.length} đề quiz). Thay thế data/db.json rồi commit để lưu vĩnh viễn.`,
+        "success"
+      );
+    } catch (error) {
+      toast(error.message || "Không xuất được dữ liệu.", "error");
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = "Xuất dữ liệu ra file JSON";
+      }
+    }
+  }
+
   // ---------- Modal dùng chung ----------
   // Ẩn/hiện qua hidden; Escape và click nền tối đóng; focus vào dialog khi mở,
   // trả focus về phần tử đã mở khi đóng.
@@ -229,6 +262,7 @@
     $("confirm-delete")?.addEventListener("click", confirmDeleteLesson);
     $("quiz-filter")?.addEventListener("change", renderTeacherAttempts);
     $("owner-filter")?.addEventListener("change", renderLessonTable);
+    $("export-db")?.addEventListener("click", exportDbFile);
   }
 
   async function loadTeacherData() {
@@ -522,6 +556,7 @@
       renderUserTable();
     });
     $("reset-demo")?.addEventListener("click", resetDemoData);
+    $("export-db")?.addEventListener("click", exportDbFile);
   }
 
   async function initAdmin() {

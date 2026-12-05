@@ -41,6 +41,17 @@ Cách 4 — bản một file không cần thư mục: mở `demo.html` bằng do
 
 Dữ liệu mẫu gồm 6 bài học (`l01`–`l06`, trong đó `l06` ở trạng thái bản nháp), 3 đề quiz (`q01`–`q03`), 6 người dùng, 3 lượt làm bài. Mỗi bài học có `ownerId` + `ownerName` để gắn với tài khoản giáo viên đã tạo ra nó (`l01`, `l02`, `l06` → cô Lê Thị Hương; `l03`–`l05` → cô Võ Gia Hân). Nút **"Khôi phục dữ liệu mẫu"** ở trang quản trị xoá `localStorage` và nạp lại `data/db.json`.
 
+### Đưa nội dung giáo viên thêm vào mã nguồn
+
+Mọi thao tác CRUD chỉ ghi vào `localStorage` của trình duyệt đang dùng. Để bài do giáo viên tạo xuất hiện với mọi máy (và trên bản deploy):
+
+1. Đăng nhập giáo viên → tạo/sửa bài như bình thường.
+2. Bấm **"Xuất dữ liệu ra file JSON"** ở trang `pages/teacher.html` hoặc `pages/admin.html` → tải về file `db.json`.
+3. Thay nội dung file đó cho `data/db.json` trong repo.
+4. Kiểm tra `data/db.json` mở được bằng JSON (`node -e "require('./data/db.json')"`), rồi commit `feat:`.
+
+Bước 2–4 chỉ là cầu nối cho tới khi có backend thật; mật khẩu trong file vẫn là văn bản rõ vì đây là dữ liệu demo.
+
 ---
 
 ## Cấu trúc thư mục
@@ -119,7 +130,7 @@ Lớp trạng thái dùng chung: `.skeleton` (đang tải), `.empty-state` (rỗ
 | 6 | `pages/quiz.html` | Chọn đề, hẹn giờ đếm ngược, chấm và tô màu đáp án, giải thích, lưu lượt làm |
 | 7 | `pages/dashboard.html` | KPI học sinh, bài học theo lớp, bảng kết quả quiz |
 | 8 | `pages/teacher.html` | CRUD bài học qua modal, bài mới tự gắn vào tài khoản đang đăng nhập, lọc *Bài của tôi / Tất cả / Bài của đồng nghiệp*, bảng lượt làm bài |
-| 9 | `pages/admin.html` | Bảng người dùng, đổi vai trò, khoá/mở khoá, thống kê, khôi phục dữ liệu mẫu |
+| 9 | `pages/admin.html` | Bảng người dùng, đổi vai trò, khoá/mở khoá, thống kê, khôi phục dữ liệu mẫu, xuất `db.json` |
 
 Trực quan hoá môn học: **đồ thị hàm số bằng Canvas** (bậc hai, sin, bậc nhất, bậc ba — kéo slider đổi hệ số, vẽ lại theo dark mode), **flashcard công thức** lật được, **mô phỏng từng bước** giải phương trình bậc hai, **mini-quiz** có giải thích từng câu.
 

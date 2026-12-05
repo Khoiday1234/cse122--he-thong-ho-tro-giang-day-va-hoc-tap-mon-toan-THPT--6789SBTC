@@ -114,6 +114,14 @@
       });
     },
 
+    // Xuất toàn bộ DB hiện hành (đang nằm trong localStorage) thành chuỗi JSON đẹp,
+    // để dán ngược vào data/db.json và commit — biến nội dung demo thành nội dung của repo.
+    async exportDb() {
+      const db = await loadDb();
+      db.meta = { ...(db.meta || {}), exportedAt: new Date().toISOString() };
+      return JSON.stringify(db, null, 2);
+    },
+
     async resetDemoData() {
       localStorage.removeItem(DB_KEY);
       localStorage.removeItem("edumath-flips-v1");

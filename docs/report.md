@@ -67,7 +67,7 @@ Mỗi trang chỉ chịu trách nhiệm render phần nội dung của mình; he
 ## 6. Hạn chế và hướng phát triển
 
 - Chưa có backend thật; `password` lưu ở dạng văn bản rõ trong `data/db.json` phục vụ demo, sản phẩm thật phải băm mật khẩu phía server.
-- Toàn bộ dữ liệu (kể cả `ownerId`) chỉ bền trong `localStorage` của từng trình duyệt: hai giáo viên trên hai máy không thấy bài của nhau, và bài giáo viên tạo sẽ mất khi xoá dữ liệu duyệt web. Muốn cố định nội dung vào repo thì sao chép mảng tương ứng từ `localStorage` sang `data/db.json` rồi commit.
+- Toàn bộ dữ liệu (kể cả `ownerId`) chỉ bền trong `localStorage` của từng trình duyệt: hai giáo viên trên hai máy không thấy bài của nhau, và bài giáo viên tạo sẽ mất khi xoá dữ liệu duyệt web. Trang quản trị và bảng giảng dạy có nút **"Xuất dữ liệu ra file JSON"** (`LMSApi.exportDb`) tải toàn bộ DB hiện hành ra file; thay file đó cho `data/db.json` rồi commit thì nội dung được cố định trong mã nguồn. Hướng lâu dài là thay mock API bằng backend thật (JSON Server ở bước phát triển, Supabase/Firebase khi triển khai).
 - Đồ thị vẽ bằng Canvas tự viết, chưa có MathJax/Chart.js; hàm lượng giác chưa hỗ trợ cos và tiếp tuyến.
 - Chưa có phần mềm nhập công thức, chưa có nhập vai bởi quản trị, chưa có biểu đồ phân bố điểm.
 - Video OBS, screenshots và deploy demo nằm ở Mốc 4.
