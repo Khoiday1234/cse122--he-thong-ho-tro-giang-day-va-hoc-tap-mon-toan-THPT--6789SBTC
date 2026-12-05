@@ -4,7 +4,7 @@
 (() => {
   "use strict";
 
-  const DB_KEY = "edumath-db-v1";
+  const DB_KEY = "edumath-db-v2";
   const SESSION_KEY = "edumath-session-v1";
   const LATENCY = 260; // mô phỏng độ trễ mạng để thấy trạng thái "đang tải"
 
@@ -17,6 +17,14 @@
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   const clone = (value) => JSON.parse(JSON.stringify(value));
+
+  const readSession = () => {
+    const raw = localStorage.getItem(SESSION_KEY);
+    return raw ? JSON.parse(raw) : null;
+  };
+
+  // DB_KEY đổi sang v2 vì bài học có thêm ownerId/ownerName — dọn bản cache cũ để nạp lại seed.
+  localStorage.removeItem("edumath-db-v1");
 
   const publicUser = (user) => {
     if (!user) return null;
@@ -76,6 +84,13 @@
     async create(resource, payload, prefix = "x") {
       return mutate((db) => {
         const row = { ...payload, id: payload.id || nextId(db[resource] || [], prefix) };
+        if (resource === "lessons" && !row.ownerId) {
+          const author = readSession();
+          if (author) {
+            row.ownerId = author.id;
+            row.ownerName = author.name;
+          }
+        }
         db[resource] = db[resource] || [];
         db[resource].unshift(row);
         return clone(row);

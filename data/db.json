@@ -1,8 +1,8 @@
 {
   "meta": {
     "name": "EduMath LMS demo data",
-    "version": 1,
-    "note": "Dữ liệu giả lập cho Mốc 3. Chạy JSON Server: npx json-server --watch data/db.json --port 3000"
+    "version": 2,
+    "note": "Dữ liệu giả lập cho Mốc 3. Mỗi bài học có ownerId/ownerName để gắn theo tài khoản giáo viên. Chạy JSON Server: npx json-server --watch data/db.json --port 3000"
   },
   "users": [
     {
@@ -72,6 +72,8 @@
   "lessons": [
     {
       "id": "l01",
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
       "title": "Khảo sát hàm số bậc hai",
       "grade": 10,
       "topic": "Hàm số",
@@ -111,6 +113,8 @@
     },
     {
       "id": "l02",
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
       "title": "Phương trình bậc hai một ẩn",
       "grade": 10,
       "topic": "Phương trình",
@@ -155,6 +159,8 @@
     },
     {
       "id": "l03",
+      "ownerId": "u06",
+      "ownerName": "Võ Gia Hân",
       "title": "Hàm số lượng giác y = A·sin(Bx + C)",
       "grade": 11,
       "topic": "Lượng giác",
@@ -194,6 +200,8 @@
     },
     {
       "id": "l04",
+      "ownerId": "u06",
+      "ownerName": "Võ Gia Hân",
       "title": "Cấp số cộng",
       "grade": 11,
       "topic": "Dãy số",
@@ -233,6 +241,8 @@
     },
     {
       "id": "l05",
+      "ownerId": "u06",
+      "ownerName": "Võ Gia Hân",
       "title": "Nguyên hàm cơ bản",
       "grade": 12,
       "topic": "Tích phân",
@@ -272,6 +282,8 @@
     },
     {
       "id": "l06",
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
       "title": "Xác suất của biến cố",
       "grade": 11,
       "topic": "Tổ hợp — Xác suất",

@@ -49,7 +49,7 @@ Mỗi trang chỉ chịu trách nhiệm render phần nội dung của mình; he
 - Danh sách bài học: tìm kiếm debounce, lọc lớp + chủ đề, phân trang, deep link `?grade=11&q=…`.
 - Chi tiết bài học: tabs bàn phím điều hướng được, ví dụ ẩn/hiện lời giải, bài tập tự chấm, flashcard lật theo bộ, đồ thị Canvas theo hệ số, mô phỏng từng bước.
 - Quiz: chọn đề, đếm ngược, tự nộp khi hết giờ, tô màu đúng/sai kèm giải thích, lưu lượt làm.
-- Giáo viên: CRUD bài học qua modal có xác nhận xóa.
+- Giáo viên: CRUD bài học qua modal có xác nhận xóa. Mỗi bài học lưu thêm `ownerId`/`ownerName`; bài tạo mới tự gắn vào tài khoản đang đăng nhập (`LMSApi.create` stamp), bảng giảng dạy lọc được *Bài của tôi / Tất cả / Bài của đồng nghiệp* và khoá nút Sửa–Xoá với bài của người khác.
 - Quản trị: đổi vai trò, khóa/mở tài khoản, thống kê, khôi phục dữ liệu mẫu.
 - AI mở rộng (`LMSApi.explainStep`): input → validate → xử lý → kết quả theo bước → giải thích → người dùng chấp nhận/nhập lại.
 
@@ -59,13 +59,15 @@ Mỗi trang chỉ chịu trách nhiệm render phần nội dung của mình; he
 | --- | --- | --- |
 | Tĩnh | Soi `style=`, `<style`, đối chiếu class dùng trong HTML với `css/style.css`, đếm cặp thẻ và cặp `{}` | Cân bằng, không CSS inline |
 | Luồng | Đăng ký → đăng nhập 3 vai trò → học bài → làm quiz → xem lại kết quả | _(chạy thủ công bằng Live Server)_ |
+| Phân quyền nội dung | Harness DOM bằng Node `vm` nạp `js/api.js` + `js/dashboard.js` rồi mô phỏng hai tài khoản giáo viên (`u02`, `u06`) | Lọc đúng theo tác giả; bài của đồng nghiệp bị khoá Sửa/Xoá; tạo mới sinh `ownerId` và xoá qua modal chạy đúng |
 | Responsive | Co cửa sổ 1440 → 1024 → 860 → 640 → 390 px | _(cần chụp minh chứng)_ |
 | Trạng thái | Lọc từ khoá không tồn tại (rỗng), tắt server (lỗi), thao tác CRUD (thành công) | _(cần chụp minh chứng)_ |
 | Accessibility | Skip link, `aria-expanded`, `aria-selected`, `role="timer"`, label cho mọi input | Đã gắn |
 
 ## 6. Hạn chế và hướng phát triển
 
-- Chưa có backend thật; `password` lưu明文 trong `data/db.json` phục vụ demo, sản phẩm thật phải băm mật khẩu phía server.
+- Chưa có backend thật; `password` lưu ở dạng văn bản rõ trong `data/db.json` phục vụ demo, sản phẩm thật phải băm mật khẩu phía server.
+- Toàn bộ dữ liệu (kể cả `ownerId`) chỉ bền trong `localStorage` của từng trình duyệt: hai giáo viên trên hai máy không thấy bài của nhau, và bài giáo viên tạo sẽ mất khi xoá dữ liệu duyệt web. Muốn cố định nội dung vào repo thì sao chép mảng tương ứng từ `localStorage` sang `data/db.json` rồi commit.
 - Đồ thị vẽ bằng Canvas tự viết, chưa có MathJax/Chart.js; hàm lượng giác chưa hỗ trợ cos và tiếp tuyến.
 - Chưa có phần mềm nhập công thức, chưa có nhập vai bởi quản trị, chưa có biểu đồ phân bố điểm.
 - Video OBS, screenshots và deploy demo nằm ở Mốc 4.

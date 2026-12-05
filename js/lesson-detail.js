@@ -135,7 +135,8 @@
       el("span", {
         class: lesson.status === "published" ? "badge badge--success" : "badge",
         text: `Trạng thái: ${statusLabel}`,
-      })
+      }),
+      lesson.ownerName ? el("span", { class: "badge", text: `Giáo viên: ${lesson.ownerName}` }) : null
     );
 
     renderTheory();

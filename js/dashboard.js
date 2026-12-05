@@ -206,7 +206,16 @@
   // =====================================================================
   // B) pages/teacher.html — Giáo viên (CRUD bài học + bảng điểm)
   // =====================================================================
-  const teacher = { lessons: [], attempts: [], quizzes: [], editingId: null, deleteId: null };
+  const teacher = {
+    lessons: [],
+    attempts: [],
+    quizzes: [],
+    editingId: null,
+    deleteId: null,
+    session: null,
+  };
+
+  const owned = (lesson) => Boolean(teacher.session) && lesson.ownerId === teacher.session.id;
   let lessonModal = null;
   let confirmModal = null;
 
@@ -219,6 +228,7 @@
     $("lesson-form")?.addEventListener("submit", saveLesson);
     $("confirm-delete")?.addEventListener("click", confirmDeleteLesson);
     $("quiz-filter")?.addEventListener("change", renderTeacherAttempts);
+    $("owner-filter")?.addEventListener("change", renderLessonTable);
   }
 
   async function loadTeacherData() {
@@ -241,6 +251,7 @@
       showGuard();
       return;
     }
+    teacher.session = session;
     showState("loading");
     try {
       await loadTeacherData();
@@ -265,15 +276,47 @@
     const wrap = $("lessons-table");
     const empty = $("lessons-empty");
     if (!wrap || !empty) return;
-    if (!teacher.lessons.length) {
+    const scope = $("owner-filter") ? $("owner-filter").value : "mine";
+    const mine = teacher.lessons.filter(owned);
+    const rows = scope === "all" ? teacher.lessons : scope === "others" ? teacher.lessons.filter((l) => !owned(l)) : mine;
+
+    const count = $("lessons-count");
+    if (count) {
+      count.textContent = `Bạn có ${mine.length} / ${teacher.lessons.length} bài học trong hệ thống · đang xem ${rows.length} bài.`;
+    }
+    const authorHint = $("lessons-author-hint");
+    if (authorHint) authorHint.textContent = teacher.session ? `Tài khoản: ${teacher.session.name}` : "";
+
+    if (!rows.length) {
       wrap.hidden = true;
       empty.hidden = false;
+      const title = $("lessons-empty-title");
+      const text = $("lessons-empty-hint");
+      if (title && text) {
+        if (scope === "mine" && teacher.lessons.length) {
+          title.textContent = "Bạn chưa tạo bài học nào";
+          text.textContent = `${teacher.lessons.length} bài đã tồn tại do giáo viên khác phụ trách. Bấm “Thêm bài học” để tạo bài của riêng bạn, hoặc chuyển bộ lọc để xem bài của đồng nghiệp.`;
+        } else {
+          title.textContent = "Chưa có bài học";
+          text.textContent = "Bấm “Thêm bài học” để tạo bài đầu tiên.";
+        }
+      }
       return;
     }
     empty.hidden = true;
     wrap.hidden = false;
-    renderTable(wrap, teacher.lessons, [
-      { head: "Tiêu đề", cell: (l) => l.title },
+    renderTable(wrap, rows, [
+      {
+        head: "Tiêu đề",
+        cell: (l) =>
+          el("div", { class: "stack stack--tight" }, [
+            el("span", { text: l.title }),
+            owned(l)
+              ? el("span", { class: "badge badge--accent", text: "Bài của bạn" })
+              : null,
+          ]),
+      },
+      { head: "Tác giả", cell: (l) => l.ownerName || "Chưa gán" },
       { head: "Lớp", cell: (l) => `Lớp ${l.grade}` },
       { head: "Chủ đề", cell: (l) => l.topic },
       {
@@ -293,14 +336,20 @@
               type: "button",
               class: "btn btn--ghost btn--sm",
               text: "Sửa",
-              "aria-label": `Sửa bài học ${l.title}`,
+              disabled: !owned(l),
+              "aria-label": owned(l)
+                ? `Sửa bài học ${l.title}`
+                : `Chỉ tác giả ${l.ownerName || "khác"} mới sửa được bài ${l.title}`,
               onclick: () => openLessonForm(l),
             }),
             el("button", {
               type: "button",
               class: "btn btn--danger btn--sm",
               text: "Xoá",
-              "aria-label": `Xoá bài học ${l.title}`,
+              disabled: !owned(l),
+              "aria-label": owned(l)
+                ? `Xoá bài học ${l.title}`
+                : `Chỉ tác giả ${l.ownerName || "khác"} mới xoá được bài ${l.title}`,
               onclick: () => askDeleteLesson(l),
             }),
           ]),
@@ -347,8 +396,18 @@
 
   function openLessonForm(lesson) {
     if (!lessonModal) return;
+    if (lesson && !owned(lesson)) {
+      toast(`Bài “${lesson.title}” do ${lesson.ownerName || "giáo viên khác"} phụ trách — bạn chỉ xem được.`, "warning");
+      return;
+    }
     teacher.editingId = lesson ? lesson.id : null;
     $("lesson-modal-title").textContent = lesson ? "Sửa bài học" : "Thêm bài học";
+    const note = $("f-owner-note");
+    if (note) {
+      note.textContent = lesson
+        ? `Bài này thuộc tài khoản ${lesson.ownerName || teacher.session.name}. Sửa xong chỉ ảnh hưởng bài của bạn.`
+        : `Bài học mới sẽ gắn vào tài khoản ${teacher.session.name} (${teacher.session.email}).`;
+    }
     $("f-title").value = lesson ? lesson.title : "";
     $("f-grade").value = lesson ? String(lesson.grade) : "10";
     $("f-topic").value = lesson ? lesson.topic : "";
@@ -396,12 +455,14 @@
     try {
       if (teacher.editingId) {
         await LMSApi.update("lessons", teacher.editingId, patch);
-        toast("Đã cập nhật bài học.", "success");
+        toast("Đã cập nhật bài học của bạn.", "success");
       } else {
         await LMSApi.create(
           "lessons",
           {
             ...patch,
+            ownerId: teacher.session.id,
+            ownerName: teacher.session.name,
             theory: [],
             examples: [],
             exercises: [],
@@ -411,7 +472,9 @@
           },
           "l"
         );
-        toast("Đã thêm bài học mới.", "success");
+        const filter = $("owner-filter");
+        if (filter) filter.value = "mine";
+        toast(`Đã thêm bài học mới vào tài khoản ${teacher.session.name}.`, "success");
       }
       lessonModal.close();
       await reloadTeacher();
@@ -422,6 +485,10 @@
 
   function askDeleteLesson(lesson) {
     if (!confirmModal) return;
+    if (!owned(lesson)) {
+      toast(`Không xoá được: bài này thuộc tài khoản ${lesson.ownerName || "khác"}.`, "warning");
+      return;
+    }
     teacher.deleteId = lesson.id;
     $("confirm-text").textContent =
       `Bài học “${lesson.title}” sẽ bị xoá vĩnh viễn khỏi hệ thống và không thể hoàn tác.`;

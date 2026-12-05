@@ -64,7 +64,7 @@ Quy tắc: bật/ẩn bằng `node.hidden = true/false`, không xoá node.
 | --- | --- |
 | `LMSApi.list(resource, filter)` | mảng; `resource` ∈ `users`, `lessons`, `quizzes`, `attempts`, `progress`, `announcements`. `filter` dạng `{ grade: 11 }` hoặc `{ q: "parabol" }` để tìm kiếm tự do |
 | `LMSApi.find(resource, id)` | một bản ghi hoặc `null` |
-| `LMSApi.create(resource, payload, prefix)` | bản ghi mới |
+| `LMSApi.create(resource, payload, prefix)` | bản ghi mới. Với `resource === "lessons"`, nếu `payload` thiếu `ownerId` thì api.js tự stamp `ownerId`/`ownerName` từ phiên đang đăng nhập |
 | `LMSApi.update(resource, id, patch)` | bản ghi đã sửa |
 | `LMSApi.remove(resource, id)` | `true`/`false` |
 | `LMSApi.login(dangNhapHoacEmail, matKhau)` | session `{ id, name, email, role, grade, home }` hoặc ném `Error` có `message` tiếng Việt |
@@ -78,11 +78,13 @@ Helper trong `js/main.js`: `LMS.el(tag, props, children)` tạo DOM an toàn (d�
 
 **Không dùng `innerHTML` với dữ liệu lấy từ DB** — dùng `LMS.el` hay gán `textContent` để tránh XSS.
 
+**Quy ước quyền sở hữu bài học.** Mỗi bản ghi trong `lessons` có `ownerId` (id user) và `ownerName` (để hiển thị, không cần join bảng `users`). Bài do ai tạo người đó sửa/xoá; các giáo viên khác chỉ xem. Trang `teacher.html` dùng select `#owner-filter` với ba giá trị `mine` (mặc định) / `all` / `others`, in số liệu ra `#lessons-count` và `#lessons-author-hint`; hộp thoại thêm/sửa ghi rõ tài khoản sở hữu vào `#f-owner-note`. Trang `lessons.html` và `lesson-detail.html` chỉ hiển thị `ownerName` như thông tin tác giả, không lọc theo owner.
+
 ## 4. Class có sẵn (không tự chế thêm)
 
 | Nhóm | Class |
 | --- | --- |
-| Bố cục | `.container`, `.container--narrow`, `.page`, `.page-head`, `.section`, `.section--alt`, `.grid`, `.grid--2/3/4`, `.stack`, `.row`, `.split`, `.breadcrumb` |
+| Bố cục | `.container`, `.container--narrow`, `.page`, `.page-head`, `.section`, `.section--alt`, `.grid`, `.grid--2/3/4`, `.stack`, `.stack--tight`, `.row`, `.split`, `.breadcrumb` |
 | Nút | `.btn`, `.btn--primary`, `.btn--ghost`, `.btn--danger`, `.btn--sm`, `.btn--block`, `.icon-btn` |
 | Card | `.card`, `.card--static`, `.card--role`, `.card__icon`, `.card__title`, `.card__text`, `.card__link`, `.card__meta` |
 | Label | `.badge`, `.badge--accent`, `.badge--success`, `.badge--danger`, `.avatar`, `.user-chip` |

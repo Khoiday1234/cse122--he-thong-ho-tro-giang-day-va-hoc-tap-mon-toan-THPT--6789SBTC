@@ -242,6 +242,11 @@ code,
   gap: var(--space-4);
 }
 
+.stack--tight {
+  gap: var(--space-1);
+  justify-items: start;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;

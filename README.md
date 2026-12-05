@@ -39,7 +39,7 @@ Cách 4 — bản một file không cần thư mục: mở `demo.html` bằng do
 | Giáo viên | `teacher@edumath.vn` (`teacher`) | `123456` | `pages/teacher.html` |
 | Quản trị | `admin@edumath.vn` (`admin`) | `123456` | `pages/admin.html` |
 
-Dữ liệu mẫu gồm 6 bài học (`l01`–`l06`, trong đó `l06` ở trạng thái bản nháp), 3 đề quiz (`q01`–`q03`), 6 người dùng, 3 lượt làm bài. Nút **"Khôi phục dữ liệu mẫu"** ở trang quản trị xoá `localStorage` và nạp lại `data/db.json`.
+Dữ liệu mẫu gồm 6 bài học (`l01`–`l06`, trong đó `l06` ở trạng thái bản nháp), 3 đề quiz (`q01`–`q03`), 6 người dùng, 3 lượt làm bài. Mỗi bài học có `ownerId` + `ownerName` để gắn với tài khoản giáo viên đã tạo ra nó (`l01`, `l02`, `l06` → cô Lê Thị Hương; `l03`–`l05` → cô Võ Gia Hân). Nút **"Khôi phục dữ liệu mẫu"** ở trang quản trị xoá `localStorage` và nạp lại `data/db.json`.
 
 ---
 
@@ -118,7 +118,7 @@ Lớp trạng thái dùng chung: `.skeleton` (đang tải), `.empty-state` (rỗ
 | 5 | `pages/lesson-detail.html` | 5 tab: lý thuyết, ví dụ, bài tập, flashcard lật, đồ thị Canvas + mô phỏng từng bước |
 | 6 | `pages/quiz.html` | Chọn đề, hẹn giờ đếm ngược, chấm và tô màu đáp án, giải thích, lưu lượt làm |
 | 7 | `pages/dashboard.html` | KPI học sinh, bài học theo lớp, bảng kết quả quiz |
-| 8 | `pages/teacher.html` | CRUD bài học qua modal, bảng lượt làm bài, lọc theo đề |
+| 8 | `pages/teacher.html` | CRUD bài học qua modal, bài mới tự gắn vào tài khoản đang đăng nhập, lọc *Bài của tôi / Tất cả / Bài của đồng nghiệp*, bảng lượt làm bài |
 | 9 | `pages/admin.html` | Bảng người dùng, đổi vai trò, khoá/mở khoá, thống kê, khôi phục dữ liệu mẫu |
 
 Trực quan hoá môn học: **đồ thị hàm số bằng Canvas** (bậc hai, sin, bậc nhất, bậc ba — kéo slider đổi hệ số, vẽ lại theo dark mode), **flashcard công thức** lật được, **mô phỏng từng bước** giải phương trình bậc hai, **mini-quiz** có giải thích từng câu.

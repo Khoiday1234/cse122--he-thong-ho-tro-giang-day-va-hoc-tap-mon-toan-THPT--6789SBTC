@@ -100,12 +100,24 @@
       <section class="section" aria-labelledby="lessons-title">
         <header class="section-head">
           <h2 id="lessons-title">Danh sách bài học</h2>
-          <p>Bài “Đã đăng” hiển thị với học sinh; bài “Nháp” chỉ giáo viên thấy.</p>
+          <p>Bài “Đã đăng” hiển thị với học sinh; bài “Nháp” chỉ giáo viên thấy. Mỗi bài gắn với tài khoản đã tạo ra nó.</p>
         </header>
+        <div class="toolbar">
+          <div class="field">
+            <label class="field__label" for="owner-filter">Phạm vi hiển thị</label>
+            <select class="select" id="owner-filter">
+              <option value="mine" selected>Bài của tôi</option>
+              <option value="all">Tất cả bài học</option>
+              <option value="others">Bài của đồng nghiệp</option>
+            </select>
+            <p class="field__hint" id="lessons-author-hint"></p>
+          </div>
+          <p class="toolbar__result" id="lessons-count" role="status" aria-live="polite">Đang tải…</p>
+        </div>
         <div id="lessons-empty" class="empty-state" hidden>
           <p class="empty-state__icon" aria-hidden="true">📚</p>
-          <h3>Chưa có bài học</h3>
-          <p>Bấm “Thêm bài học” để tạo bài đầu tiên.</p>
+          <h3 id="lessons-empty-title">Chưa có bài học</h3>
+          <p id="lessons-empty-hint">Bấm “Thêm bài học” để tạo bài đầu tiên.</p>
         </div>
         <div id="lessons-table" class="table-wrap" hidden></div>
       </section>
@@ -173,6 +185,7 @@
             <option value="published">Đã đăng</option>
           </select>
         </div>
+        <p class="field__hint" id="f-owner-note">Bài học mới sẽ được gắn vào tài khoản giáo viên đang đăng nhập.</p>
         <p class="field__error" id="f-error" hidden>Vui lòng điền tiêu đề, chủ đề và thời lượng hợp lệ.</p>
         <div class="form__foot">
           <button type="button" class="btn btn--ghost" data-close-modal>Huỷ</button>

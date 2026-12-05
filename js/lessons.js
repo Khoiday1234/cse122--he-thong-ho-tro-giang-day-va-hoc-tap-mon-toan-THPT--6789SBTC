@@ -126,6 +126,9 @@
       els.factory("span", { text: lesson.grade ? `Lớp ${lesson.grade}` : "Chưa xếp lớp" }),
       els.factory("span", { text: duration(lesson) }),
       els.factory("span", { text: lesson.topic || "Chưa có chủ đề" }),
+      lesson.ownerName
+        ? els.factory("span", { text: `GV: ${lesson.ownerName}` })
+        : null,
       lesson.updatedAt
         ? els.factory("span", { text: `Cập nhật ${window.LMS.fmtDate(lesson.updatedAt)}` })
         : null,
