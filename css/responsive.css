@@ -1,7 +1,7 @@
 /* ============================================================
    LMS Toán — Responsive
    Override cho css/style.css
-   Breakpoint: 1024px / 860px / 640px / 420px
+   Breakpoint: 1024px / 860px / 768px / 640px / 420px
    ============================================================ */
 
 /* ---------- Tablet ---------- */
@@ -37,6 +37,24 @@
 
   .split {
     grid-template-columns: 1fr;
+  }
+
+  /* Layout ba cột còn hai cột: bỏ cột phụ phải */
+  .layout {
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  }
+
+  .layout__right {
+    display: none;
+  }
+
+  .mega-menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 320px;
+  }
+
+  .header-search {
+    max-width: 340px;
   }
 }
 
@@ -112,6 +130,44 @@
 
   .modal__dialog {
     width: 100%;
+  }
+
+  /* Dải menu cuộn ngang, mega menu thành bảng rộng theo dải */
+  .grade-nav__inner {
+    padding-inline: 0;
+  }
+
+  .mega-menu {
+    left: 0;
+    width: max-content;
+    max-width: 92vw;
+  }
+}
+
+/* ---------- Tablet dọc: layout một cột, sidebar thành accordion ngang ---------- */
+@media (max-width: 768px) {
+  .layout,
+  .layout--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .layout__left {
+    order: 2;
+  }
+
+  .layout__main {
+    order: 1;
+  }
+
+  .aside-box,
+  .catalog {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .toc {
+    position: static;
+    order: 3;
   }
 }
 
@@ -223,6 +279,53 @@
   .toast {
     max-width: none;
   }
+
+  /* Ô tìm kiếm chuyển xuống khối riêng trong nội dung */
+  .header-search {
+    display: none;
+  }
+
+  .mega-menu {
+    grid-template-columns: 1fr;
+    min-width: 0;
+    width: 92vw;
+  }
+
+  .lesson-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .lesson-row__thumb {
+    width: 100%;
+    height: 150px;
+  }
+
+  .pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pager__link--next {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .article,
+  .comments {
+    padding: var(--space-4);
+  }
+
+  .article__title {
+    font-size: var(--text-xl);
+  }
+
+  .ad-slot {
+    min-height: 160px;
+  }
+
+  .service-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ---------- Small phone ---------- */
@@ -260,11 +363,20 @@
     min-width: 36px;
     height: 36px;
   }
+
+  .grade-nav__link {
+    padding-inline: var(--space-2);
+  }
+
+  .service-strip {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- Print ---------- */
 @media print {
   .site-header,
+  .grade-nav,
   .site-footer,
   .cta,
   .hero__actions,
