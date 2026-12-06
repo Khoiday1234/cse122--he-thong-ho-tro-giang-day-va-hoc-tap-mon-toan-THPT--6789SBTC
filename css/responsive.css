@@ -142,6 +142,45 @@
     width: max-content;
     max-width: 92vw;
   }
+
+  /* Dải ngang gập lại, menu chuyển vào panel trượt của .primary-nav */
+  .grade-nav {
+    background: transparent;
+  }
+
+  .grade-nav__inner {
+    display: block;
+    min-height: 0;
+  }
+
+  .grade-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+  }
+
+  .grade-nav__item {
+    display: block;
+    position: static;
+  }
+
+  .grade-nav__link {
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+  }
+
+  .grade-nav__link:hover,
+  .grade-nav__link:focus-visible,
+  .grade-nav__link.is-active {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-strong);
+  }
+
+  /* Trong panel mobile, nhánh con đã có accordion ở cột danh mục */
+  .mega-menu {
+    display: none;
+  }
 }
 
 /* ---------- Tablet dọc: layout một cột, sidebar thành accordion ngang ---------- */
@@ -283,6 +322,10 @@
   /* Ô tìm kiếm chuyển xuống khối riêng trong nội dung */
   .header-search {
     display: none;
+  }
+
+  .mobile-search {
+    display: flex;
   }
 
   .mega-menu {

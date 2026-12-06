@@ -1810,6 +1810,18 @@ code,
   flex: 0 0 auto;
 }
 
+/* Bản desktop ẩn khối này, chỉ hiện ở màn hình nhỏ */
+.mobile-search {
+  display: none;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.mobile-search .input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 /* 22.2 Dải menu màu nhận diện, nằm ngay dưới header */
 .grade-nav {
   background: var(--color-primary);
@@ -1822,6 +1834,15 @@ code,
   min-height: var(--nav-bar-height);
   overflow-x: auto;
   scrollbar-width: thin;
+}
+
+/* Menu dải ngang trải hết chiều rộng, không bám phải như nav header */
+.grade-nav .primary-nav {
+  margin-left: 0;
+}
+
+.grade-nav__nav {
+  width: 100%;
 }
 
 .grade-nav__list {
@@ -2070,7 +2091,7 @@ code,
 
 .lesson-row {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
+  grid-template-columns: 120px minmax(0, 1fr);
   gap: var(--space-4);
   padding: var(--space-4);
   border-bottom: 1px solid var(--color-border);
@@ -2087,7 +2108,7 @@ code,
 .lesson-row__thumb {
   display: grid;
   place-items: center;
-  width: 132px;
+  width: 120px;
   height: 90px;
   overflow: hidden;
   background: var(--color-primary-soft);

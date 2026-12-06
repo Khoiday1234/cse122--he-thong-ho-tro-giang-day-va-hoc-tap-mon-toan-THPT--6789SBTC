@@ -23,6 +23,7 @@ Mở link là dùng được ngay, không cần cài gì — đăng nhập bằn
 | Soạn bài | `…/pages/lesson-editor.html` |
 | Quản trị | `…/pages/admin.html` |
 | Đăng nhập / đăng ký | `…/pages/login.html`, `…/pages/register.html` |
+| Trang cổng kiểu portal | `…/portal.html` |
 | Bản một file | `…/demo.html` |
 
 > Nguồn Pages hiện lấy từ nhánh `feature/trang-chu`. Khi PR vào `dev` được duyệt và merge lên `main`, đổi nguồn sang `main` trong **Settings → Pages** để demo luôn gắn với bản cuối kỳ.
@@ -82,6 +83,7 @@ Bước 2–4 chỉ là cầu nối cho tới khi có backend thật; mật kh�
 ```
 .
 ├── index.html                  # Trang chủ
+├── portal.html                 # Bản trang chủ layout kiểu portal giáo dục (3 cột)
 ├── demo.html                   # Bản gộp một file, sinh tự động
 ├── assets/                     # Ảnh, font
 ├── css/
