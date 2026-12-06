@@ -1,6 +1,6 @@
 # Báo cáo đồ án — EduMath LMS
 
-**Học phần:** CSE122 · **Nhóm:** Khoiday1234 (leader), Tronhuyg
+**Học phần:** CSE122 · **Nhóm:** Khoiday1234 (leader), Tronhuyg, CongAn2512
 **Đề tài:** Hệ thống hỗ trợ giảng dạy và học tập môn Toán THPT
 **GitHub:** https://github.com/Khoiday1234/cse122--he-thong-ho-tro-giang-day-va-hoc-tap-mon-toan-THPT--6789SBTC
 **Demo:** <https://khoiday1234.github.io/cse122--he-thong-ho-tro-giang-day-va-hoc-tap-mon-toan-THPT--6789SBTC/> — GitHub Pages, nguồn đang là nhánh `feature/trang-chu`, chuyển sang `main` sau khi merge cuối kỳ

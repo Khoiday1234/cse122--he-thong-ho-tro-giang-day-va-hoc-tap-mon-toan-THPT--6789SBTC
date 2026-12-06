@@ -1,6 +1,6 @@
 # Báo cáo sử dụng AI
 
-**Học phần:** CSE122 · **Nhóm:** Khoiday1234, Tronhuyg
+**Học phần:** CSE122 · **Nhóm:** Khoiday1234, Tronhuyg, CongAn2512
 **Nguyên tắc:** AI chỉ soạn nội dung ban đầu. Nhóm đọc lại từng file, chạy thử, sửa và tự giải thích được trong video OBS.
 
 ---

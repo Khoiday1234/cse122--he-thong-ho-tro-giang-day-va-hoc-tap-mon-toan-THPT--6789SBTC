@@ -199,8 +199,11 @@ Nhánh hiện tại: `feature/trang-chu` → PR #1 (`feature/trang-chu` → `dev
 
 | Thành viên | Nhiệm vụ | Nhánh |
 | --- | --- | --- |
-| **Khoiday1234** (leader) | Trang chủ, menu responsive, dark mode, design system, tầng mock API, merge PR, báo cáo | `feature/trang-chu` |
+| **Khoiday1234** (leader) | Trang chủ, menu responsive, dark mode, design system, tầng mock API, layout cổng tri thức (`portal.html` + section 22 của `css/style.css`), merge PR, báo cáo | `feature/trang-chu`, `feature/giao-dien-vietjack` |
 | **Tronhuyg** | `pages/login.html`, `pages/register.html`, form validation JavaScript, quay video OBS | `feature/dang-nhap` |
+| **CongAn2512** | Dựng lại `pages/lessons.html` và `pages/lesson-detail.html` theo layout ba cột (`portal.html` là bản mẫu): `.layout` + `.catalog` accordion + `.lesson-row` + `.aside-box`; viết khối bình luận ở trang chi tiết (thêm bảng `comments` vào `data/db.json`, gọi `LMSApi.list("comments")` / `LMSApi.create("comments", …)`, validation + bốn khối trạng thái); test responsive trên thiết bị thật 390px và chụp screenshots cho `docs/report.md` | `feature/bai-hoc-portal` |
+
+Cả ba nhánh feature đều tách từ `feature/trang-chu` (PR #1 chưa merge nên `dev` chưa có code hiện tại). Khi PR #1 được duyệt và merge, tạo nhánh mới từ `dev`.
 
 ---
 
@@ -212,7 +215,7 @@ Nhánh hiện tại: `feature/trang-chu` → PR #1 (`feature/trang-chu` → `dev
 - [x] `css/style.css` + `css/responsive.css` + `css/reset.css`, không CSS inline
 - [x] Bốn trạng thái rỗng / đang tải / thành công / lỗi trên mọi trang dữ liệu
 - [x] Menu responsive + dark mode
-- [ ] Test responsive trên thiết bị thật (mobile 390px)
+- [ ] Test responsive trên thiết bị thật (mobile 390px) — CongAn2512
 - [x] PR giao diện: #1
 
 ### Mốc 3 — deadline 03/01/2027
@@ -223,6 +226,8 @@ Nhánh hiện tại: `feature/trang-chu` → PR #1 (`feature/trang-chu` → `dev
 - [x] Trực quan hoá: đồ thị Canvas, flashcard, mô phỏng từng bước, mini-quiz
 - [x] AI mở rộng: input → validation → processing → result → explanation → accept/edit → save
 - [ ] Mọi thành viên có commit JavaScript
+- [ ] `pages/lessons.html` + `pages/lesson-detail.html` theo layout portal, thêm khối bình luận dùng `LMSApi` (CongAn2512)
+- [ ] Bảng `comments` trong `data/db.json` rồi xuất lại ra file (CongAn2512)
 
 ### Mốc 4 — deadline 15/01/2027
 - [ ] Video OBS từng màn hình (`SV1-01-home.mp4`, …)
