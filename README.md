@@ -98,7 +98,8 @@ Bước 2–4 chỉ là cầu nối cho tới khi có backend thật; mật kh�
 │   ├── lesson-detail.js        # Tabs, flashcard, vẽ đồ thị Canvas, mô phỏng từng bước
 │   ├── quiz.js                 # Đề quiz, hẹn giờ, chấm điểm, lưu lượt làm
 │   ├── dashboard.js            # Ba bảng điều khiển học sinh / giáo viên / quản trị
-│   └── lesson-editor.js        # Trang soạn bài của giáo viên (lý thuyết, ví dụ, bài tập, flashcard, đồ thị)
+│   ├── lesson-editor.js        # Trang soạn bài của giáo viên (lý thuyết, ví dụ, bài tập, flashcard, đồ thị)
+│   └── portal.js               # Khối trang chủ đổi nội dung theo vai trò đang đăng nhập
 ├── pages/
 │   ├── login.html   register.html
 │   ├── lessons.html  lesson-detail.html  quiz.html

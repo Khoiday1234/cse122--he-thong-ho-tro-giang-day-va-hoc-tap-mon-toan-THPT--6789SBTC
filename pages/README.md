@@ -58,6 +58,8 @@ Mọi trang dùng chung design system ở `css/` và tầng dữ liệu giả l�
 
 Quy tắc: bật/ẩn bằng `node.hidden = true/false`, không xoá node.
 
+Trang có thêm khối riêng theo vai trò thì dùng bộ id riêng, không trùng `state-*`: `role-panel`, `role-loading`, `role-error`, `role-empty`, `role-success`. Nội dung do `js/portal.js` dựng bằng `LMS.el`; khi chưa đăng nhập thì `role-panel` ẩn hẳn.
+
 ## 3. Tầng dữ liệu — API có sẵn trong `js/api.js`
 
 | Hàm | Kết quả |
