@@ -2668,3 +2668,80 @@ code,
 .header-actions {
   margin-left: auto;
 }
+
+/* ---------- 24. Khung ngoài bản đầy đủ ----------
+   Thanh tiện ích mỏng phía trên header, khối quảng bá trong header,
+   panel danh mục nhiều cột (giải bài tập / lý thuyết / tài liệu giáo viên / khóa học). */
+
+/* 24.1 Thanh tiện ích phía trên header */
+.topbar {
+  background: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+}
+
+.topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  min-height: 34px;
+}
+
+.topbar__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topbar__list a {
+  color: var(--color-text-muted);
+}
+
+.topbar__list a:hover,
+.topbar__list a:focus-visible {
+  color: var(--color-primary);
+}
+
+.topbar__support {
+  margin-left: auto;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* 24.2 Khối quảng bá trong header */
+.header-promo {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 280px;
+  padding: var(--space-2) var(--space-4);
+  background: var(--band-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.header-promo__title {
+  color: var(--color-primary-strong);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.header-promo__line {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+/* 24.3 Panel danh mục nhiều cột */
+.catalog__panel--rich {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.catalog__note {
+  display: block;
+  padding: var(--space-1) var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}

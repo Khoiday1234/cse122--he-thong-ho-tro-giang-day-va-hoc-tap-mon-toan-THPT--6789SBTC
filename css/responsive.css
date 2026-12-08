@@ -457,9 +457,38 @@
   }
 }
 
+/* ---------- Khung ngoài: thanh tiện ích, khối quảng bá, panel danh mục nhiều cột ---------- */
+@media (max-width: 1024px) {
+  .header-promo {
+    display: none;
+  }
+
+  .catalog__panel--rich {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .catalog__panel--rich {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar__support {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    display: none;
+  }
+}
+
 /* ---------- Print ---------- */
 @media print {
   .site-header,
+  .topbar,
+  .header-promo,
   .grade-nav,
   .site-footer,
   .cta,
