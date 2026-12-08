@@ -94,10 +94,16 @@
   });
 
   // ---------- Điều hướng theo phiên đăng nhập ----------
+  // Link có query (?grade=10, ?id=l01) chỉ được đánh dấu khi query trùng với URL hiện tại,
+  // nếu không thì cả ba mục Toán 10/11/12 sẽ cùng sáng trên trang lessons.html.
   const markActiveLink = () => {
     const here = location.pathname.split("/").pop() || "index.html";
+    const search = location.search.replace(/^\?/, "");
     document.querySelectorAll(".nav-link").forEach((link) => {
-      if (link.getAttribute("href")?.split("?")[0].endsWith(here)) {
+      const [path, query] = (link.getAttribute("href") || "").split("?");
+      const sameFile = path.split("/").pop() === here;
+      const sameQuery = !query || query === search;
+      if (sameFile && sameQuery) {
         link.classList.add("is-active");
         link.setAttribute("aria-current", "page");
       }
