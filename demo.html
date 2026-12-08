@@ -125,7 +125,7 @@ textarea {
   }
 }
   </style>
-  <style>
+    <style>
 /* ============================================================
    LMS Toán — Design System
    Tokens, layout, components. Reset ở css/reset.css,
@@ -150,6 +150,14 @@ textarea {
   --band-line: rgba(255, 255, 255, 0.6);
   --band-line-hover: rgba(255, 255, 255, 0.14);
   --overlay: rgba(15, 23, 42, 0.55);
+  --color-band: #ff6b00;
+  --color-band-strong: #d95c00;
+  --color-on-nav: #ffffff;
+  --band-bg: #fff7ef;
+  --badge-1: #1a7d1a;
+  --badge-2: #0f8b8d;
+  --badge-3: #d95c00;
+  --badge-4: #2563eb;
 
   --footer-bg: #146014;
   --footer-text: rgba(255, 255, 255, 0.82);
@@ -223,6 +231,14 @@ textarea {
   --band-line: rgba(244, 247, 242, 0.55);
   --band-line-hover: rgba(244, 247, 242, 0.16);
   --overlay: rgba(0, 0, 0, 0.65);
+  --color-band: #b45309;
+  --color-band-strong: #8a3f07;
+  --color-on-nav: #fff3e6;
+  --band-bg: #211a13;
+  --badge-1: #2e7d32;
+  --badge-2: #12808a;
+  --badge-3: #b45309;
+  --badge-4: #3b82f6;
 
   --footer-bg: #16241a;
   --footer-text: #b7c4b7;
@@ -1938,10 +1954,22 @@ code,
   flex: 0 0 auto;
 }
 
+/* Bản desktop ẩn khối này, chỉ hiện ở màn hình nhỏ */
+.mobile-search {
+  display: none;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.mobile-search .input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 /* 22.2 Dải menu màu nhận diện, nằm ngay dưới header */
 .grade-nav {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-band);
+  color: var(--color-on-nav);
 }
 
 .grade-nav__inner {
@@ -1950,6 +1978,15 @@ code,
   min-height: var(--nav-bar-height);
   overflow-x: auto;
   scrollbar-width: thin;
+}
+
+/* Menu dải ngang trải hết chiều rộng, không bám phải như nav header */
+.grade-nav .primary-nav {
+  margin-left: 0;
+}
+
+.grade-nav__nav {
+  width: 100%;
 }
 
 .grade-nav__list {
@@ -1972,7 +2009,7 @@ code,
   align-items: center;
   gap: var(--space-1);
   padding: 0 var(--space-3);
-  color: var(--color-on-primary);
+  color: var(--color-on-nav);
   font-size: var(--text-sm);
   font-weight: 600;
   white-space: nowrap;
@@ -1981,8 +2018,8 @@ code,
 .grade-nav__link:hover,
 .grade-nav__link:focus-visible,
 .grade-nav__link.is-active {
-  background: var(--color-primary-strong);
-  color: var(--color-on-primary);
+  background: var(--color-band-strong);
+  color: var(--color-on-nav);
 }
 
 .grade-nav__caret {
@@ -2198,7 +2235,7 @@ code,
 
 .lesson-row {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
+  grid-template-columns: 120px minmax(0, 1fr);
   gap: var(--space-4);
   padding: var(--space-4);
   border-bottom: 1px solid var(--color-border);
@@ -2215,7 +2252,7 @@ code,
 .lesson-row__thumb {
   display: grid;
   place-items: center;
-  width: 132px;
+  width: 120px;
   height: 90px;
   overflow: hidden;
   background: var(--color-primary-soft);
@@ -2527,8 +2564,241 @@ code,
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--space-4);
 }
+
+/* ---------- 23. Khung ngoài cổng tri thức ----------
+   Header có ô tìm kiếm lớn + hàng tiện ích, dải menu màu nhấn,
+   băng tiện ích nền kem, accordion khối lớp nguyên hàng. */
+
+/* 23.1 Nút tìm kiếm dạng tròn đặt cuối ô search */
+.header-search__btn--round {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  font-size: var(--text-md);
+}
+
+/* 23.2 Hàng tiện ích chữ + icon ngay trong header */
+.header-utils {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+
+.header-util {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.header-util:hover,
+.header-util:focus-visible {
+  color: var(--color-primary);
+}
+
+.header-util__icon {
+  font-size: var(--text-lg);
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  color: var(--color-on-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.header-cta:hover,
+.header-cta:focus-visible {
+  background: var(--color-primary-strong);
+  color: var(--color-on-primary);
+}
+
+/* 23.3 Ô "Trang chủ" nổi bật ở đầu dải menu */
+.grade-nav__item--home {
+  background: var(--color-band-strong);
+}
+
+/* 23.4 Băng tiện ích trên nền kem */
+.service-band {
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+  background: var(--band-bg);
+  border-radius: var(--radius-lg);
+}
+
+.service-band .service-strip {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.service-band .service-item {
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.service-item__badge {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  font-size: var(--text-2xl);
+}
+
+.hotline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--space-4);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.hotline__label {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-on-nav);
+  font-size: var(--text-xs);
+}
+
+.hotline strong {
+  color: var(--color-accent-strong);
+}
+
+.hotline a {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* 23.5 Tiêu đề khu vực canh trái + link giới thiệu */
+.section-head--start {
+  max-width: none;
+  margin-inline: 0;
+  text-align: left;
+}
+
+.section-head--start h2 {
+  font-size: var(--text-3xl);
+}
+
+.intro-link {
+  display: inline-block;
+  margin-bottom: var(--space-5);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* 23.6 Accordion khối lớp chiếm nguyên hàng */
+.catalog--wide {
+  display: grid;
+  gap: var(--space-3);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.catalog--wide .catalog__group {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.catalog--wide .catalog__toggle {
+  gap: var(--space-3);
+  padding: var(--space-4);
+  font-size: var(--text-lg);
+}
+
+.catalog--wide .catalog__toggle::after {
+  content: "\25BE";
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  transition: transform var(--transition);
+}
+
+.catalog--wide .catalog__group[open] > .catalog__toggle {
+  background: var(--band-bg);
+  color: var(--color-text);
+}
+
+.catalog--wide .catalog__group[open] > .catalog__toggle::after {
+  content: "\25BE";
+  transform: rotate(180deg);
+}
+
+.catalog--wide .catalog__panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.catalog__badge {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: var(--color-on-nav);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.catalog__badge--a { background: var(--badge-1); }
+.catalog__badge--b { background: var(--badge-2); }
+.catalog__badge--c { background: var(--badge-3); }
+.catalog__badge--d { background: var(--badge-4); }
+
+/* 23.7 Khoảng cách cho layout ba cột khi đặt sau khối danh mục */
+.page > .layout {
+  margin-top: var(--space-6);
+}
+
+/* 23.8 Cân đối hàng header khi có cả ô tìm kiếm và hàng tiện ích */
+.header-search {
+  flex: 0 1 440px;
+  min-width: 0;
+}
+
+.header-utils {
+  gap: var(--space-3);
+  margin-left: 0;
+}
+
+.header-actions {
+  margin-left: auto;
+}
+
   </style>
-  <style>
+    <style>
 /* ============================================================
    LMS Toán — Responsive
    Override cho css/style.css
@@ -2586,6 +2856,10 @@ code,
 
   .header-search {
     max-width: 340px;
+  }
+
+  .header-utils {
+    display: none;
   }
 }
 
@@ -2672,6 +2946,64 @@ code,
     left: 0;
     width: max-content;
     max-width: 92vw;
+  }
+
+  /* Dải ngang gập lại, menu chuyển vào panel trượt của .primary-nav */
+  .grade-nav {
+    background: transparent;
+  }
+
+  .grade-nav__inner {
+    display: block;
+    min-height: 0;
+  }
+
+  .grade-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+  }
+
+  .grade-nav__item {
+    display: block;
+    position: static;
+  }
+
+  .grade-nav__link {
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+  }
+
+  .grade-nav__link:hover,
+  .grade-nav__link:focus-visible,
+  .grade-nav__link.is-active {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-strong);
+  }
+
+  /* Trong panel mobile, nhánh con đã có accordion ở cột danh mục */
+  .mega-menu {
+    display: none;
+  }
+
+  .grade-nav__item--home {
+    background: transparent;
+  }
+
+  .catalog--wide .catalog__panel {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .catalog--wide .catalog__toggle {
+    padding: var(--space-3);
+    font-size: var(--text-md);
+  }
+
+  .service-band {
+    padding: var(--space-4);
   }
 }
 
@@ -2816,6 +3148,10 @@ code,
     display: none;
   }
 
+  .mobile-search {
+    display: flex;
+  }
+
   .mega-menu {
     grid-template-columns: 1fr;
     min-width: 0;
@@ -2856,6 +3192,24 @@ code,
 
   .service-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-band .service-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-item__badge {
+    width: 44px;
+    height: 44px;
+    font-size: var(--text-xl);
+  }
+
+  .section-head--start h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .header-cta {
+    padding: var(--space-2) var(--space-3);
   }
 }
 
@@ -2923,6 +3277,7 @@ code,
     color: #000;
   }
 }
+
   </style>
   <script>
 // EduMath LMS — tầng dữ liệu giả lập (mock API)
