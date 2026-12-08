@@ -33,6 +33,7 @@ Mọi trang dùng chung design system ở `css/` và tầng dữ liệu giả l�
 - Đường dẫn từ `pages/` luôn bắt đầu bằng `../`.
 - Trong nav, giữ nguyên `id="nav-auth"` (chỗ trống cho nút Đăng nhập / chip người dùng) và thuộc tính `data-role="student,teacher,admin"` trên những link chỉ hiện theo vai trò. `js/main.js` tự đánh dấu link đang xem bằng class `is-active`.
 - Nút Đăng xuất dùng `data-logout`, không cần viết JS.
+- Bốn trang của học sinh (`dashboard.html`, `lessons.html`, `lesson-detail.html`, `quiz.html`) dùng chung **khung cổng** lấy từ `portal.html`: `.topbar` → `header.site-header` (brand, `.header-search`, `.header-promo`, `.header-actions`) → `.grade-nav` chứa `#primary-nav` → trong `main` là `.service-band` + `.catalog--wide`. Khi sửa khung, sửa ở `portal.html` rồi đồng bộ sang bốn trang này; đừng thêm class mới ngoài bảng ở mục 4.
 
 ## 2. Bốn trạng thái bắt buộc có trên mỗi trang dữ liệu
 
