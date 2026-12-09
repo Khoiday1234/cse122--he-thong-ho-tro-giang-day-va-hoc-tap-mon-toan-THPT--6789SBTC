@@ -125,7 +125,7 @@ textarea {
   }
 }
   </style>
-    <style>
+  <style>
 /* ============================================================
    LMS Toán — Design System
    Tokens, layout, components. Reset ở css/reset.css,
@@ -2607,25 +2607,6 @@ code,
   font-size: var(--text-lg);
 }
 
-.header-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  background: var(--color-primary);
-  border-radius: var(--radius-full);
-  color: var(--color-on-primary);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.header-cta:hover,
-.header-cta:focus-visible {
-  background: var(--color-primary-strong);
-  color: var(--color-on-primary);
-}
-
 /* 23.3 Ô "Trang chủ" nổi bật ở đầu dải menu */
 .grade-nav__item--home {
   background: var(--color-band-strong);
@@ -2797,8 +2778,96 @@ code,
   margin-left: auto;
 }
 
+/* ---------- 24. Khung ngoài bản đầy đủ ----------
+   Thanh tiện ích mỏng phía trên header, khối quảng bá trong header,
+   panel danh mục nhiều cột (giải bài tập / lý thuyết / tài liệu giáo viên / khóa học). */
+
+/* 24.1 Thanh tiện ích phía trên header */
+.topbar {
+  background: var(--color-surface-muted);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+}
+
+.topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  min-height: 34px;
+}
+
+.topbar__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topbar__list a {
+  color: var(--color-text-muted);
+}
+
+.topbar__list a:hover,
+.topbar__list a:focus-visible {
+  color: var(--color-primary);
+}
+
+.topbar__support {
+  margin-left: auto;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* 24.2 Nút "Bài giảng online" trong header */
+.header-promo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--band-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+.header-promo:hover,
+.header-promo:focus-visible {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+.header-promo__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xl);
+}
+
+.header-promo__title {
+  color: var(--color-primary-strong);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* 24.3 Panel danh mục nhiều cột */
+.catalog__panel--rich {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.catalog__note {
+  display: block;
+  padding: var(--space-1) var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
   </style>
-    <style>
+  <style>
 /* ============================================================
    LMS Toán — Responsive
    Override cho css/style.css
@@ -3207,10 +3276,6 @@ code,
   .section-head--start h2 {
     font-size: var(--text-2xl);
   }
-
-  .header-cta {
-    padding: var(--space-2) var(--space-3);
-  }
 }
 
 /* ---------- Small phone ---------- */
@@ -3258,9 +3323,38 @@ code,
   }
 }
 
+/* ---------- Khung ngoài: thanh tiện ích, khối quảng bá, panel danh mục nhiều cột ---------- */
+@media (max-width: 1024px) {
+  .header-promo {
+    display: none;
+  }
+
+  .catalog__panel--rich {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .catalog__panel--rich {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar__support {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    display: none;
+  }
+}
+
 /* ---------- Print ---------- */
 @media print {
   .site-header,
+  .topbar,
+  .header-promo,
   .grade-nav,
   .site-footer,
   .cta,
@@ -3277,7 +3371,6 @@ code,
     color: #000;
   }
 }
-
   </style>
   <script>
 // EduMath LMS — tầng dữ liệu giả lập (mock API)
@@ -3651,10 +3744,16 @@ code,
   });
 
   // ---------- Điều hướng theo phiên đăng nhập ----------
+  // Link có query (?grade=10, ?id=l01) chỉ được đánh dấu khi query trùng với URL hiện tại,
+  // nếu không thì cả ba mục Toán 10/11/12 sẽ cùng sáng trên trang lessons.html.
   const markActiveLink = () => {
     const here = location.pathname.split("/").pop() || "index.html";
+    const search = location.search.replace(/^\?/, "");
     document.querySelectorAll(".nav-link").forEach((link) => {
-      if (link.getAttribute("href")?.split("?")[0].endsWith(here)) {
+      const [path, query] = (link.getAttribute("href") || "").split("?");
+      const sameFile = path.split("/").pop() === here;
+      const sameQuery = !query || query === search;
+      if (sameFile && sameQuery) {
         link.classList.add("is-active");
         link.setAttribute("aria-current", "page");
       }

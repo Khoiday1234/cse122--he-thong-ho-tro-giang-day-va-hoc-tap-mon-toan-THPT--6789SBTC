@@ -2479,25 +2479,6 @@ code,
   font-size: var(--text-lg);
 }
 
-.header-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-4);
-  background: var(--color-primary);
-  border-radius: var(--radius-full);
-  color: var(--color-on-primary);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.header-cta:hover,
-.header-cta:focus-visible {
-  background: var(--color-primary-strong);
-  color: var(--color-on-primary);
-}
-
 /* 23.3 Ô "Trang chủ" nổi bật ở đầu dải menu */
 .grade-nav__item--home {
   background: var(--color-band-strong);
@@ -2712,26 +2693,38 @@ code,
   font-weight: 600;
 }
 
-/* 24.2 Khối quảng bá trong header */
+/* 24.2 Nút "Bài giảng online" trong header */
 .header-promo {
-  display: grid;
-  gap: var(--space-1);
-  max-width: 280px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
   padding: var(--space-2) var(--space-4);
   background: var(--band-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+.header-promo:hover,
+.header-promo:focus-visible {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+.header-promo__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xl);
 }
 
 .header-promo__title {
   color: var(--color-primary-strong);
   font-size: var(--text-sm);
   font-weight: 700;
-}
-
-.header-promo__line {
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
 }
 
 /* 24.3 Panel danh mục nhiều cột */
