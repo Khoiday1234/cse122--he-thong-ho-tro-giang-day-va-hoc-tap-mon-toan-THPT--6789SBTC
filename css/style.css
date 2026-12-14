@@ -1822,10 +1822,6 @@ code,
   min-width: 0;
 }
 
-.header-search__btn {
-  flex: 0 0 auto;
-}
-
 /* Bản desktop ẩn khối này, chỉ hiện ở màn hình nhỏ */
 .mobile-search {
   display: none;
@@ -2441,17 +2437,6 @@ code,
    Header có ô tìm kiếm lớn + hàng tiện ích, dải menu màu nhấn,
    băng tiện ích nền kem, accordion khối lớp nguyên hàng. */
 
-/* 23.1 Nút tìm kiếm dạng tròn đặt cuối ô search */
-.header-search__btn--round {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: var(--radius-full);
-  font-size: var(--text-md);
-}
-
 /* 23.2 Hàng tiện ích chữ + icon ngay trong header */
 .header-utils {
   display: flex;
@@ -2514,37 +2499,6 @@ code,
   border-radius: var(--radius-md);
   background: var(--color-primary-soft);
   font-size: var(--text-2xl);
-}
-
-.hotline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  align-items: center;
-  justify-content: center;
-  padding-top: var(--space-4);
-  margin: 0;
-  font-size: var(--text-sm);
-}
-
-.hotline__label {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: var(--radius-full);
-  background: var(--color-accent);
-  color: var(--color-on-nav);
-  font-size: var(--text-xs);
-}
-
-.hotline strong {
-  color: var(--color-accent-strong);
-}
-
-.hotline a {
-  color: var(--color-primary);
-  font-weight: 700;
 }
 
 /* 23.5 Tiêu đề khu vực canh trái + link giới thiệu */
