@@ -1809,6 +1809,7 @@ code,
 
 /* 22.1 Ô tìm kiếm trong header */
 .header-search {
+  position: relative;
   display: flex;
   flex: 1 1 auto;
   align-items: center;
@@ -2691,4 +2692,57 @@ code,
   padding: var(--space-1) var(--space-4);
   color: var(--color-text-muted);
   font-size: var(--text-xs);
+}
+
+/* ---------- 25. Gợi ý bài học khi gõ vào ô tìm kiếm ở header ---------- */
+.search-suggest {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  left: 0;
+  z-index: 60;
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2);
+  margin: 0;
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.search-suggest__item,
+.search-suggest__all,
+.search-suggest__empty {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.search-suggest__item:hover,
+.search-suggest__item:focus-visible,
+.search-suggest__item.is-active {
+  background: var(--color-primary-soft);
+}
+
+.search-suggest__title {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.search-suggest__meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.search-suggest__empty {
+  color: var(--color-text-muted);
+}
+
+.search-suggest__all {
+  color: var(--color-primary);
+  font-weight: 700;
 }
