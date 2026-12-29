@@ -499,5 +499,34 @@
   "announcements": [
     { "id": "n01", "title": "Khai trương kho bài học Toán 10–12", "body": "120 bài học có lý thuyết, ví dụ và bài tập áp dụng.", "createdAt": "2026-11-22T08:00:00.000Z" },
     { "id": "n02", "title": "Mốc 2: giao diện responsive", "body": "Hạn nộp 23:59 ngày 20/12/2026.", "createdAt": "2026-12-02T08:00:00.000Z" }
+  ],
+  "comments": [
+    {
+      "id": "c01",
+      "lessonId": "l01",
+      "userId": "u01",
+      "userName": "Nguyễn Khôi",
+      "role": "student",
+      "body": "Phần đồ thị parabol kéo thanh trượt hệ số a giúp em dễ hình dung bề lõm hướng lên/xuống hơn hẳn.",
+      "createdAt": "2026-12-10T09:15:00.000Z"
+    },
+    {
+      "id": "c02",
+      "lessonId": "l01",
+      "userId": "u02",
+      "userName": "Lê Thị Hương",
+      "role": "teacher",
+      "body": "Các em nhớ kiểm tra thêm toạ độ đỉnh I(-b/2a; -Δ/4a) khi làm bài tập áp dụng nhé.",
+      "createdAt": "2026-12-10T10:30:00.000Z"
+    },
+    {
+      "id": "c03",
+      "lessonId": "l03",
+      "userId": "u04",
+      "userName": "Trần Bảo Ngọc",
+      "role": "student",
+      "body": "Flashcard công thức lượng giác rất tiện để ôn nhanh trước khi làm quiz.",
+      "createdAt": "2026-12-12T14:20:00.000Z"
+    }
   ]
 }
