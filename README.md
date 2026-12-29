@@ -186,26 +186,31 @@ Module AI mở rộng: `LMSApi.explainStep()` nhận biểu thức → kiểm tr
    | `docs:` | tài liệu | `docs: thêm hướng dẫn cài đặt` |
 
    ❌ Không dùng: `update`, `done`, `fix code`, `abc`.
-3. Đặt tên nhánh rõ nghĩa: `feature/trang-chu`, `feature/dang-nhap`, `feature/bai-hoc`, `feature/quiz`, `fix/loi-menu`.
+3. Đặt tên nhánh rõ nghĩa theo 4 nhánh `feature/` của nhóm:
+   - `feature/code-chung`: code nền tảng dùng chung (`css/`, `js/api.js`, `js/main.js`, `data/db.json`, khung cổng `portal.html`)
+   - `feature/khoiday1234`: phần riêng của **Khoiday1234**
+   - `feature/tronhuyg`: phần riêng của **Tronhuyg**
+   - `feature/congan2512`: phần riêng của **CongAn2512**
 4. Push rồi mở Pull Request vào `dev`:
    ```bash
    git push origin feature/ten-nhanh
    ```
 5. Thành viên khác review → merge → xóa nhánh feature.
 
-Nhánh hiện tại: `feature/trang-chu` → PR #1 (`feature/trang-chu` → `dev`).
+Nhánh code chung hiện tại: `feature/code-chung` (tách từ `feature/giao-dien-portal`; `feature/trang-chu` giữ nguyên làm nguồn PR #1 & GitHub Pages).
 
 ---
 
 ## Phân công
 
-| Thành viên | Nhiệm vụ | Nhánh |
+| Thành viên / Phạm vi | Nhiệm vụ | Nhánh |
 | --- | --- | --- |
-| **Khoiday1234** (leader) | Trang chủ, menu responsive, dark mode, design system, tầng mock API, layout cổng tri thức (`portal.html` + section 22 của `css/style.css`), merge PR, báo cáo | `feature/trang-chu`, `feature/giao-dien-portal` |
-| **Tronhuyg** | `pages/login.html`, `pages/register.html`, form validation JavaScript, quay video OBS | `feature/dang-nhap` |
-| **CongAn2512** | Dựng lại `pages/lessons.html` và `pages/lesson-detail.html` theo layout ba cột (`portal.html` là bản mẫu): `.layout` + `.catalog` accordion + `.lesson-row` + `.aside-box`; viết khối bình luận ở trang chi tiết (thêm bảng `comments` vào `data/db.json`, gọi `LMSApi.list("comments")` / `LMSApi.create("comments", …)`, validation + bốn khối trạng thái); test responsive trên thiết bị thật 390px và chụp screenshots cho `docs/report.md` | `feature/bai-hoc-portal` |
+| **Code chung** (cả nhóm) | Design system (`css/`), tầng mock API (`js/api.js`), shell (`js/main.js`), dữ liệu mẫu (`data/db.json`), khung cổng (`portal.html`) | `feature/code-chung` |
+| **Khoiday1234** (leader) | Trang chủ, menu responsive, dark mode, layout cổng tri thức (`portal.html` + section 22 của `css/style.css`), merge PR, báo cáo | `feature/khoiday1234` |
+| **Tronhuyg** | `pages/login.html`, `pages/register.html`, form validation JavaScript, quay video OBS | `feature/tronhuyg` |
+| **CongAn2512** | Dựng lại `pages/lessons.html` theo layout ba cột (`portal.html` là bản mẫu): `.layout` + `.catalog` accordion + `.lesson-row` + `.aside-box`; viết khối bình luận ở trang chi tiết `pages/lesson-detail.html` (thêm bảng `comments` vào `data/db.json`, gọi `LMSApi.list("comments")` / `LMSApi.create("comments", …)`, validation + bốn khối trạng thái); test responsive trên thiết bị thật 390px và chụp screenshots cho `docs/report.md` | `feature/congan2512` |
 
-Cả ba nhánh feature đều tách từ `feature/trang-chu` (PR #1 chưa merge nên `dev` chưa có code hiện tại). Khi PR #1 được duyệt và merge, tạo nhánh mới từ `dev`.
+Cả ba nhánh riêng (`feature/khoiday1234`, `feature/tronhuyg`, `feature/congan2512`) đều tách từ `feature/code-chung`. Khi có thay đổi dùng chung, cập nhật trên `feature/code-chung` rồi merge/rebase sang 3 nhánh riêng. Khi PR #1 được duyệt và merge lên `dev`, tạo nhánh mới từ `dev`.
 
 ---
 
