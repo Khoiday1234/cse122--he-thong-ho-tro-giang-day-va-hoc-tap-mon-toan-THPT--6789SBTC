@@ -12,6 +12,8 @@
     empty: document.getElementById("state-empty"),
     success: document.getElementById("state-success"),
     picker: document.getElementById("quiz-picker"),
+    pinForm: document.getElementById("quiz-pin-form"),
+    pinInput: document.getElementById("quiz-pin-input"),
     title: document.getElementById("quiz-title"),
     counter: document.getElementById("answered-count"),
     wrap: document.getElementById("answered-wrap"),
@@ -369,6 +371,19 @@
 
   els.submitBtn.addEventListener("click", () => submit("manual"));
   els.resetBtn.addEventListener("click", restart);
+  els.pinForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const raw = (els.pinInput?.value || "").trim();
+    const idx = quizzes.findIndex((q, i) => String(1001 + i) === raw || q.id.toLowerCase() === raw.toLowerCase());
+    if (idx === -1) {
+      LMS.toast(`Không tìm thấy đề với mã PIN «${raw}» (thử: 1001, 1002, 1003).`, "warning");
+      els.pinInput?.focus();
+      return;
+    }
+    selectQuiz(quizzes[idx].id);
+    els.pinInput.value = "";
+    LMS.toast(`Đã mở đề: ${quizzes[idx].title}`, "success");
+  });
 
   // ---------- Khởi tạo ----------
   (async () => {

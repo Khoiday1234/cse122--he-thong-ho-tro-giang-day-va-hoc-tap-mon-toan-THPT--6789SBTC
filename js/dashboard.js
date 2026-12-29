@@ -143,10 +143,11 @@
     }
     showState("loading");
     try {
-      const [lessons, attempts, progress] = await Promise.all([
+      const [lessons, attempts, progress, quizzes] = await Promise.all([
         LMSApi.list("lessons"),
         LMSApi.list("attempts", { userId: session.id }),
         LMSApi.list("progress", { userId: session.id }),
+        LMSApi.list("quizzes"),
       ]);
 
       const grade = Number(session.grade) || 0;
@@ -168,6 +169,7 @@
       $("kpi-average").textContent = attempts.length ? `${avg}%` : "—";
       $("kpi-flips").textContent = String(flips);
 
+      renderTodaySection(session, myLessons, doneIds, quizzes, attempts, flips, avg);
       renderContinueList(myLessons, doneIds);
       renderStudentAttempts(attempts);
 
@@ -176,6 +178,116 @@
     } catch (error) {
       showState("error");
     }
+  }
+
+  function renderTodaySection(session, myLessons, doneIds, quizzes, attempts, flips, avg) {
+    const todayKey = `edumath-att-${session.id}-${new Date().toISOString().slice(0, 10)}`;
+    const badge = $("attendance-badge");
+    const sub = $("attendance-sub");
+    const form = $("attendance-form");
+    const pinInput = $("attendance-pin");
+    const list = $("today-list");
+
+    const updateSummaryBars = () => {
+      const checkedIn = localStorage.getItem(todayKey) === "1";
+      const lessonRatio = myLessons.length ? doneIds.size / myLessons.length : 0;
+      const quizScore10 = attempts.length ? avg / 10 : 0;
+      const attBonus = checkedIn ? 1 : 0;
+      const processScore = Math.min(10, Math.round((quizScore10 * 0.6 + lessonRatio * 3 + attBonus) * 10) / 10);
+      const scorePct = Math.round(processScore * 10);
+      const lessonPct = myLessons.length ? Math.round((doneIds.size / myLessons.length) * 100) : 0;
+
+      if ($("summary-score")) $("summary-score").textContent = `${String(processScore).replace(".", ",")} / 10`;
+      if ($("summary-score-bar")) $("summary-score-bar").style.width = `${scorePct}%`;
+      if ($("summary-score-track")) $("summary-score-track").setAttribute("aria-valuenow", String(scorePct));
+
+      if ($("summary-lessons")) $("summary-lessons").textContent = `${doneIds.size} / ${myLessons.length} bài`;
+      if ($("summary-lessons-bar")) $("summary-lessons-bar").style.width = `${lessonPct}%`;
+      if ($("summary-lessons-track")) $("summary-lessons-track").setAttribute("aria-valuenow", String(lessonPct));
+    };
+
+    const syncAttendance = () => {
+      const done = localStorage.getItem(todayKey) === "1";
+      if (badge) {
+        badge.textContent = done ? "✓ Đã điểm danh" : "Đang mở";
+        badge.className = `today-badge ${done ? "today-badge--done" : "today-badge--open"}`;
+      }
+      if (sub) {
+        sub.textContent = done
+          ? "Bạn đã xác nhận có mặt trong buổi học hôm nay."
+          : "Nhập mã PIN do giáo viên cung cấp (demo: 2026).";
+      }
+      if (form) form.hidden = done;
+      updateSummaryBars();
+    };
+
+    syncAttendance();
+    if (form && !form.dataset.bound) {
+      form.dataset.bound = "1";
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const pin = (pinInput?.value || "").trim();
+        if (!/^\d{4,6}$/.test(pin)) {
+          toast("Mã PIN cần gồm 4–6 chữ số (thử: 2026).", "warning");
+          pinInput?.focus();
+          return;
+        }
+        localStorage.setItem(todayKey, "1");
+        toast("Điểm danh hôm nay thành công!", "success");
+        syncAttendance();
+      });
+    }
+
+    if (!list) return;
+    list.textContent = "";
+
+    const attemptedIds = new Set(attempts.map((a) => a.quizId));
+    const nextQuiz = quizzes.find((q) => !attemptedIds.has(q.id)) || quizzes[0];
+    const nextLesson = myLessons.find((l) => !doneIds.has(l.id)) || myLessons[0];
+
+    const items = [];
+    if (nextQuiz) {
+      items.push({
+        icon: "✍️",
+        title: `Quiz tại lớp: ${nextQuiz.title}`,
+        meta: `${nextQuiz.questions?.length || 0} câu · ${nextQuiz.durationMin || 15} phút`,
+        badge: attemptedIds.has(nextQuiz.id) ? "Ôn lại" : "Đang mở",
+        tone: attemptedIds.has(nextQuiz.id) ? "muted" : "open",
+        href: `quiz.html?quiz=${encodeURIComponent(nextQuiz.id)}`,
+      });
+    }
+    if (nextLesson) {
+      const isDone = doneIds.has(nextLesson.id);
+      items.push({
+        icon: "📖",
+        title: `${isDone ? "Xem lại" : "Học tiếp"}: ${nextLesson.title}`,
+        meta: `${nextLesson.topic} · ${nextLesson.durationMin} phút`,
+        badge: isDone ? "Đã xong" : "Chưa học",
+        tone: isDone ? "done" : "warn",
+        href: `lesson-detail.html?id=${encodeURIComponent(nextLesson.id)}`,
+      });
+    }
+    items.push({
+      icon: "🧠",
+      title: "Ôn nhanh Flashcard công thức",
+      meta: `Đã lật ${flips} thẻ công thức trên hệ thống`,
+      badge: "Tự luyện",
+      tone: "muted",
+      href: nextLesson ? `lesson-detail.html?id=${encodeURIComponent(nextLesson.id)}#cards` : "lessons.html",
+    });
+
+    items.forEach((item) => {
+      list.append(
+        el("a", { class: "today-row", href: item.href }, [
+          el("span", { class: "today-row__icon", "aria-hidden": "true", text: item.icon }),
+          el("span", { class: "today-row__info" }, [
+            el("strong", { text: item.title }),
+            el("small", { text: item.meta }),
+          ]),
+          el("span", { class: `today-badge today-badge--${item.tone}`, text: item.badge }),
+        ])
+      );
+    });
   }
 
   function renderContinueList(lessons, doneIds) {

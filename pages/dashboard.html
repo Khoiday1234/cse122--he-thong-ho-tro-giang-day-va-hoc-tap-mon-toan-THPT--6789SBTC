@@ -239,9 +239,58 @@
 
     <div id="state-success" hidden>
       <header class="page-head">
-        <h1 id="greeting">Tiến độ học tập</h1>
-        <p>Tổng kết quá trình học của bạn: bài đã hoàn thành, quiz đã làm và thẻ công thức đã ôn.</p>
+        <h1 id="greeting">Hôm nay &amp; Tiến độ học tập</h1>
+        <p>Theo dõi việc cần làm hôm nay, điểm danh buổi học, bài học tiếp theo và điểm quá trình của bạn.</p>
       </header>
+
+      <!-- Khối "Hôm nay cần làm gì" -->
+      <section class="section" aria-labelledby="today-title">
+        <header class="section-head">
+          <h2 id="today-title">Hôm nay cần làm gì</h2>
+          <p>Hoàn thành các hoạt động trong tuần để cộng điểm quá trình.</p>
+        </header>
+
+        <div class="today-grid">
+          <article class="today-card">
+            <div class="today-card__head">
+              <span class="today-card__icon" aria-hidden="true">📍</span>
+              <div>
+                <p class="today-card__title">Điểm danh buổi học hôm nay</p>
+                <p class="today-card__sub" id="attendance-sub">Nhập mã PIN do giáo viên cung cấp (demo: 2026).</p>
+              </div>
+              <span class="today-badge today-badge--open" id="attendance-badge">Đang mở</span>
+            </div>
+            <form class="today-pin" id="attendance-form" novalidate>
+              <label class="visually-hidden" for="attendance-pin">Mã PIN điểm danh</label>
+              <input class="input" id="attendance-pin" type="text" inputmode="numeric" maxlength="6" placeholder="Nhập mã PIN (2026)" />
+              <button type="submit" class="btn btn--primary btn--sm" id="attendance-btn">Điểm danh</button>
+            </form>
+          </article>
+
+          <div class="today-list" id="today-list"></div>
+        </div>
+
+        <div class="summary-bars">
+          <article class="summary-bar">
+            <div class="summary-bar__head">
+              <span>Điểm quá trình (ước tính)</span>
+              <strong id="summary-score">0,0 / 10</strong>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="summary-score-track">
+              <div class="progress__bar" id="summary-score-bar" data-tone="success"></div>
+            </div>
+          </article>
+          <article class="summary-bar">
+            <div class="summary-bar__head">
+              <span>Bài học đã hoàn thành</span>
+              <strong id="summary-lessons">0 / 0 bài</strong>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="summary-lessons-track">
+              <div class="progress__bar" id="summary-lessons-bar"></div>
+            </div>
+          </article>
+        </div>
+      </section>
 
       <section class="section" aria-labelledby="kpi-title">
         <h2 id="kpi-title" class="visually-hidden">Chỉ số tổng quan</h2>

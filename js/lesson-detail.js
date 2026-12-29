@@ -751,9 +751,24 @@
     }
   }
 
+  // ---------- Đồng hồ ghi nhận thời gian đọc bài ----------
+  let studySec = 0;
+  const startStudyTimer = () => {
+    const node = $("study-timer");
+    if (!node) return;
+    setInterval(() => {
+      if (document.hidden) return;
+      studySec += 1;
+      const m = String(Math.floor(studySec / 60)).padStart(2, "0");
+      const s = String(studySec % 60).padStart(2, "0");
+      node.textContent = `⏱️ ${m}:${s}`;
+    }, 1000);
+  };
+
   // ---------- Khởi động ----------
   $("retry-btn").addEventListener("click", load);
   $("mark-done").addEventListener("click", markDone);
   $("comment-form")?.addEventListener("submit", submitComment);
+  startStudyTimer();
   load();
 })();
