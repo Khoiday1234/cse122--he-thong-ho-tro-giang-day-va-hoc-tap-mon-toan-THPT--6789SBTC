@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Danh sách bài học Toán lớp 10, 11, 12 của EduMath LMS — tìm kiếm theo tên bài, lọc theo khối lớp và chủ đề." />
+  <title>Danh sách bài học — EduMath LMS</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="../js/api.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/lessons.js" defer></script>
+  <script src="../js/search-suggest.js" defer></script>
+</head>
+<body data-page="lessons">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+  <!-- ============ Thanh tiện ích mỏng phía trên header ============ -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <ul class="topbar__list">
+        <li><a href="../index.html#features">Dịch vụ của chúng tôi</a></li>
+        <li><a href="lessons.html">Tài liệu chuẩn</a></li>
+        <li><a href="quiz.html">Luyện đề</a></li>
+        <li><a href="lesson-detail.html?id=l05">Bảng công thức</a></li>
+        <li><a href="lesson-detail.html?id=l01">Đồ thị</a></li>
+      </ul>
+      <a class="topbar__support" href="../index.html#footer-about">Hỗ trợ: EduMath Official</a>
+    </div>
+  </div>
+
+  <!-- ============ Header: logo | tìm kiếm lớn | khối quảng bá | CTA ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../portal.html">
+        <span class="brand__mark" aria-hidden="true">∑</span>
+        <span class="brand__text">
+          EduMath
+          <small>Cổng tri thức Toán THPT</small>
+        </span>
+      </a>
+
+      <form class="header-search" role="search" action="lessons.html" method="get">
+        <label class="visually-hidden" for="site-search">Tìm bài học, chủ đề hoặc dạng bài</label>
+        <input
+          class="input header-search__input"
+          id="site-search"
+          name="q"
+          type="search"
+          placeholder="Tìm bài học, công thức, dạng bài…"
+          autocomplete="off"
+        />
+      </form>
+
+      <a class="header-promo" href="lessons.html">
+        <span class="header-promo__icon" aria-hidden="true">🎬</span>
+        <span class="header-promo__title">Bài giảng online</span>
+      </a>
+
+      <div class="header-actions">
+        <span id="nav-auth">
+          <a class="btn btn--ghost btn--sm" href="login.html">Đăng nhập</a>
+        </span>
+        <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Chuyển sang giao diện tối" aria-pressed="false">
+          <span class="theme-toggle__icon--light" aria-hidden="true">🌙</span>
+          <span class="theme-toggle__icon--dark" aria-hidden="true">☀️</span>
+        </button>
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Dải menu màu nhấn + mega menu ============ -->
+  <div class="grade-nav">
+    <nav id="primary-nav" class="primary-nav grade-nav__nav" aria-label="Điều hướng chính">
+      <div class="container grade-nav__inner">
+        <ul class="nav-list grade-nav__list">
+          <li class="grade-nav__item grade-nav__item--home">
+            <a class="nav-link grade-nav__link" href="../portal.html" aria-label="Trang chủ">
+              <span aria-hidden="true">🏠</span>
+            </a>
+          </li>
+
+          <li class="grade-nav__item">
+            <a class="nav-link grade-nav__link" href="lessons.html?grade=10">
+              Toán 10 <span class="grade-nav__caret" aria-hidden="true">▾</span>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-menu__col">
+                <p class="mega-menu__title">Giải bài tập</p>
+                <ul class="mega-menu__list">
+                  <li><a href="lessons.html?grade=10&amp;topic=H%C3%A0m%20s%E1%BB%91">Hàm số bậc hai</a></li>
+                  <li><a href="lessons.html?grade=10&amp;topic=Ph%C6%B0%C6%A1ng%20tr%C3%ACnh">Phương trình — Hệ phương trình</a></li>
+                  <li><a href="lesson-detail.html?id=l01">Khảo sát hàm số bậc hai</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu__col">
+                <p class="mega-menu__title">Lý thuyết</p>
+                <ul class="mega-menu__list">
+                  <li><a href="lesson-detail.html?id=l01">Đỉnh parabol &amp; trục đối xứng</a></li>
+                  <li><a href="lesson-detail.html?id=l02">Biệt thức Δ và định lý Viète</a></li>
+                  <li><a href="lessons.html?grade=10">Toàn bộ bài học lớp 10</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu__col">
+                <p class="mega-menu__title">Luyện tập</p>
+                <ul class="mega-menu__list">
+                  <li><a href="quiz.html">Đề trắc nghiệm đại số</a></li>
+                  <li><a href="quiz.html">Đề trắc nghiệm hình học</a></li>
+                  <li><a href="dashboard.html">Bảng tiến độ học sinh</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="grade-nav__item">
+            <a class="nav-link grade-nav__link" href="lessons.html?grade=11">
+              Toán 11 <span class="grade-nav__caret" aria-hidden="true">▾</span>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-menu__col">
+                <p class="mega-menu__title">Giải bài tập</p>
+                <ul class="mega-menu__list">
+                  <li><a href="lessons.html?grade=11&amp;topic=L%C6%B0%E1%BB%A3ng%20gi%C3%A1c">Hàm số lượng giác</a></li>
+                  <li><a href="lessons.html?grade=11&amp;topic=D%C3%A3y%20s%E1%BB%91">Cấp số cộng — cấp số nhân</a></li>
+                  <li><a href="lessons.html?grade=11&amp;topic=T%E1%BB%95%20h%E1%BB%A3p">Tổ hợp — Xác suất</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu__col">
+                <p class="mega-menu__title">Lý thuyết</p>
+                <ul class="mega-menu__list">
+                  <li><a href="lesson-detail.html?id=l03">Đồ thị y = A·sin(Bx + C)</a></li>
+                  <li><a href="lesson-detail.html?id=l04">Cấp số cộng</a></li>
+                  <li><a href="lessons.html?grade=11">Toàn bộ bài học lớp 11</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu__col">
+                <p class="mega-menu__title">Luyện tập</p>
+                <ul class="mega-menu__list">
+                  <li><a href="quiz.html">Đề trắc nghiệm lượng giác</a></li>
+                  <li><a href="quiz.html">Đề trắc nghiệm dãy số</a></li>
+                  <li><a href="dashboard.html">Xem lại bài đã làm</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="grade-nav__item">
+            <a class="nav-link grade-nav__link" href="lessons.html?grade=12">
+              Toán 12 <span class="grade-nav__caret" aria-hidden="true">▾</span>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-menu__col">
+                <p class="mega-menu__title">Giải bài tập</p>
+                <ul class="mega-menu__list">
+                  <li><a href="lessons.html?grade=12&amp;topic=T%C3%ADch%20ph%C3%A2n">Nguyên hàm — Tích phân</a></li>
+                  <li><a href="lesson-detail.html?id=l05">Bảng nguyên hàm cơ bản</a></li>
+                  <li><a href="lessons.html?grade=12">Toàn bộ bài học lớp 12</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu__col">
+                <p class="mega-menu__title">Lý thuyết</p>
+                <ul class="mega-menu__list">
+                  <li><a href="lesson-detail.html?id=l05">Tính chất tuyến tính của nguyên hàm</a></li>
+                  <li><a href="lessons.html">Danh sách mọi chủ đề</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu__col">
+                <p class="mega-menu__title">Ôn thi</p>
+                <ul class="mega-menu__list">
+                  <li><a href="quiz.html">Luyện đề trắc nghiệm</a></li>
+                  <li><a href="dashboard.html">Bảng điểm chi tiết</a></li>
+                  <li><a href="lesson-detail.html?id=l05">Mô phỏng từng bước</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+
+          <li class="grade-nav__item">
+            <a class="nav-link grade-nav__link" href="quiz.html">Đề thi — Trắc nghiệm</a>
+          </li>
+
+          <li class="grade-nav__item">
+            <a class="nav-link grade-nav__link" data-role="teacher" href="teacher.html">Bảng giảng dạy</a>
+          </li>
+          <li class="grade-nav__item">
+            <a class="nav-link grade-nav__link" data-role="teacher" href="lesson-editor.html">Soạn bài</a>
+          </li>
+          <li class="grade-nav__item">
+            <a class="nav-link grade-nav__link" data-role="admin" href="admin.html">Quản trị</a>
+          </li>
+
+          <li class="nav-cta" data-role="student,teacher,admin">
+            <button type="button" class="btn btn--ghost btn--sm" data-logout>Đăng xuất</button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+
+  <main id="main" class="container">
+    <!-- ============ Băng tiện ích trên nền kem ============ -->
+    <section class="service-band" aria-label="Tiện ích học tập">
+      <nav class="service-strip">
+        <a class="service-item" href="lessons.html">
+          <span class="service-item__badge" aria-hidden="true">📖</span> Bài học theo chủ đề
+        </a>
+        <a class="service-item" href="quiz.html">
+          <span class="service-item__badge" aria-hidden="true">✍️</span> Luyện trắc nghiệm
+        </a>
+        <a class="service-item" href="lesson-detail.html?id=l05">
+          <span class="service-item__badge" aria-hidden="true">🗂️</span> Flashcard công thức
+        </a>
+        <a class="service-item" href="lesson-detail.html?id=l01">
+          <span class="service-item__badge" aria-hidden="true">📈</span> Đồ thị tương tác
+        </a>
+        <a class="service-item" href="dashboard.html">
+          <span class="service-item__badge" aria-hidden="true">🎯</span> Tiến độ học tập
+        </a>
+      </nav>
+    </section>
+
+    <!-- ============ Danh mục khối lớp, accordion nguyên hàng ============ -->
+    <section aria-labelledby="catalog-title">
+      <header class="section-head section-head--start">
+        <h2 id="catalog-title">Danh mục bài học và đề thi</h2>
+      </header>
+      <a class="intro-link" href="../index.html#features">Giới thiệu về hệ thống EduMath</a>
+
+      <div class="catalog catalog--wide">
+        <details class="catalog__group">
+          <summary class="catalog__toggle">
+            <span class="catalog__badge catalog__badge--a" aria-hidden="true">G</span>
+            Giáo án — Đề thi — Bài tập
+          </summary>
+          <div class="catalog__panel catalog__panel--rich">
+            <div>
+              <p class="mega-menu__title">Dành cho giáo viên</p>
+              <ul class="aside-box__list">
+                <li><a href="teacher.html">Bảng giảng dạy</a></li>
+                <li><a href="lesson-editor.html">Soạn bài học mới</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-menu__title">Đề thi</p>
+              <ul class="aside-box__list">
+                <li><a href="quiz.html">Trắc nghiệm đại số</a></li>
+                <li><a href="quiz.html">Trắc nghiệm hình học</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-menu__title">Bài tập &amp; flashcard</p>
+              <ul class="aside-box__list">
+                <li><a href="lessons.html">Bài tập theo chủ đề</a></li>
+                <li><a href="lesson-detail.html?id=l05">Bảng công thức</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-menu__title">Quản trị</p>
+              <ul class="aside-box__list">
+                <li><a href="admin.html">Bảng người dùng</a></li>
+                <li><a href="admin.html">Khôi phục dữ liệu mẫu</a></li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <details class="catalog__group">
+          <summary class="catalog__toggle">
+            <span class="catalog__badge catalog__badge--b" aria-hidden="true">10</span>
+            Toán 10
+          </summary>
+          <div class="catalog__panel catalog__panel--rich">
+            <div>
+              <p class="mega-menu__title">Giải bài tập</p>
+              <ul class="aside-box__list">
+                <li><a href="lessons.html?grade=10&amp;topic=H%C3%A0m%20s%E1%BB%91">Hàm số bậc hai</a></li>
+                <li><a href="lessons.html?grade=10&amp;topic=Ph%C6%B0%C6%A1ng%20tr%C3%ACnh">Phương trình — Hệ phương trình</a></li>
+                <li><a href="lessons.html?grade=10">Toàn bộ bài học lớp 10</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-menu__title">Lý thuyết &amp; trắc nghiệm</p>
+              <ul class="aside-box__list">
+                <li><a href="lesson-detail.html?id=l01">Khảo sát hàm số bậc hai</a></li>
+                <li><a href="lesson-detail.html?id=l02">Biệt thức Δ và định lý Viète</a></li>
+                <li><a href="quiz.html">Đề trắc nghiệm lớp 10</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-menu__title">Tài liệu giáo viên</p>
+              <ul class="aside-box__list">
+                <li><a href="teacher.html"><span aria-hidden="true">🧮</span> Giáo án &amp; bài giảng lớp 10</a></li>
+                <li><a href="quiz.html"><span aria-hidden="true">🎨</span> Đề thi &amp; đề cương lớp 10</a></li>
+                <li><a href="lesson-editor.html"><span aria-hidden="true">📄</span> Soạn bài học mới</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-menu__title">Khóa học online</p>
+              <ul class="aside-box__list">
+                <li><a href="lessons.html?grade=10"><span aria-hidden="true">🧮</span> Toán 10 — bài giảng &amp; đề thi</a></li>
+                <li><a href="lesson-detail.html?id=l01"><span aria-hidden="true">📘</span> Bảng công thức lớp 10</a></li>
+              </ul>
+              <span class="catalog__note">2 bài học · 2 đề thi trên hệ thống</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="catalog__group">
+          <summary class="catalog__toggle">
+            <span class="catalog__badge catalog__badge--c" aria-hidden="true">11</span>
+            Toán 11
+          </summary>
+          <div class="catalog__panel catalog__panel--rich">
+            <div>
+              <p class="mega-menu__title">Giải bài tập</p>
+              <ul class="aside-box__list">
+                <li><a href="lessons.html?grade=11&amp;topic=L%C6%B0%E1%BB%A3ng%20gi%C3%A1c">Hàm số lượng giác</a></li>
+                <li><a href="lessons.html?grade=11&amp;topic=D%C3%A3y%20s%E1%BB%91">Cấp số cộng — cấp số nhân</a></li>
+                <li><a href="lessons.html?grade=11&amp;topic=T%E1%BB%95%20h%E1%BB%A3p">Tổ hợp — Xác suất</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-menu__title">Lý thuyết &amp; trắc nghiệm</p>
+              <ul class="aside-box__list">
+                <li><a href="lesson-detail.html?id=l03">Đồ thị y = A·sin(Bx + C)</a></li>
+                <li><a href="lesson-detail.html?id=l04">Cấp số cộng</a></li>
+                <li><a href="quiz.html">Đề trắc nghiệm lớp 11</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-menu__title">Tài liệu giáo viên</p>
+              <ul class="aside-box__list">
+                <li><a href="teacher.html"><span aria-hidden="true">🧮</span> Giáo án &amp; bài giảng lớp 11</a></li>
+                <li><a href="quiz.html"><span aria-hidden="true">🎨</span> Đề thi &amp; đề cương lớp 11</a></li>
+                <li><a href="lesson-editor.html"><span aria-hidden="true">📄</span> Soạn bài học mới</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-menu__title">Khóa học online</p>
+              <ul class="aside-box__list">
+                <li><a href="lessons.html?grade=11"><span aria-hidden="true">🧮</span> Toán 11 — bài giảng &amp; đề thi</a></li>
+                <li><a href="lesson-detail.html?id=l03"><span aria-hidden="true">📘</span> Bảng công thức lớp 11</a></li>
+              </ul>
+              <span class="catalog__note">3 bài học · 1 đề thi trên hệ thống</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="catalog__group">
+          <summary class="catalog__toggle">
+            <span class="catalog__badge catalog__badge--d" aria-hidden="true">12</span>
+            Toán 12
+          </summary>
+          <div class="catalog__panel catalog__panel--rich">
+            <div>
+              <p class="mega-menu__title">Giải bài tập</p>
+              <ul class="aside-box__list">
+                <li><a href="lessons.html?grade=12&amp;topic=T%C3%ADch%20ph%C3%A2n">Nguyên hàm — Tích phân</a></li>
+                <li><a href="lessons.html?grade=12">Toàn bộ bài học lớp 12</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-menu__title">Lý thuyết &amp; trắc nghiệm</p>
+              <ul class="aside-box__list">
+                <li><a href="lesson-detail.html?id=l05">Bảng nguyên hàm cơ bản</a></li>
+                <li><a href="lesson-detail.html?id=l05">Tính chất tuyến tính của nguyên hàm</a></li>
+                <li><a href="quiz.html">Luyện đề trắc nghiệm</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-menu__title">Tài liệu giáo viên</p>
+              <ul class="aside-box__list">
+                <li><a href="teacher.html"><span aria-hidden="true">🧮</span> Giáo án &amp; bài giảng lớp 12</a></li>
+                <li><a href="quiz.html"><span aria-hidden="true">🎨</span> Đề thi &amp; đề cương lớp 12</a></li>
+                <li><a href="lesson-editor.html"><span aria-hidden="true">📄</span> Soạn bài học mới</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mega-menu__title">Khóa học online</p>
+              <ul class="aside-box__list">
+                <li><a href="lessons.html?grade=12"><span aria-hidden="true">🧮</span> Toán 12 — bài giảng &amp; đề thi</a></li>
+                <li><a href="lesson-detail.html?id=l05"><span aria-hidden="true">📘</span> Bảng công thức lớp 12</a></li>
+              </ul>
+              <span class="catalog__note">1 bài học · đề thi đang cập nhật</span>
+            </div>
+          </div>
+        </details>
+      </div>
+
+    <section class="page" aria-labelledby="page-title">
+      <nav class="breadcrumb" aria-label="Đường dẫn trang">
+        <a href="../index.html">Trang chủ</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Bài học</span>
+      </nav>
+
+      <header class="page-head">
+        <h1 id="page-title">Danh sách bài học</h1>
+        <p>Bài học Toán lớp 10, 11, 12 sắp xếp theo chủ đề. Tìm nhanh bằng từ khoá hoặc lọc theo khối lớp.</p>
+      </header>
+
+      <div class="toolbar" aria-label="Bộ lọc bài học">
+        <div class="field">
+          <label class="field__label" for="lesson-search">Tìm kiếm</label>
+          <input
+            class="input"
+            type="search"
+            id="lesson-search"
+            name="q"
+            placeholder="Tìm theo tên bài, chủ đề…"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="grade-filter">Khối lớp</label>
+          <select class="select" id="grade-filter" name="grade">
+            <option value="">Tất cả lớp</option>
+            <option value="10">Lớp 10</option>
+            <option value="11">Lớp 11</option>
+            <option value="12">Lớp 12</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="field__label" id="topic-label">Chủ đề</span>
+          <div class="chips" id="topic-chips" role="group" aria-labelledby="topic-label"></div>
+        </div>
+
+        <div class="toolbar__result" role="status" aria-live="polite">
+          <span id="result-count">Đang tải danh sách bài học…</span>
+        </div>
+      </div>
+
+      <div id="state-loading" class="grid grid--3" aria-busy="true">
+        <div class="skeleton skeleton--card"></div>
+        <div class="skeleton skeleton--card"></div>
+        <div class="skeleton skeleton--card"></div>
+      </div>
+
+      <div id="state-error" class="alert alert--error" hidden>
+        <span aria-hidden="true">⚠️</span>
+        <p>Không tải được dữ liệu. Kiểm tra lại server hoặc bấm thử lại.</p>
+        <button type="button" class="btn btn--primary btn--sm" id="retry-load">Thử lại</button>
+      </div>
+
+      <div id="state-empty" class="empty-state" hidden>
+        <p class="empty-state__icon" aria-hidden="true">📭</p>
+        <h3>Chưa có bài học nào khớp</h3>
+        <p>Đổi từ khoá hoặc bỏ bớt bộ lọc.</p>
+        <button type="button" class="btn btn--ghost btn--sm" id="reset-filters">Xoá tất cả bộ lọc</button>
+      </div>
+
+      <div id="state-success" hidden>
+        <span id="results-top" class="visually-hidden">Kết quả tìm kiếm</span>
+        <div class="grid grid--3" id="lesson-grid"></div>
+        <nav class="pagination" id="pagination" aria-label="Phân trang danh sách bài học" hidden></nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section aria-labelledby="footer-about">
+          <h3 id="footer-about">EduMath LMS</h3>
+          <p>Đồ án học phần CSE122 — hệ thống quản lý học tập môn Toán phổ thông, xây dựng bằng HTML, CSS và JavaScript thuần.</p>
+        </section>
+        <nav aria-labelledby="footer-learn">
+          <h3 id="footer-learn">Học tập</h3>
+          <ul class="footer-list">
+            <li><a href="lessons.html">Danh sách bài học</a></li>
+            <li><a href="lesson-detail.html">Chi tiết bài học</a></li>
+            <li><a href="quiz.html">Trắc nghiệm</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-account">
+          <h3 id="footer-account">Tài khoản</h3>
+          <ul class="footer-list">
+            <li><a href="login.html">Đăng nhập</a></li>
+            <li><a href="register.html">Đăng ký</a></li>
+            <li><a href="login.html">Quên mật khẩu</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-docs">
+          <h3 id="footer-docs">Tài liệu</h3>
+          <ul class="footer-list">
+            <li><a href="https://github.com/Khoiday1234/cse122--he-thong-ho-tro-giang-day-va-hoc-tap-mon-toan-THPT--6789SBTC/blob/main/README.md" target="_blank" rel="noopener noreferrer">Hướng dẫn chạy dự án</a></li>
+            <li><a href="https://github.com/Khoiday1234/cse122--he-thong-ho-tro-giang-day-va-hoc-tap-mon-toan-THPT--6789SBTC/blob/main/docs/ai-usage-report.md" target="_blank" rel="noopener noreferrer">Báo cáo sử dụng AI</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> EduMath LMS — Nhóm CSE122.</span>
+        <span>Đại học · Học kỳ I 2026–2027</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" role="status" aria-live="polite"></div>
+</body>
+</html>
