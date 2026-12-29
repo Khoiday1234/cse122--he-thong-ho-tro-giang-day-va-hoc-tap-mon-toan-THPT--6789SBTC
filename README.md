@@ -26,7 +26,7 @@ Mở link là dùng được ngay, không cần cài gì — đăng nhập bằn
 | Trang cổng kiểu portal | `…/portal.html` |
 | Bản một file | `…/demo.html` |
 
-> Nguồn Pages hiện lấy từ nhánh `feature/trang-chu`. Khi PR vào `dev` được duyệt và merge lên `main`, đổi nguồn sang `main` trong **Settings → Pages** để demo luôn gắn với bản cuối kỳ.
+> Nguồn Pages nên trỏ về `feature/code-chung` (hoặc `main` sau khi merge PR vào `dev` và `main` trong **Settings → Pages**) để demo luôn gắn với bản mới nhất.
 
 ---
 
@@ -197,7 +197,7 @@ Module AI mở rộng: `LMSApi.explainStep()` nhận biểu thức → kiểm tr
    ```
 5. Thành viên khác review → merge → xóa nhánh feature.
 
-Nhánh code chung hiện tại: `feature/code-chung` (tách từ `feature/giao-dien-portal`; `feature/trang-chu` giữ nguyên làm nguồn PR #1 & GitHub Pages).
+Nhánh code chung hiện tại: `feature/code-chung` (đã gộp toàn bộ code từ `feature/trang-chu` và `feature/giao-dien-portal`).
 
 ---
 
@@ -242,7 +242,7 @@ Cả ba nhánh riêng (`feature/khoiday1234`, `feature/tronhuyg`, `feature/conga
 - [x] `README.md` hướng dẫn chạy + phân công
 - [ ] Screenshots giao diện
 - [ ] Merge `dev` → `main`
-- [x] Deploy Demo — GitHub Pages: <https://khoiday1234.github.io/cse122--he-thong-ho-tro-giang-day-va-hoc-tap-mon-toan-THPT--6789SBTC/> (nguồn: nhánh `feature/trang-chu`)
+- [x] Deploy Demo — GitHub Pages: <https://khoiday1234.github.io/cse122--he-thong-ho-tro-giang-day-va-hoc-tap-mon-toan-THPT--6789SBTC/> (đồng bộ từ `feature/code-chung` / `main`)
 - [ ] Cập nhật link GitHub, Figma, Demo trên LMS
 
 ---
