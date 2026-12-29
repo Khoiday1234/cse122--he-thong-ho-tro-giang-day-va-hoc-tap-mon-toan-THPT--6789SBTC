@@ -139,6 +139,47 @@
           <p>Bài học này chưa được gắn đồ thị tương tác.</p>
         </div>
       </section>
+
+      <!-- Hỏi đáp & bình luận bài học -->
+      <section class="comments" id="comments-section" aria-labelledby="comments-title">
+        <div class="comments__head">
+          <h2 id="comments-title">Hỏi đáp &amp; bình luận</h2>
+          <span class="badge" id="comments-count">0 bình luận</span>
+        </div>
+
+        <form class="comments__form" id="comment-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="comment-input">Đặt câu hỏi hoặc chia sẻ ghi chú về bài học</label>
+            <textarea
+              class="input"
+              id="comment-input"
+              rows="3"
+              maxlength="500"
+              placeholder="Ví dụ: Em chưa rõ bước tính biệt thức Δ ở ví dụ 1…"
+            ></textarea>
+            <p class="field__error" id="comment-error" hidden></p>
+          </div>
+          <div class="comments__actions">
+            <span class="field__hint" id="comment-auth-hint">Đăng nhập để gửi bình luận.</span>
+            <button type="submit" class="btn btn--primary btn--sm" id="comment-submit">Gửi bình luận</button>
+          </div>
+        </form>
+
+        <div id="comments-loading" hidden>
+          <div class="skeleton skeleton--line"></div>
+          <div class="skeleton skeleton--line"></div>
+        </div>
+        <div id="comments-error" class="alert alert--error" hidden>
+          <span aria-hidden="true">⚠️</span>
+          <p>Không tải được danh sách bình luận.</p>
+        </div>
+        <div id="comments-empty" class="empty-state" hidden>
+          <p class="empty-state__icon" aria-hidden="true">💬</p>
+          <h3>Chưa có bình luận nào</h3>
+          <p>Hãy là người đầu tiên đặt câu hỏi cho bài học này.</p>
+        </div>
+        <ul class="comments__list" id="comments-list" hidden></ul>
+      </section>
     </div>
   </main>
 

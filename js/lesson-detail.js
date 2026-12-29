@@ -104,6 +104,7 @@
       renderLesson();
       showState("success");
       syncProgressButton();
+      loadComments();
     } catch (err) {
       showState("error", err?.message ? `Không tải được dữ liệu: ${err.message}` : undefined);
     }
@@ -642,8 +643,117 @@
     button.disabled = false;
   }
 
+  // ---------- Bình luận bài học ----------
+  const ROLE_LABELS = { student: "Học sinh", teacher: "Giáo viên", admin: "Quản trị" };
+
+  function showCommentsState(name) {
+    ["loading", "error", "empty", "list"].forEach((key) => {
+      const node = $(`comments-${key}`);
+      if (node) node.hidden = key !== name;
+    });
+  }
+
+  function renderComments(rows) {
+    const list = $("comments-list");
+    const count = $("comments-count");
+    if (!list) return;
+    list.textContent = "";
+    if (count) count.textContent = `${rows.length} bình luận`;
+    if (!rows.length) {
+      showCommentsState("empty");
+      return;
+    }
+    const sorted = [...rows].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    sorted.forEach((c) => {
+      const initial = (c.userName || "?").trim().charAt(0).toUpperCase() || "?";
+      const roleText = ROLE_LABELS[c.role] || "Thành viên";
+      list.append(
+        el("li", { class: "comment-item" }, [
+          el("div", { class: "comment-item__meta" }, [
+            el("span", { class: "avatar", "aria-hidden": "true", text: initial }),
+            el("strong", { text: c.userName || "Ẩn danh" }),
+            el("span", { class: "badge", text: roleText }),
+            el("span", { class: "comment-item__time", text: LMS.fmtDate(c.createdAt) }),
+          ]),
+          el("p", { class: "comment-item__body", text: c.body }),
+        ])
+      );
+    });
+    showCommentsState("list");
+  }
+
+  async function loadComments() {
+    if (!lesson) return;
+    const hint = $("comment-auth-hint");
+    const session = await LMSApi.currentSession();
+    if (hint) {
+      hint.textContent = session
+        ? `Đang bình luận với tên ${session.name} (${ROLE_LABELS[session.role] || session.role}).`
+        : "Bạn chưa đăng nhập — hãy đăng nhập để gửi bình luận.";
+    }
+    showCommentsState("loading");
+    try {
+      const rows = await LMSApi.list("comments", { lessonId: lesson.id });
+      renderComments(rows);
+    } catch {
+      showCommentsState("error");
+    }
+  }
+
+  async function submitComment(event) {
+    event.preventDefault();
+    const input = $("comment-input");
+    const errNode = $("comment-error");
+    const submitBtn = $("comment-submit");
+    if (!input || !errNode || !submitBtn || !lesson) return;
+
+    const showErr = (msg) => {
+      errNode.textContent = msg;
+      errNode.hidden = !msg;
+      input.setAttribute("aria-invalid", msg ? "true" : "false");
+    };
+
+    const session = await LMSApi.currentSession();
+    if (!session) {
+      showErr("Vui lòng đăng nhập trước khi gửi bình luận.");
+      LMS.toast("Bạn cần đăng nhập để bình luận.", "warning");
+      return;
+    }
+
+    const body = input.value.trim();
+    if (body.length < 3) {
+      showErr("Nội dung bình luận cần tối thiểu 3 ký tự.");
+      input.focus();
+      return;
+    }
+    showErr("");
+    submitBtn.disabled = true;
+    try {
+      await LMSApi.create(
+        "comments",
+        {
+          lessonId: lesson.id,
+          userId: session.id,
+          userName: session.name,
+          role: session.role,
+          body,
+          createdAt: new Date().toISOString(),
+        },
+        "c"
+      );
+      input.value = "";
+      LMS.toast("Đã gửi bình luận.", "success");
+      await loadComments();
+    } catch (err) {
+      showErr(err?.message || "Không gửi được bình luận. Vui lòng thử lại.");
+    } finally {
+      submitBtn.disabled = false;
+    }
+  }
+
   // ---------- Khởi động ----------
   $("retry-btn").addEventListener("click", load);
   $("mark-done").addEventListener("click", markDone);
+  $("comment-form")?.addEventListener("submit", submitComment);
   load();
 })();
