@@ -155,7 +155,7 @@ Lớp trạng thái dùng chung: `.skeleton` (đang tải), `.empty-state` (rỗ
 | 2 | `pages/login.html` | Đăng nhập theo email/tài khoản, show/hide mật khẩu, thông báo lỗi tiếng Việt |
 | 3 | `pages/register.html` | Validation từng trường, thanh đo độ mạnh mật khẩu, chọn lớp, tự đăng ký + đăng nhập |
 | 4 | `pages/lessons.html` | Tìm kiếm debounce, lọc theo lớp và chủ đề, card bài học, phân trang |
-| 5 | `pages/lesson-detail.html` | 5 tab: lý thuyết, ví dụ, bài tập, flashcard lật, đồ thị Canvas + mô phỏng từng bước |
+| 5 | `pages/lesson-detail.html` | Màn hình học rút gọn (không có topbar/dải menu/danh mục): 5 tab — lý thuyết, ví dụ, bài tập, flashcard lật, đồ thị Canvas + mô phỏng từng bước |
 | 6 | `pages/quiz.html` | Chọn đề, hẹn giờ đếm ngược, chấm và tô màu đáp án, giải thích, lưu lượt làm |
 | 7 | `pages/dashboard.html` | KPI học sinh, bài học theo lớp, bảng kết quả quiz |
 | 8 | `pages/teacher.html` | CRUD bài học qua modal, bài mới tự gắn vào tài khoản đang đăng nhập, lọc *Bài của tôi / Tất cả / Bài của đồng nghiệp*, bảng lượt làm bài |
