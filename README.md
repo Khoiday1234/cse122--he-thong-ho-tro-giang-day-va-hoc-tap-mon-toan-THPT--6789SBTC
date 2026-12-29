@@ -203,12 +203,14 @@ Nhánh code chung hiện tại: `feature/code-chung` (đã gộp toàn bộ code
 
 ## Phân công
 
-| Thành viên / Phạm vi | Nhiệm vụ | Nhánh |
-| --- | --- | --- |
-| **Code chung** (cả nhóm) | Design system (`css/`), tầng mock API (`js/api.js`), shell (`js/main.js`), dữ liệu mẫu (`data/db.json`), khung cổng (`portal.html`) | `feature/code-chung` |
-| **Khoiday1234** (leader) | Trang chủ, menu responsive, dark mode, layout cổng tri thức (`portal.html` + section 22 của `css/style.css`), merge PR, báo cáo | `feature/khoiday1234` |
-| **Tronhuyg** | `pages/login.html`, `pages/register.html`, form validation JavaScript, quay video OBS | `feature/tronhuyg` |
-| **CongAn2512** | Dựng lại `pages/lessons.html` theo layout ba cột (`portal.html` là bản mẫu): `.layout` + `.catalog` accordion + `.lesson-row` + `.aside-box`; viết khối bình luận ở trang chi tiết `pages/lesson-detail.html` (thêm bảng `comments` vào `data/db.json`, gọi `LMSApi.list("comments")` / `LMSApi.create("comments", …)`, validation + bốn khối trạng thái); test responsive trên thiết bị thật 390px và chụp screenshots cho `docs/report.md` | `feature/congan2512` |
+Phân công theo **3 đối tượng (vai trò)** của hệ thống kết hợp nhánh code chung:
+
+| Thành viên / Phạm vi | Đối tượng | Nhiệm vụ chính | Nhánh |
+| --- | --- | --- | --- |
+| **Code chung** (cả nhóm) | Nền tảng chung | `index.html`, `portal.html`, `pages/login.html`, `pages/register.html`, design system (`css/`), `js/api.js`, `js/main.js`, `js/auth.js`, `js/search-suggest.js`, `data/db.json` | `feature/code-chung` |
+| **Khoiday1234** (leader) | **Học sinh** (`student`) | `pages/lessons.html`, `pages/lesson-detail.html`, `pages/quiz.html`, `pages/dashboard.html`; `js/lessons.js`, `js/lesson-detail.js`, `js/quiz.js`, khối học sinh trong `js/dashboard.js` & `js/portal.js`; bình luận bài học (`comments`), merge PR, báo cáo | `feature/khoiday1234` |
+| **CongAn2512** | **Giáo viên** (`teacher`) | `pages/teacher.html`, `pages/lesson-editor.html`, `js/lesson-editor.js`, khối giáo viên trong `js/dashboard.js` & `js/portal.js` (CRUD bài học, soạn bài chi tiết, lọc bài của tôi/đồng nghiệp, xuất `db.json`); test responsive 390px và chụp screenshots | `feature/congan2512` |
+| **Tronhuyg** | **Quản trị** (`admin`) | `pages/admin.html`, khối quản trị trong `js/dashboard.js` & `js/portal.js` (quản lý người dùng, đổi vai trò, khoá/mở khoá, thống kê, khôi phục dữ liệu mẫu); quay video OBS | `feature/tronhuyg` |
 
 Cả ba nhánh riêng (`feature/khoiday1234`, `feature/tronhuyg`, `feature/congan2512`) đều tách từ `feature/code-chung`. Khi có thay đổi dùng chung, cập nhật trên `feature/code-chung` rồi merge/rebase sang 3 nhánh riêng. Khi PR #1 được duyệt và merge lên `dev`, tạo nhánh mới từ `dev`.
 
