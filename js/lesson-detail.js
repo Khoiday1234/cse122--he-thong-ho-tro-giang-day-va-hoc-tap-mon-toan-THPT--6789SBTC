@@ -728,6 +728,7 @@
     }
     showErr("");
     submitBtn.disabled = true;
+    submitBtn.textContent = "Đang gửi…";
     try {
       await LMSApi.create(
         "comments",
@@ -748,6 +749,7 @@
       showErr(err?.message || "Không gửi được bình luận. Vui lòng thử lại.");
     } finally {
       submitBtn.disabled = false;
+      submitBtn.textContent = "Gửi bình luận";
     }
   }
 

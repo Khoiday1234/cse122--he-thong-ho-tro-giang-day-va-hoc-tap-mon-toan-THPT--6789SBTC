@@ -334,7 +334,7 @@
         {
           "id": "q01c01",
           "prompt": "Đồ thị hàm số y = ax² + bx + c (a ≠ 0) là:",
-          "options": ["Một đường thẳng", "Một parabol", "Một hypep", "Một đường sin"],
+          "options": ["Một đường thẳng", "Một parabol", "Một hypebol", "Một đường sin"],
           "correct": 1,
           "explain": "Với a ≠ 0, đồ thị hàm số bậc hai là parabol."
         },

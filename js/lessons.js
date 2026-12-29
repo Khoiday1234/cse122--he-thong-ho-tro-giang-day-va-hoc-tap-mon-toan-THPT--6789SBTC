@@ -314,8 +314,13 @@
     }
     setStatus("loading");
     try {
-      const lessons = await window.LMSApi.list("lessons");
-      state.lessons = Array.isArray(lessons) ? lessons : [];
+      const [lessons, session] = await Promise.all([
+        window.LMSApi.list("lessons"),
+        window.LMSApi.currentSession(),
+      ]);
+      const canSeeDraft = session && (session.role === "teacher" || session.role === "admin");
+      const list = Array.isArray(lessons) ? lessons : [];
+      state.lessons = canSeeDraft ? list : list.filter((l) => l.status === "published");
       buildTopicChips();
       setStatus("ready");
       applyFilters({ keepPage: true });

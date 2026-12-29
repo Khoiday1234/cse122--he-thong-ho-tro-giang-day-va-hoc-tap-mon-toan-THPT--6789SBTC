@@ -260,7 +260,7 @@
         const qIndex = quiz.questions.findIndex((q) => q.id === d.questionId);
         list.append(
           LMS.el("li", {}, [
-            `Câu ${qIndex + 1} (${d.questionId}): `,
+            `Câu ${qIndex + 1}: `,
             LMS.el("a", {
               class: "card__link",
               href: `lesson-detail.html?id=${encodeURIComponent(quiz.lessonId || "")}`,

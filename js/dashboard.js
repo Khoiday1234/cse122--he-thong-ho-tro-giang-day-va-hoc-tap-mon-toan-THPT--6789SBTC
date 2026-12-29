@@ -153,6 +153,7 @@
       const grade = Number(session.grade) || 0;
       const myLessons = lessons.filter((l) => Number(l.grade) === grade && l.status === "published");
       const doneIds = new Set(progress.filter((p) => p.done).map((p) => p.lessonId));
+      const myDoneCount = myLessons.filter((l) => doneIds.has(l.id)).length;
       const avg = attempts.length
         ? Math.round(attempts.reduce((sum, a) => sum + (Number(a.percent) || 0), 0) / attempts.length)
         : 0;
@@ -164,7 +165,7 @@
         ? `Tiếp tục các bài học đã xuất bản dành cho lớp ${grade}.`
         : "Tài khoản của bạn chưa được gán lớp, hãy liên hệ giáo viên.";
 
-      $("kpi-lessons").textContent = String(doneIds.size);
+      $("kpi-lessons").textContent = String(myDoneCount);
       $("kpi-quizzes").textContent = String(attempts.length);
       $("kpi-average").textContent = attempts.length ? `${avg}%` : "—";
       $("kpi-flips").textContent = String(flips);
@@ -188,20 +189,22 @@
     const pinInput = $("attendance-pin");
     const list = $("today-list");
 
+    const myDoneCount = myLessons.filter((l) => doneIds.has(l.id)).length;
+
     const updateSummaryBars = () => {
       const checkedIn = localStorage.getItem(todayKey) === "1";
-      const lessonRatio = myLessons.length ? doneIds.size / myLessons.length : 0;
+      const lessonRatio = myLessons.length ? myDoneCount / myLessons.length : 0;
       const quizScore10 = attempts.length ? avg / 10 : 0;
       const attBonus = checkedIn ? 1 : 0;
       const processScore = Math.min(10, Math.round((quizScore10 * 0.6 + lessonRatio * 3 + attBonus) * 10) / 10);
       const scorePct = Math.round(processScore * 10);
-      const lessonPct = myLessons.length ? Math.round((doneIds.size / myLessons.length) * 100) : 0;
+      const lessonPct = myLessons.length ? Math.round((myDoneCount / myLessons.length) * 100) : 0;
 
       if ($("summary-score")) $("summary-score").textContent = `${String(processScore).replace(".", ",")} / 10`;
       if ($("summary-score-bar")) $("summary-score-bar").style.width = `${scorePct}%`;
       if ($("summary-score-track")) $("summary-score-track").setAttribute("aria-valuenow", String(scorePct));
 
-      if ($("summary-lessons")) $("summary-lessons").textContent = `${doneIds.size} / ${myLessons.length} bài`;
+      if ($("summary-lessons")) $("summary-lessons").textContent = `${myDoneCount} / ${myLessons.length} bài`;
       if ($("summary-lessons-bar")) $("summary-lessons-bar").style.width = `${lessonPct}%`;
       if ($("summary-lessons-track")) $("summary-lessons-track").setAttribute("aria-valuenow", String(lessonPct));
     };
