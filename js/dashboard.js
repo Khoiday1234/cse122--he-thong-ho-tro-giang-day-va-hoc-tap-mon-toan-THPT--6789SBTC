@@ -251,7 +251,7 @@
     const items = [];
     if (nextQuiz) {
       items.push({
-        icon: "✍️",
+        icon: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
         title: `Quiz tại lớp: ${nextQuiz.title}`,
         meta: `${nextQuiz.questions?.length || 0} câu · ${nextQuiz.durationMin || 15} phút`,
         badge: attemptedIds.has(nextQuiz.id) ? "Ôn lại" : "Đang mở",
@@ -262,7 +262,7 @@
     if (nextLesson) {
       const isDone = doneIds.has(nextLesson.id);
       items.push({
-        icon: "📖",
+        icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
         title: `${isDone ? "Xem lại" : "Học tiếp"}: ${nextLesson.title}`,
         meta: `${nextLesson.topic} · ${nextLesson.durationMin} phút`,
         badge: isDone ? "Đã xong" : "Chưa học",
@@ -271,7 +271,7 @@
       });
     }
     items.push({
-      icon: "🧠",
+      icon: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
       title: "Ôn nhanh Flashcard công thức",
       meta: `Đã lật ${flips} thẻ công thức trên hệ thống`,
       badge: "Tự luyện",
@@ -280,9 +280,11 @@
     });
 
     items.forEach((item) => {
+      const iconWrap = el("span", { class: "today-row__icon", "aria-hidden": "true" });
+      iconWrap.innerHTML = `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${item.icon}</svg>`;
       list.append(
         el("a", { class: "today-row", href: item.href }, [
-          el("span", { class: "today-row__icon", "aria-hidden": "true", text: item.icon }),
+          iconWrap,
           el("span", { class: "today-row__info" }, [
             el("strong", { text: item.title }),
             el("small", { text: item.meta }),

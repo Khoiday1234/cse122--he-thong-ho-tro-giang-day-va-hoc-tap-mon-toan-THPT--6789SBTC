@@ -3167,3 +3167,156 @@ code,
   flex-basis: 100%;
   padding-left: 26px;
 }
+
+
+/* ---------- 27. Đồng bộ giao diện Học sinh (UI/UX Pro Max Unified Shell) ---------- */
+body[data-page="dashboard"],
+body[data-page="lessons"],
+body[data-page="lesson-detail"],
+body[data-page="quiz"] {
+  font-family: "Inter", var(--font-base);
+}
+
+.student-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.student-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 64px;
+}
+
+.student-header .brand {
+  flex-shrink: 0;
+}
+
+.student-header .brand__mark {
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--color-primary), #0d9488);
+}
+
+.student-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.student-nav .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  transition: background var(--transition), color var(--transition);
+}
+
+.student-nav .nav-link:hover {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.student-nav .nav-link.is-active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.student-header .header-search {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 320px;
+  margin-left: auto;
+}
+
+.student-header .header-search__input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px 8px 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  font-size: var(--text-sm);
+}
+
+.student-header .header-search__icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.student-header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.student-header .icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+}
+
+.svg-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .theme-toggle__icon--light { display: none; }
+[data-theme="light"] .theme-toggle__icon--dark { display: none; }
+
+@media (max-width: 960px) {
+  .student-header .header-search {
+    display: none;
+  }
+
+  .student-nav {
+    position: fixed;
+    inset: 64px 0 auto 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-3) var(--space-4);
+    box-shadow: var(--shadow-md);
+    display: none;
+  }
+
+  .student-nav.is-open {
+    display: block;
+  }
+
+  .student-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="dashboard"] *,
+  body[data-page="lessons"] *,
+  body[data-page="lesson-detail"] *,
+  body[data-page="quiz"] * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

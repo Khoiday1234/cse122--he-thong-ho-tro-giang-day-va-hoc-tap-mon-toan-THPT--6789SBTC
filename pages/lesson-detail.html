@@ -5,34 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Chi tiết bài học Toán phổ thông trên EduMath LMS: lý thuyết, ví dụ minh hoạ, bài tập áp dụng, flashcard công thức và đồ thị tương tác theo từng bước." />
   <title>Chi tiết bài học — EduMath LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/reset.css" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
   <script src="../js/api.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/lesson-detail.js" defer></script>
+  <script src="../js/search-suggest.js" defer></script>
 </head>
 <body data-page="lesson-detail">
   <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 
-  <!-- ============ Header rút gọn: logo | đăng nhập | dark mode ============ -->
-  <header class="site-header">
-    <div class="container header-inner">
+  <header class="student-header">
+    <div class="container student-header__inner">
       <a class="brand" href="../portal.html">
         <span class="brand__mark" aria-hidden="true">∑</span>
         <span class="brand__text">
           EduMath
-          <small>Cổng tri thức Toán THPT</small>
+          <small>Học tập Toán THPT</small>
         </span>
       </a>
+
+      <nav id="primary-nav" class="student-nav" aria-label="Điều hướng học sinh">
+        <ul class="student-nav__list">
+          <li><a class="nav-link" href="dashboard.html">Hôm nay</a></li>
+          <li><a class="nav-link" href="lessons.html">Bài học</a></li>
+          <li><a class="nav-link" href="quiz.html">Trắc nghiệm</a></li>
+          <li><a class="nav-link" href="../portal.html">Cổng tri thức</a></li>
+          <li data-role="teacher"><a class="nav-link" href="teacher.html">Giảng dạy</a></li>
+          <li data-role="admin"><a class="nav-link" href="admin.html">Quản trị</a></li>
+        </ul>
+      </nav>
+
+      <form class="header-search" role="search" action="lessons.html" method="get">
+        <label class="visually-hidden" for="site-search">Tìm bài học, chủ đề hoặc dạng bài</label>
+        <svg class="header-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+        </svg>
+        <input class="input header-search__input" id="site-search" name="q" type="search" placeholder="Tìm bài học, công thức…" autocomplete="off" />
+      </form>
 
       <div class="header-actions">
         <span id="nav-auth">
           <a class="btn btn--ghost btn--sm" href="login.html">Đăng nhập</a>
         </span>
+        <button type="button" class="btn btn--ghost btn--sm" data-role="student,teacher,admin" data-logout>Đăng xuất</button>
         <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Chuyển sang giao diện tối" aria-pressed="false">
-          <span class="theme-toggle__icon--light" aria-hidden="true">🌙</span>
-          <span class="theme-toggle__icon--dark" aria-hidden="true">☀️</span>
+          <svg class="theme-toggle__icon--light svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="theme-toggle__icon--dark svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button type="button" id="nav-toggle" class="icon-btn nav-toggle" aria-label="Mở menu" aria-expanded="false" aria-controls="primary-nav">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
