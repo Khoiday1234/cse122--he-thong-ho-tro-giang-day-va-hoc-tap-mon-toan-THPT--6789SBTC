@@ -281,6 +281,14 @@
     const panel = $("role-panel");
     if (!panel) return;
 
+    // Danh sách bài học ở portal.html là HTML tĩnh nên không cần khối skeleton chờ tải
+    const listLoading = $("state-loading");
+    const listReady = $("state-success");
+    if (listLoading && listReady) {
+      listLoading.hidden = true;
+      listReady.hidden = false;
+    }
+
     const session = await LMSApi.currentSession();
     const render = session && RENDERERS[session.role];
     if (!render) return;

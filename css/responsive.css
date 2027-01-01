@@ -116,6 +116,24 @@
     justify-content: center;
   }
 
+  /* Trong panel mobile nền trắng nên nút Đăng xuất trả về màu nút thường */
+  .grade-nav .nav-cta {
+    margin-left: 0;
+    padding-inline: 0;
+  }
+
+  .grade-nav .nav-cta .btn {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .grade-nav .nav-cta .btn:hover,
+  .grade-nav .nav-cta .btn:focus-visible {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
   .hero__inner {
     grid-template-columns: 1fr;
   }
@@ -476,6 +494,17 @@
 
 @media (max-width: 640px) {
   .topbar {
+    display: none;
+  }
+}
+
+/* ---------- Header học sinh: đủ chỗ cho chip người dùng + Đăng xuất trên máy nhỏ ---------- */
+@media (max-width: 500px) {
+  .student-header__inner {
+    gap: var(--space-2);
+  }
+
+  .student-header .brand__text {
     display: none;
   }
 }
