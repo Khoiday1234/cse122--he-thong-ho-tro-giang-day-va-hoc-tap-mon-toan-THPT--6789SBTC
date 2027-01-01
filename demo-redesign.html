@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bản thiết kế demo giao diện mới cho EduMath LMS theo chuẩn UI/UX Pro Max: Bento Workspace, SVG icons, đồ thị tương tác, flashcard và mini-quiz." />
+  <title>EduMath THPT — Demo Giao Diện Mới (UI/UX Pro Max)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       EduMath THPT — Demo Redesign (UI/UX Pro Max Design System)
+       Semantic tokens · Light & Dark mode · WCAG AA Contrast
+       ============================================================ */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+
+      --primary: #15803d;
+      --primary-hover: #166534;
+      --primary-soft: #dcfce7;
+      --on-primary: #ffffff;
+
+      --accent: #ea580c;
+      --accent-soft: #ffedd5;
+      --info: #2563eb;
+      --info-soft: #dbeafe;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 999px;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-muted: #1e293b;
+      --border: #263244;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
+      --primary-soft: rgba(34, 197, 94, 0.14);
+      --on-primary: #052e16;
+
+      --accent: #fb923c;
+      --accent-soft: rgba(251, 146, 60, 0.16);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button, [role="button"], a { cursor: pointer; }
+
+    :focus-visible {
+      outline: 2px solid var(--info);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* ---------- App Shell ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar__inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand__logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #0d9488);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 420px;
+      margin-left: auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 14px 8px 38px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      background: var(--surface-muted);
+      font-size: 0.9rem;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .search-box input:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+    }
+
+    .topbar__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-muted);
+      border-color: var(--primary);
+    }
+
+    .icon-btn svg { width: 20px; height: 20px; }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 4px 14px 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    /* ---------- Main Layout ---------- */
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      display: grid;
+      gap: 6px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .nav-item:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    .nav-item.is-active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .sidebar__note {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .content {
+      display: grid;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    /* ---------- Hero Banner ---------- */
+    .hero-card {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--primary-soft) 0%, var(--surface) 65%);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-card__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .hero-card h1 {
+      margin: 0 0 4px;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background var(--transition), transform var(--transition), border-color var(--transition);
+    }
+
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn--primary:hover { background: var(--primary-hover); }
+
+    .btn--ghost {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .btn--ghost:hover {
+      background: var(--surface-muted);
+      border-color: var(--primary);
+    }
+
+    /* ---------- Bento Grid ---------- */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .span-5 { grid-column: span 5; }
+    .span-7 { grid-column: span 7; }
+    .span-6 { grid-column: span 6; }
+    .span-12 { grid-column: span 12; }
+
+    .card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card__title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card__title svg { width: 18px; height: 18px; color: var(--primary); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill--open { background: var(--danger-soft); color: var(--danger); }
+    .pill--done { background: var(--primary-soft); color: var(--primary); }
+    .pill--warn { background: var(--warning-soft); color: var(--warning); }
+    .pill--info { background: var(--info-soft); color: var(--info); }
+
+    .pin-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pin-form input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+    }
+
+    .progress-block {
+      display: grid;
+      gap: 8px;
+    }
+
+    .progress-block__top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+    }
+
+    .track {
+      height: 10px;
+      border-radius: var(--radius-full);
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      border-radius: var(--radius-full);
+      background: var(--primary);
+      transition: width 300ms ease;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .task-row:hover {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .task-row__icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .task-row__icon svg { width: 18px; height: 18px; }
+
+    .task-row__meta { min-width: 0; flex: 1; }
+    .task-row__meta strong { display: block; font-size: 0.9rem; }
+    .task-row__meta small { display: block; font-size: 0.78rem; color: var(--text-muted); }
+
+    /* ---------- Interactive Math Lab ---------- */
+    .canvas-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-muted);
+    }
+
+    canvas { display: block; width: 100%; height: auto; }
+
+    .sliders {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .slider-item {
+      display: grid;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .slider-item input { width: 100%; accent-color: var(--primary); }
+
+    /* ---------- Flashcard & Mini Quiz ---------- */
+    .flashcard {
+      padding: 24px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, var(--surface) 0%, var(--primary-soft) 100%);
+      text-align: center;
+      display: grid;
+      gap: 10px;
+      min-height: 150px;
+      place-content: center;
+    }
+
+    .flashcard__formula {
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .flashcard__desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-opts {
+      display: grid;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      text-align: left;
+      font-size: 0.9rem;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-opt.is-right { border-color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+    .quiz-opt.is-wrong { border-color: var(--danger); background: var(--danger-soft); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+      .sidebar__note { display: none; }
+      .span-5, .span-7, .span-6 { grid-column: span 12; }
+    }
+
+    @media (max-width: 600px) {
+      .search-box { display: none; }
+      .sliders { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="portal.html">
+        <span class="brand__logo" aria-hidden="true">∑</span>
+        <span>
+          EduMath THPT
+          <small>Bản demo thiết kế UI/UX Pro Max</small>
+        </span>
+      </a>
+
+      <label class="search-box">
+        <span class="sr-only">Tìm bài học</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="search" placeholder="Tìm bài học, công thức, đề thi…" />
+      </label>
+
+      <div class="topbar__actions">
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Đổi giao diện sáng/tối" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+        <a class="user-pill" href="pages/dashboard.html">
+          <span class="avatar" aria-hidden="true">K</span>
+          <span>Nguyễn Khôi · 11A1</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Điều hướng học sinh">
+      <a class="nav-item is-active" href="#today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Hôm nay
+      </a>
+      <a class="nav-item" href="pages/lessons.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        Bài học 10–12
+      </a>
+      <a class="nav-item" href="pages/quiz.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Luyện trắc nghiệm
+      </a>
+      <a class="nav-item" href="pages/lesson-detail.html?id=l01">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        Đồ thị tương tác
+      </a>
+      <a class="nav-item" href="pages/dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+        Mở bản chính thức
+      </a>
+      <div class="sidebar__note">
+        Áp dụng <strong>ui-ux-pro-max</strong>: Bento Grid, SVG icon đồng bộ, 44px touch target &amp; độ tương phản WCAG AA.
+      </div>
+    </aside>
+
+    <main class="content" id="today">
+      <section class="hero-card">
+        <div>
+          <span class="hero-card__eyebrow">TUẦN 14 · TOÁN 11</span>
+          <h1>Chào buổi học mới, Nguyễn Khôi</h1>
+          <p>Bạn có 1 buổi điểm danh đang mở và 1 bài hàm số lượng giác cần hoàn thành trong tuần.</p>
+        </div>
+        <a class="btn btn--primary" href="pages/lesson-detail.html?id=l03">Học bài tiếp theo →</a>
+      </section>
+
+      <section class="bento" aria-label="Tổng quan hôm nay">
+        <!-- Điểm danh & Điểm quá trình -->
+        <article class="card span-5">
+          <div class="card__head">
+            <h2 class="card__title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Điểm danh &amp; Quá trình
+            </h2>
+            <span class="pill pill--open" id="att-pill">Đang mở</span>
+          </div>
+
+          <form class="pin-form" id="att-form">
+            <label class="sr-only" for="att-pin">Mã PIN điểm danh</label>
+            <input id="att-pin" type="text" inputmode="numeric" maxlength="6" placeholder="Nhập mã PIN (thử: 2026)" />
+            <button type="submit" class="btn btn--primary">Điểm danh</button>
+          </form>
+
+          <div class="progress-block">
+            <div class="progress-block__top">
+              <span>Điểm quá trình ước tính</span>
+              <strong id="proc-score">7,2 / 10</strong>
+            </div>
+            <div class="track"><div class="bar" id="proc-bar" style="width: 72%"></div></div>
+          </div>
+
+          <div class="progress-block">
+            <div class="progress-block__top">
+              <span>Tiến độ Toán 11</span>
+              <strong>2 / 3 bài</strong>
+            </div>
+            <div class="track"><div class="bar" style="width: 67%"></div></div>
+          </div>
+        </article>
+
+        <!-- Việc cần làm hôm nay -->
+        <article class="card span-7">
+          <div class="card__head">
+            <h2 class="card__title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Việc cần làm hôm nay
+            </h2>
+            <span class="pill pill--info">3 nhiệm vụ</span>
+          </div>
+
+          <div class="task-list">
+            <a class="task-row" href="pages/quiz.html?quiz=q02">
+              <span class="task-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <span class="task-row__meta">
+                <strong>Quiz tại lớp: Phương trình bậc hai &amp; Viète</strong>
+                <small>Mã PIN: 1002 · 5 câu · 10 phút</small>
+              </span>
+              <span class="pill pill--open">Đang mở</span>
+            </a>
+
+            <a class="task-row" href="pages/lesson-detail.html?id=l03">
+              <span class="task-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </span>
+              <span class="task-row__meta">
+                <strong>Học tiếp: Hàm số lượng giác y = A·sin(Bx + C)</strong>
+                <small>Lượng giác · 25 phút · Có đồ thị Canvas</small>
+              </span>
+              <span class="pill pill--warn">Chưa học</span>
+            </a>
+
+            <a class="task-row" href="pages/lesson-detail.html?id=l01">
+              <span class="task-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </span>
+              <span class="task-row__meta">
+                <strong>Ôn tập: Hàm số bậc hai &amp; Parabol</strong>
+                <small>Đã hoàn thành · 4 thẻ flashcard</small>
+              </span>
+              <span class="pill pill--done">Đã xong</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Phòng thí nghiệm đồ thị tương tác -->
+        <article class="card span-6">
+          <div class="card__head">
+            <h2 class="card__title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              Đồ thị Parabol tương tác
+            </h2>
+            <span class="pill pill--info" id="eq-label">y = 1x² + 0x + 0</span>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="demo-canvas" width="520" height="240" aria-label="Đồ thị hàm số bậc hai"></canvas>
+          </div>
+
+          <div class="sliders">
+            <label class="slider-item">
+              <span>Hệ số a: <strong id="val-a">1</strong></span>
+              <input type="range" id="rng-a" min="-3" max="3" step="0.5" value="1" />
+            </label>
+            <label class="slider-item">
+              <span>Hệ số b: <strong id="val-b">0</strong></span>
+              <input type="range" id="rng-b" min="-4" max="4" step="1" value="0" />
+            </label>
+            <label class="slider-item">
+              <span>Hệ số c: <strong id="val-c">0</strong></span>
+              <input type="range" id="rng-c" min="-4" max="4" step="1" value="0" />
+            </label>
+          </div>
+        </article>
+
+        <!-- Flashcard + Mini Quiz nhanh -->
+        <article class="card span-6">
+          <div class="card__head">
+            <h2 class="card__title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Ôn nhanh công thức &amp; Mini-Quiz
+            </h2>
+            <button type="button" class="btn btn--ghost" id="flip-btn" style="min-height: 36px; padding: 6px 12px;">Lật thẻ</button>
+          </div>
+
+          <div class="flashcard" id="demo-card">
+            <div class="flashcard__formula" id="card-front">Δ = b² − 4ac</div>
+            <div class="flashcard__desc" id="card-back" hidden>Biệt thức của phương trình bậc hai ax² + bx + c = 0. Nếu Δ &gt; 0 có 2 nghiệm phân biệt.</div>
+          </div>
+
+          <div class="quiz-opts" id="mini-quiz" role="group" aria-label="Câu hỏi nhanh">
+            <strong style="font-size: 0.9rem;">Câu hỏi nhanh: Đỉnh của parabol y = x² − 4x + 3 là?</strong>
+            <button type="button" class="quiz-opt" data-ok="false">A. I(−2; 15)</button>
+            <button type="button" class="quiz-opt" data-ok="true">B. I(2; −1)</button>
+            <button type="button" class="quiz-opt" data-ok="false">C. I(4; 3)</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="demo-toast" hidden role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toastEl = document.getElementById("demo-toast");
+      let toastTimer = null;
+      const notify = (msg) => {
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.hidden = true; }, 3200);
+      };
+
+      // Theme toggle
+      const themeBtn = document.getElementById("theme-btn");
+      themeBtn.addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        themeBtn.setAttribute("aria-pressed", String(next === "dark"));
+        drawGraph();
+      });
+
+      // Attendance PIN demo
+      const attForm = document.getElementById("att-form");
+      attForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pin = document.getElementById("att-pin").value.trim();
+        if (!/^\d{4,6}$/.test(pin)) {
+          notify("Nhập mã PIN 4–6 chữ số (thử: 2026)");
+          return;
+        }
+        const pill = document.getElementById("att-pill");
+        pill.textContent = "Đã điểm danh";
+        pill.className = "pill pill--done";
+        attForm.hidden = true;
+        document.getElementById("proc-score").textContent = "8,2 / 10";
+        document.getElementById("proc-bar").style.width = "82%";
+        notify("Điểm danh thành công! +1,0 điểm chuyên cần.");
+      });
+
+      // Interactive Parabol Canvas
+      const canvas = document.getElementById("demo-canvas");
+      const ctx = canvas.getContext("2d");
+      const rngA = document.getElementById("rng-a");
+      const rngB = document.getElementById("rng-b");
+      const rngC = document.getElementById("rng-c");
+
+      function drawGraph() {
+        const a = Number(rngA.value);
+        const b = Number(rngB.value);
+        const c = Number(rngC.value);
+        document.getElementById("val-a").textContent = a;
+        document.getElementById("val-b").textContent = b;
+        document.getElementById("val-c").textContent = c;
+        document.getElementById("eq-label").textContent = `y = ${a}x² ${b >= 0 ? "+" : "−"} ${Math.abs(b)}x ${c >= 0 ? "+" : "−"} ${Math.abs(c)}`;
+
+        const dark = root.dataset.theme === "dark";
+        const w = canvas.width;
+        const h = canvas.height;
+        const scale = 24;
+        const ox = w / 2;
+        const oy = h / 2;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = dark ? "#0f172a" : "#f8fafc";
+        ctx.fillRect(0, 0, w, h);
+
+        // Grid
+        ctx.strokeStyle = dark ? "#1e293b" : "#e2e8f0";
+        ctx.lineWidth = 1;
+        for (let x = ox % scale; x < w; x += scale) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = oy % scale; y < h; y += scale) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        // Axes
+        ctx.strokeStyle = dark ? "#64748b" : "#94a3b8";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
+
+        // Curve
+        ctx.strokeStyle = dark ? "#22c55e" : "#15803d";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let px = 0; px <= w; px++) {
+          const x = (px - ox) / scale;
+          const y = a * x * x + b * x + c;
+          const py = oy - y * scale;
+          if (px === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      [rngA, rngB, rngC].forEach((r) => r.addEventListener("input", drawGraph));
+      drawGraph();
+
+      // Flashcard flip
+      const back = document.getElementById("card-back");
+      document.getElementById("flip-btn").addEventListener("click", () => {
+        back.hidden = !back.hidden;
+      });
+
+      // Mini-quiz
+      document.querySelectorAll("#mini-quiz .quiz-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#mini-quiz .quiz-opt").forEach((b) => {
+            b.classList.remove("is-right", "is-wrong");
+          });
+          const ok = btn.dataset.ok === "true";
+          btn.classList.add(ok ? "is-right" : "is-wrong");
+          notify(ok ? "Chính xác! x = −b/(2a) = 2 ⇒ y = −1." : "Chưa đúng — thử tính lại x = −b/(2a) nhé.");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
