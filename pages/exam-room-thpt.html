@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Phòng luyện thi Tốt nghiệp THPT của EduMath LMS: tìm kiếm và lọc đề thi theo môn, bắt đầu làm bài trắc nghiệm có tính giờ." />
+  <title>Phòng luyện thi Tốt nghiệp THPT — EduMath LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="../js/api.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/exam-room.js" defer></script>
+  <script src="../js/search-suggest.js" defer></script>
+</head>
+<body data-page="exam-room-thpt">
+  <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+  <header class="app-header">
+    <div class="container app-header__inner">
+      <a class="brand" href="../index.html">
+        <span class="brand__mark" aria-hidden="true">∑</span>
+        <span class="brand__text">
+          EduMath THPT
+          <small>Học tập Toán THPT</small>
+        </span>
+      </a>
+
+      <form class="header-search" role="search" action="lessons.html" method="get">
+        <label class="visually-hidden" for="site-search">Tìm bài học, chủ đề hoặc dạng bài</label>
+        <svg class="header-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
+        <input class="input header-search__input" id="site-search" name="q" type="search" placeholder="Tìm bài học, công thức…" autocomplete="off" />
+      </form>
+
+      <div class="header-actions">
+        <span id="nav-auth">
+          <a class="btn btn--ghost btn--sm" href="login.html">Đăng nhập</a>
+        </span>
+        <button type="button" class="btn btn--ghost btn--sm" data-role="student,teacher,admin" data-logout>Đăng xuất</button>
+        <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Chuyển sang giao diện tối" aria-pressed="false">
+          <svg class="theme-toggle__icon--light svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+          <svg class="theme-toggle__icon--dark svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="app-sidebar" aria-label="Điều hướng chính">
+      <nav class="app-nav">
+        <a class="nav-link app-nav__item" href="../index.html">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg>
+          <span>Trang chủ</span>
+        </a>
+        <a class="nav-link app-nav__item" href="../portal.html">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
+          <span>Cổng tri thức</span>
+        </a>
+        <a class="nav-link app-nav__item" data-role="student" href="dashboard.html">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+          <span>Hôm nay & Tiến độ</span>
+        </a>
+        <a class="nav-link app-nav__item" href="lessons.html">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg>
+          <span>Bài học 10–12</span>
+        </a>
+        <a class="nav-link app-nav__item" href="quiz.html">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+          <span>Luyện trắc nghiệm</span>
+        </a>
+        <a class="nav-link app-nav__item is-active" aria-current="page" href="exam-room.html">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M9 12h6M9 16h6" /></svg>
+          <span>Phòng luyện thi</span>
+        </a>
+        <a class="nav-link app-nav__item" href="lesson-detail.html">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>
+          <span>Đồ thị & Flashcard</span>
+        </a>
+        <a class="nav-link app-nav__item" data-role="teacher,admin" href="teacher.html">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+          <span>Bảng giảng dạy</span>
+        </a>
+        <a class="nav-link app-nav__item" data-role="teacher,admin" href="lesson-editor.html">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M16 13H8M16 17H8M10 9H8" /></svg>
+          <span>Soạn bài học</span>
+        </a>
+        <a class="nav-link app-nav__item" data-role="admin" href="admin.html">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" /></svg>
+          <span>Quản trị</span>
+        </a>
+      </nav>
+      <p class="app-sidebar__note">Học phần CSE122 · Nhóm 6789SBTC</p>
+    </aside>
+
+    <main id="main" class="container">
+      <div class="page">
+        <header class="page-head">
+          <nav class="breadcrumb" aria-label="Định vị trang">
+            <a href="../portal.html">Trang chủ</a>
+            <span aria-hidden="true">/</span>
+            <a href="../portal.html#exam-room-title">Phòng luyện thi</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Tốt nghiệp THPT</span>
+          </nav>
+          <h1>Phòng luyện thi Tốt nghiệp THPT</h1>
+          <p>Tìm kiếm và lọc đề thi theo môn, chọn một đề để bắt đầu làm bài có tính giờ và chấm điểm ngay.</p>
+        </header>
+
+        <div class="exam-library__layout">
+          <aside class="exam-filter" aria-label="Bộ lọc đề thi">
+            <header class="exam-filter__head">
+              <h2>Tìm kiếm đề</h2>
+              <button type="button" class="exam-filter__clear" data-exam-clear>Xóa lọc</button>
+            </header>
+
+            <form class="exam-filter__search" role="search">
+              <label class="visually-hidden" for="exam-search">Tìm đề thi</label>
+              <svg class="exam-filter__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+              </svg>
+              <input class="input" id="exam-search" type="search" placeholder="Tìm đề thi..." autocomplete="off" />
+            </form>
+
+            <nav aria-label="Nhóm đề thi theo môn">
+              <ul class="exam-tree">
+                <li>
+                  <button type="button" class="exam-tree__item exam-tree__item--root is-active" data-filter="all" aria-pressed="true">
+                    <span class="exam-tree__label"><span aria-hidden="true">📁</span> Tốt nghiệp THPT</span>
+                    <span class="exam-tree__count">21 đề</span>
+                  </button>
+                  <ul class="exam-tree__children">
+                    <li>
+                      <button type="button" class="exam-tree__item" data-filter="TOAN" aria-pressed="false">
+                        <span class="exam-tree__label">Toán</span>
+                        <span class="exam-tree__count">4</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="exam-tree__item" data-filter="VAN" aria-pressed="false">
+                        <span class="exam-tree__label">Ngữ văn</span>
+                        <span class="exam-tree__count">3</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="exam-tree__item" data-filter="ANH" aria-pressed="false">
+                        <span class="exam-tree__label">Tiếng Anh</span>
+                        <span class="exam-tree__count">3</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="exam-tree__item" data-filter="LY" aria-pressed="false">
+                        <span class="exam-tree__label">Vật lý</span>
+                        <span class="exam-tree__count">3</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="exam-tree__item" data-filter="HOA" aria-pressed="false">
+                        <span class="exam-tree__label">Hóa học</span>
+                        <span class="exam-tree__count">3</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="exam-tree__item" data-filter="SINH" aria-pressed="false">
+                        <span class="exam-tree__label">Sinh học</span>
+                        <span class="exam-tree__count">3</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="exam-tree__item" data-filter="SU" aria-pressed="false">
+                        <span class="exam-tree__label">Lịch sử</span>
+                        <span class="exam-tree__count">2</span>
+                      </button>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </nav>
+          </aside>
+
+          <section class="exam-library__main" aria-labelledby="exam-list-title">
+            <header class="exam-library__head">
+              <h2 id="exam-list-title">Thư viện đề thi</h2>
+              <span class="exam-library__count" id="exam-count" role="status" aria-live="polite">21 đề thi</span>
+            </header>
+
+            <div class="exam-library__cards" id="exam-cards">
+              <article class="exam-paper" data-group="TOAN">
+                <span class="exam-paper__tag">Toán</span>
+                <h3 class="exam-paper__title">Đề thi chính thức tốt nghiệp THPT 2026 môn Toán — mã đề 101</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 90 phút · 34 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q03">Bắt đầu →</a>
+                  <span class="exam-paper__date">27/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="TOAN">
+                <span class="exam-paper__tag">Toán</span>
+                <h3 class="exam-paper__title">Đề minh họa tốt nghiệp THPT 2026 môn Toán</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 90 phút · 34 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q03">Bắt đầu →</a>
+                  <span class="exam-paper__date">25/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="TOAN">
+                <span class="exam-paper__tag">Toán</span>
+                <h3 class="exam-paper__title">Đề thi thử tốt nghiệp THPT 2026 môn Toán — THPT Chuyên Hà Nội</h3>
+                <p class="exam-paper__meta">Trường THPT · 90 phút · 34 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q02">Bắt đầu →</a>
+                  <span class="exam-paper__date">23/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="TOAN">
+                <span class="exam-paper__tag">Toán</span>
+                <h3 class="exam-paper__title">Đề thi chính thức tốt nghiệp THPT 2025 môn Toán — mã đề 102</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 90 phút · 34 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q03">Bắt đầu →</a>
+                  <span class="exam-paper__date">21/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="VAN">
+                <span class="exam-paper__tag">Ngữ văn</span>
+                <h3 class="exam-paper__title">Đề thi chính thức tốt nghiệp THPT 2026 môn Ngữ văn</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 120 phút · tự luận</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q01">Bắt đầu →</a>
+                  <span class="exam-paper__date">27/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="VAN">
+                <span class="exam-paper__tag">Ngữ văn</span>
+                <h3 class="exam-paper__title">Đề minh họa tốt nghiệp THPT 2026 môn Ngữ văn</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 120 phút · tự luận</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q01">Bắt đầu →</a>
+                  <span class="exam-paper__date">25/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="VAN">
+                <span class="exam-paper__tag">Ngữ văn</span>
+                <h3 class="exam-paper__title">Đề thi thử tốt nghiệp THPT 2026 môn Ngữ văn — Sở GD&amp;ĐT Hà Nội</h3>
+                <p class="exam-paper__meta">Sở GD&amp;ĐT · 120 phút · tự luận</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q01">Bắt đầu →</a>
+                  <span class="exam-paper__date">22/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="ANH">
+                <span class="exam-paper__tag">Tiếng Anh</span>
+                <h3 class="exam-paper__title">Đề thi chính thức tốt nghiệp THPT 2026 môn Tiếng Anh — mã đề 401</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 50 phút · 40 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q02">Bắt đầu →</a>
+                  <span class="exam-paper__date">27/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="ANH">
+                <span class="exam-paper__tag">Tiếng Anh</span>
+                <h3 class="exam-paper__title">Đề minh họa tốt nghiệp THPT 2026 môn Tiếng Anh</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 50 phút · 40 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q01">Bắt đầu →</a>
+                  <span class="exam-paper__date">24/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="ANH">
+                <span class="exam-paper__tag">Tiếng Anh</span>
+                <h3 class="exam-paper__title">Đề thi thử tốt nghiệp THPT 2026 môn Tiếng Anh — THPT Nguyễn Huệ</h3>
+                <p class="exam-paper__meta">Trường THPT · 50 phút · 40 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q02">Bắt đầu →</a>
+                  <span class="exam-paper__date">20/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="LY">
+                <span class="exam-paper__tag">Vật lý</span>
+                <h3 class="exam-paper__title">Đề thi chính thức tốt nghiệp THPT 2026 môn Vật lý — mã đề 201</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 50 phút · 28 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q03">Bắt đầu →</a>
+                  <span class="exam-paper__date">27/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="LY">
+                <span class="exam-paper__tag">Vật lý</span>
+                <h3 class="exam-paper__title">Đề minh họa tốt nghiệp THPT 2026 môn Vật lý</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 50 phút · 28 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q03">Bắt đầu →</a>
+                  <span class="exam-paper__date">24/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="LY">
+                <span class="exam-paper__tag">Vật lý</span>
+                <h3 class="exam-paper__title">Đề thi thử tốt nghiệp THPT 2026 môn Vật lý — THPT Lê Quý Đôn</h3>
+                <p class="exam-paper__meta">Trường THPT · 50 phút · 28 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q02">Bắt đầu →</a>
+                  <span class="exam-paper__date">19/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="HOA">
+                <span class="exam-paper__tag">Hóa học</span>
+                <h3 class="exam-paper__title">Đề thi chính thức tốt nghiệp THPT 2026 môn Hóa học — mã đề 202</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 50 phút · 28 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q03">Bắt đầu →</a>
+                  <span class="exam-paper__date">27/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="HOA">
+                <span class="exam-paper__tag">Hóa học</span>
+                <h3 class="exam-paper__title">Đề minh họa tốt nghiệp THPT 2026 môn Hóa học</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 50 phút · 28 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q03">Bắt đầu →</a>
+                  <span class="exam-paper__date">24/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="HOA">
+                <span class="exam-paper__tag">Hóa học</span>
+                <h3 class="exam-paper__title">Đề thi thử tốt nghiệp THPT 2026 môn Hóa học — THPT Chuyên Lê Hồng Phong</h3>
+                <p class="exam-paper__meta">Trường THPT · 50 phút · 28 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q02">Bắt đầu →</a>
+                  <span class="exam-paper__date">18/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="SINH">
+                <span class="exam-paper__tag">Sinh học</span>
+                <h3 class="exam-paper__title">Đề thi chính thức tốt nghiệp THPT 2026 môn Sinh học — mã đề 204</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 50 phút · 28 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q03">Bắt đầu →</a>
+                  <span class="exam-paper__date">27/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="SINH">
+                <span class="exam-paper__tag">Sinh học</span>
+                <h3 class="exam-paper__title">Đề minh họa tốt nghiệp THPT 2026 môn Sinh học</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 50 phút · 28 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q03">Bắt đầu →</a>
+                  <span class="exam-paper__date">24/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="SINH">
+                <span class="exam-paper__tag">Sinh học</span>
+                <h3 class="exam-paper__title">Đề thi thử tốt nghiệp THPT 2026 môn Sinh học — THPT Phan Đình Phùng</h3>
+                <p class="exam-paper__meta">Trường THPT · 50 phút · 28 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q02">Bắt đầu →</a>
+                  <span class="exam-paper__date">17/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="SU">
+                <span class="exam-paper__tag">Lịch sử</span>
+                <h3 class="exam-paper__title">Đề thi chính thức tốt nghiệp THPT 2026 môn Lịch sử — mã đề 301</h3>
+                <p class="exam-paper__meta">Bộ GD&amp;ĐT · 50 phút · 28 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q03">Bắt đầu →</a>
+                  <span class="exam-paper__date">27/12/2026</span>
+                </div>
+              </article>
+
+              <article class="exam-paper" data-group="SU">
+                <span class="exam-paper__tag">Lịch sử</span>
+                <h3 class="exam-paper__title">Đề thi thử tốt nghiệp THPT 2026 môn Lịch sử — THPT Chu Văn An</h3>
+                <p class="exam-paper__meta">Trường THPT · 50 phút · 28 câu hỏi</p>
+                <div class="exam-paper__foot">
+                  <a class="btn btn--primary btn--sm" href="quiz.html?quiz=q02">Bắt đầu →</a>
+                  <span class="exam-paper__date">16/12/2026</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="empty-state" id="exam-empty" hidden>
+              <p class="empty-state__icon" aria-hidden="true">🔎</p>
+              <h3>Không tìm thấy đề thi phù hợp</h3>
+              <p>Thử từ khóa khác hoặc bỏ bớt bộ lọc đang chọn.</p>
+              <button type="button" class="btn btn--ghost btn--sm" data-exam-clear>Xóa lọc</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <section aria-labelledby="footer-about">
+          <h3 id="footer-about">EduMath LMS</h3>
+          <p>Đồ án học phần CSE122 — hệ thống quản lý học tập môn Toán phổ thông, xây dựng bằng HTML, CSS và JavaScript thuần.</p>
+        </section>
+        <nav aria-labelledby="footer-learn">
+          <h3 id="footer-learn">Học tập</h3>
+          <ul class="footer-list">
+            <li><a href="lessons.html">Danh sách bài học</a></li>
+            <li><a href="lesson-detail.html">Chi tiết bài học</a></li>
+            <li><a href="quiz.html">Trắc nghiệm</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-account">
+          <h3 id="footer-account">Tài khoản</h3>
+          <ul class="footer-list">
+            <li><a href="login.html">Đăng nhập</a></li>
+            <li><a href="register.html">Đăng ký</a></li>
+            <li><a href="login.html">Quên mật khẩu</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-docs">
+          <h3 id="footer-docs">Tài liệu</h3>
+          <ul class="footer-list">
+            <li><a href="https://github.com/Khoiday1234/cse122--he-thong-ho-tro-giang-day-va-hoc-tap-mon-toan-THPT--6789SBTC/blob/main/README.md" target="_blank" rel="noopener noreferrer">Hướng dẫn chạy dự án</a></li>
+            <li><a href="https://github.com/Khoiday1234/cse122--he-thong-ho-tro-giang-day-va-hoc-tap-mon-toan-THPT--6789SBTC/blob/main/docs/ai-usage-report.md" target="_blank" rel="noopener noreferrer">Báo cáo sử dụng AI</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> EduMath LMS — Nhóm CSE122.</span>
+        <span>Đại học · Học kì I 2026–2027</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

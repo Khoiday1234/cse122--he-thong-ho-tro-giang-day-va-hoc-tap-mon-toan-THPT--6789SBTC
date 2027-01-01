@@ -120,10 +120,11 @@
       return;
     }
     const initial = session.name.trim().charAt(0).toUpperCase() || "?";
+    const label = session.grade ? `${session.name} · Lớp ${session.grade}` : session.name;
     slot.append(
       LMS.el("a", { class: "user-chip", href: session.home }, [
         LMS.el("span", { class: "avatar", "aria-hidden": "true", text: initial }),
-        LMS.el("span", { text: session.name.split(" ").pop() }),
+        LMS.el("span", { text: label }),
       ])
     );
   };
