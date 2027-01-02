@@ -11,7 +11,7 @@
     error: document.getElementById("state-error"),
     empty: document.getElementById("state-empty"),
     success: document.getElementById("state-success"),
-    picker: document.getElementById("quiz-picker"),
+    picker: document.getElementById("quiz-select"),
     pinForm: document.getElementById("quiz-pin-form"),
     pinInput: document.getElementById("quiz-pin-input"),
     title: document.getElementById("quiz-title"),
@@ -118,25 +118,30 @@
     }, 1000);
   };
 
-  // ---------- Bộ chọn đề (chips) ----------
+  // ---------- Bộ chọn đề ----------
   const renderPicker = () => {
     els.picker.textContent = "";
-    quizzes.forEach((item) => {
-      const chip = LMS.el("button", {
-        type: "button",
-        class: "chip",
-        "aria-pressed": String(item.id === (quiz && quiz.id)),
-        text: item.title,
-        onclick: () => selectQuiz(item.id),
-      });
-      els.picker.append(chip);
+    const grades = [...new Set(quizzes.map((item) => item.grade))].sort(
+      (a, b) => Number(a) - Number(b)
+    );
+    grades.forEach((grade) => {
+      const group = document.createElement("optgroup");
+      group.label = `Toán ${grade}`;
+      quizzes
+        .filter((item) => String(item.grade) === String(grade))
+        .forEach((item) => {
+          const option = document.createElement("option");
+          option.value = item.id;
+          option.textContent = item.title;
+          group.append(option);
+        });
+      els.picker.append(group);
     });
+    els.picker.addEventListener("change", () => selectQuiz(els.picker.value));
   };
 
   const syncPicker = () => {
-    els.picker.querySelectorAll(".chip").forEach((chip, i) => {
-      if (quizzes[i]) chip.setAttribute("aria-pressed", String(quizzes[i].id === quiz.id));
-    });
+    if (els.picker && quiz) els.picker.value = quiz.id;
   };
 
   // ---------- Render câu hỏi ----------
@@ -263,7 +268,7 @@
             `Câu ${qIndex + 1}: `,
             LMS.el("a", {
               class: "card__link",
-              href: `lesson-detail.html?id=${encodeURIComponent(quiz.lessonId || "")}`,
+              href: `lesson.html?id=${encodeURIComponent(quiz.lessonId || "")}`,
               text: "Xem lại bài học",
             }),
           ])

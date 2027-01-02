@@ -6,7 +6,7 @@
 
   const PAGE_SIZE = 6;
   const SEARCH_DEBOUNCE_MS = 250;
-  const DETAIL_PAGE = "lesson-detail.html";
+  const DETAIL_PAGE = "lesson.html";
   const VALID_GRADES = ["", "10", "11", "12"];
 
   // Trạng thái duy nhất của trang: dữ liệu, bộ lọc, trang hiện tại, trạng thái UI.

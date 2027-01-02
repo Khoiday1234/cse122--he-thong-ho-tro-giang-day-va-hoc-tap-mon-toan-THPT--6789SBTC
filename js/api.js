@@ -6,6 +6,7 @@
 
   const DB_KEY = "edumath-db-v2";
   const CONTENT_PATCH_KEY = "edumath-content-g10-v1";
+  const QUIZ_PATCH_KEY = "edumath-quizzes-v1";
   const G10_CHAPTER_IDS = [
     "l07", "l08", "l09", "l10", "l11", "l12", "l13",
     "l14", "l15", "l16", "l17", "l18", "l19", "l20",
@@ -42,20 +43,31 @@
     const cached = localStorage.getItem(DB_KEY);
     if (cached) {
       const data = JSON.parse(cached);
-      if (!localStorage.getItem(CONTENT_PATCH_KEY)) {
+      if (!localStorage.getItem(CONTENT_PATCH_KEY) || !localStorage.getItem(QUIZ_PATCH_KEY)) {
         try {
           const response = await fetch(DB_URL, { cache: "no-store" });
           if (response.ok) {
             const seed = await response.json();
+            let changed = false;
             const existing = new Set((data.lessons || []).map((row) => row.id));
             const additions = (seed.lessons || []).filter(
               (row) => G10_CHAPTER_IDS.includes(row.id) && !existing.has(row.id)
             );
             if (additions.length) {
               data.lessons = [...(data.lessons || []), ...additions];
-              localStorage.setItem(DB_KEY, JSON.stringify(data));
+              changed = true;
             }
+            const existingQuizzes = new Set((data.quizzes || []).map((row) => row.id));
+            const quizAdditions = (seed.quizzes || []).filter(
+              (row) => !existingQuizzes.has(row.id)
+            );
+            if (quizAdditions.length) {
+              data.quizzes = [...(data.quizzes || []), ...quizAdditions];
+              changed = true;
+            }
+            if (changed) localStorage.setItem(DB_KEY, JSON.stringify(data));
             localStorage.setItem(CONTENT_PATCH_KEY, "1");
+            localStorage.setItem(QUIZ_PATCH_KEY, "1");
           }
         } catch (_) {
           // Mất kết nối: dùng bản cache hiện có.
@@ -69,6 +81,7 @@
     const data = await response.json();
     localStorage.setItem(DB_KEY, JSON.stringify(data));
     localStorage.setItem(CONTENT_PATCH_KEY, "1");
+    localStorage.setItem(QUIZ_PATCH_KEY, "1");
     return data;
   }
 

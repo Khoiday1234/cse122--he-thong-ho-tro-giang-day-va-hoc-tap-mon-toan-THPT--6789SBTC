@@ -18,7 +18,7 @@
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/đ/g, "d");
 
-  const detailUrl = (id) => `${base}lesson-detail.html?id=${encodeURIComponent(id)}`;
+  const detailUrl = (id) => `${base}lesson.html?id=${encodeURIComponent(id)}`;
 
   const init = async () => {
     const form = document.querySelector(".header-search");

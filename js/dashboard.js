@@ -267,7 +267,7 @@
         meta: `${nextLesson.topic} · ${nextLesson.durationMin} phút`,
         badge: isDone ? "Đã xong" : "Chưa học",
         tone: isDone ? "done" : "warn",
-        href: `lesson-detail.html?id=${encodeURIComponent(nextLesson.id)}`,
+        href: `lesson.html?id=${encodeURIComponent(nextLesson.id)}`,
       });
     }
     items.push({
@@ -325,7 +325,7 @@
           }),
           el("a", {
             class: "card__link",
-            href: `lesson-detail.html?id=${lesson.id}`,
+            href: `lesson.html?id=${lesson.id}`,
             text: done ? "Học lại bài →" : "Tiếp tục học →",
           }),
         ])

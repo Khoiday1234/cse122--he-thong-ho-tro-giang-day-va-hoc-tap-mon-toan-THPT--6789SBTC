@@ -106,7 +106,10 @@
       </header>
 
       <div class="quiz-entry">
-        <div class="chips" id="quiz-picker" role="group" aria-label="Chọn đề thi"></div>
+        <div class="quiz-picker">
+          <label class="quiz-picker__label" for="quiz-select">Chọn đề trắc nghiệm</label>
+          <select class="select quiz-picker__select" id="quiz-select"></select>
+        </div>
         <form class="today-pin quiz-pin" id="quiz-pin-form" novalidate>
           <label class="visually-hidden" for="quiz-pin-input">Mã PIN đề thi</label>
           <input class="input" id="quiz-pin-input" type="text" inputmode="numeric" maxlength="6" placeholder="Mã PIN (vd: 1001)" />

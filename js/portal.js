@@ -105,7 +105,7 @@
               el("p", { class: "card__meta", text: `Lớp ${next.grade} · ${next.topic} · ${next.durationMin} phút` }),
             ]
           : [el("p", { class: "card__text", text: "Bạn đã hoàn thành mọi bài học trong phạm vi này." })],
-        next ? { href: `${BASE}lesson-detail.html?id=${next.id}`, text: `Học ${next.title} →` } : null
+        next ? { href: `${BASE}lesson.html?id=${next.id}`, text: `Học ${next.title} →` } : null
       ),
       card(
         "Quiz gần đây",
@@ -156,7 +156,7 @@
           ? [
               linkList(
                 own.slice(0, 4).map((row) =>
-                  el("a", { href: `${BASE}lesson-detail.html?id=${row.id}`, text: `${row.title} — lớp ${row.grade} (${row.status})` })
+                  el("a", { href: `${BASE}lesson.html?id=${row.id}`, text: `${row.title} — lớp ${row.grade} (${row.status})` })
                 )
               ),
             ]
