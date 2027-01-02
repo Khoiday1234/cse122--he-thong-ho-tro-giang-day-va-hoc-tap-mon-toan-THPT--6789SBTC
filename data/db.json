@@ -321,6 +321,796 @@
       "steps": [],
       "graph": null
     }
+,
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l07",
+      "title": "Chương 1. Mệnh đề và tập hợp",
+      "topic": "Mệnh đề & tập hợp",
+      "summary": "Mệnh đề, phủ định, kéo theo, tương đương; tập hợp, các phép toán tập hợp và các tập con của ℝ.",
+      "durationMin": 45,
+      "updatedAt": "2027-01-02T08:01:00.000Z",
+      "theory": [
+        "Mệnh đề là câu khẳng định đúng hoặc sai. Mệnh đề phủ định của P, kí hiệu P̄, có tính đúng sai trái ngược với P. Mệnh đề kéo theo P ⇒ Q chỉ sai khi P đúng và Q sai.",
+        "Mệnh đề đảo của P ⇒ Q là Q ⇒ P; hai mệnh đề tương đương P ⇔ Q khi cả hai chiều đều đúng. Với mệnh đề chứa biến, phủ định của ∀x ∈ X, P(x) là ∃x ∈ X, P̄(x).",
+        "Tập hợp A là tập con của B nếu mọi phần tử của A đều thuộc B. Các phép toán gồm hợp A ∪ B, giao A ∩ B, hiệu A \\ B và phần bù C_U A khi A ⊂ U.",
+        "Các tập con thường gặp của ℝ: khoảng (a; b), đoạn [a; b], nửa khoảng [a; b), (a; b]; cần chú ý đầu mút thuộc hay không thuộc tập khi biểu diễn trên trục số."
+      ],
+      "examples": [
+        {
+          "title": "Phủ định mệnh đề chứa biến",
+          "problem": "Phát biểu mệnh đề phủ định của “∀x ∈ ℝ, x² ≥ 0” và xét tính đúng sai.",
+          "solution": "Phủ định là “∃x ∈ ℝ, x² < 0”. Mệnh đề này sai vì mọi số thực đều có bình phương không âm, do đó mệnh đề ban đầu đúng."
+        },
+        {
+          "title": "Giao và hợp các khoảng",
+          "problem": "Cho A = [−1; 3) và B = (1; 5]. Tìm A ∪ B và A ∩ B.",
+          "solution": "Biểu diễn hai tập trên trục số: A ∪ B = [−1; 5]; phần chung của hai tập là A ∩ B = (1; 3)."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Phát biểu điều kiện cần và điều kiện đủ của mệnh đề “Nếu tứ giác ABCD là hình bình hành thì ABCD có hai đường chéo cắt nhau tại trung điểm mỗi đường”.",
+          "answer": "Điều kiện cần để ABCD là hình bình hành là hai đường chéo cắt nhau tại trung điểm mỗi đường; điều kiện đủ để hai đường chéo cắt nhau tại trung điểm mỗi đường là ABCD là hình bình hành."
+        },
+        {
+          "question": "Cho A = {x ∈ ℝ | x² − 3x + 2 = 0} và B = {1; 2; 3}. Tìm A ∩ B và A ∪ B.",
+          "answer": "A = {1; 2}; A ∩ B = {1; 2}; A ∪ B = {1; 2; 3}."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "P ⇒ Q chỉ sai khi P đúng, Q sai",
+          "back": "Mẹo kiểm tra tính đúng sai của mệnh đề kéo theo."
+        },
+        {
+          "front": "A ∪ B = {x | x ∈ A hoặc x ∈ B}; A ∩ B = {x | x ∈ A và x ∈ B}",
+          "back": "Hợp gồm mọi phần tử của hai tập; giao chỉ gồm phần tử chung."
+        },
+        {
+          "front": "[a; b] = {x ∈ ℝ | a ≤ x ≤ b}; (a; b) = {x ∈ ℝ | a < x < b}",
+          "back": "Đoạn lấy cả hai đầu mút, khoảng không lấy đầu mút nào."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l08",
+      "title": "Chương 2. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn",
+      "topic": "Bất phương trình",
+      "summary": "Miền nghiệm của bất phương trình bậc nhất hai ẩn, hệ bất phương trình và bài toán tối ưu trên miền đa giác.",
+      "durationMin": 50,
+      "updatedAt": "2027-01-02T08:02:00.000Z",
+      "theory": [
+        "Bất phương trình bậc nhất hai ẩn x, y có dạng ax + by ≤ c (hoặc <, >, ≥). Miền nghiệm là tập hợp các điểm (x; y) thoả bất phương trình, thường là một nửa mặt phẳng bờ là đường thẳng ax + by = c.",
+        "Quy tắc biểu diễn: vẽ đường thẳng bờ (nét liền với ≤, ≥; nét đứt với <, >), chọn một điểm thử không thuộc bờ (thường là O(0; 0)) để xác định nửa mặt phẳng nghiệm.",
+        "Hệ bất phương trình bậc nhất hai ẩn có miền nghiệm là phần giao các miền nghiệm của từng bất phương trình, thường là một đa giác lồi (hoặc miền không bị chặn).",
+        "Với biểu thức F = ax + by trên miền nghiệm là đa giác, F đạt giá trị lớn nhất hoặc nhỏ nhất tại một đỉnh của đa giác. Vì vậy chỉ cần tính F tại các đỉnh rồi chọn giá trị thích hợp."
+      ],
+      "examples": [
+        {
+          "title": "Biểu diễn miền nghiệm",
+          "problem": "Biểu diễn miền nghiệm của bất phương trình 2x + y ≤ 4.",
+          "solution": "Vẽ đường thẳng bờ 2x + y = 4 (nét liền). Thay O(0; 0): 2·0 + 0 = 0 ≤ 4 đúng nên miền nghiệm là nửa mặt phẳng bờ 2x + y = 4 chứa điểm O."
+        },
+        {
+          "title": "Tìm giá trị lớn nhất trên miền nghiệm",
+          "problem": "Cho hệ x ≥ 0, y ≥ 0, x + y ≤ 6. Tìm giá trị lớn nhất của F = 2x + 3y.",
+          "solution": "Miền nghiệm là tam giác O(0; 0), A(6; 0), B(0; 6). Tính F tại các đỉnh: F(O) = 0, F(A) = 12, F(B) = 18. Vậy giá trị lớn nhất là 18 tại (0; 6)."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Biểu diễn miền nghiệm của bất phương trình x − 2y > 0.",
+          "answer": "Vẽ đường thẳng bờ x − 2y = 0 (nét đứt). O(0; 0) cho 0 > 0 sai nên miền nghiệm là nửa mặt phẳng không chứa O, không kể bờ."
+        },
+        {
+          "question": "Cho x ≥ 0, y ≥ 0, x + y ≤ 4. Tìm giá trị lớn nhất của F = x + 2y.",
+          "answer": "Các đỉnh: (0; 0), (4; 0), (0; 4). F lần lượt bằng 0; 4; 8. Giá trị lớn nhất là 8 tại (0; 4)."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "Bờ của ax + by ≤ c là ax + by = c (nét liền)",
+          "back": "Với dấu < hoặc > thì bờ vẽ nét đứt vì không lấy đường biên."
+        },
+        {
+          "front": "≤, ≥: bờ nét liền; <, >: bờ nét đứt",
+          "back": "Quy ước khi biểu diễn miền nghiệm trên mặt phẳng toạ độ."
+        },
+        {
+          "front": "F = ax + by đạt cực trị trên đa giác tại đỉnh",
+          "back": "Chỉ cần tính F tại tất cả các đỉnh của miền nghiệm."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l09",
+      "title": "Chương 3. Hệ thức lượng trong tam giác",
+      "topic": "Hệ thức lượng",
+      "summary": "Giá trị lượng giác của góc từ 0° đến 180°, định lý sin, định lý cosin, công thức diện tích và giải tam giác.",
+      "durationMin": 50,
+      "updatedAt": "2027-01-02T08:03:00.000Z",
+      "theory": [
+        "Với góc α ∈ [0°; 180°], ta có các giá trị lượng giác sin α, cos α, tan α (α ≠ 90°) và cot α (α ≠ 0°, 180°). Hai góc bù nhau có sin bằng nhau, cos đối nhau.",
+        "Định lý cosin: trong tam giác ABC với BC = a, CA = b, AB = c, ta có a² = b² + c² − 2bc·cos A. Hệ quả cos A = (b² + c² − a²)/(2bc) dùng để tính góc khi biết ba cạnh.",
+        "Định lý sin: a/sin A = b/sin B = c/sin C = 2R, trong đó R là bán kính đường tròn ngoại tiếp tam giác.",
+        "Công thức diện tích tam giác: S = ½ab·sin C = abc/(4R) = pr = √[p(p − a)(p − b)(p − c)] với p là nửa chu vi, r là bán kính đường tròn nội tiếp."
+      ],
+      "examples": [
+        {
+          "title": "Tính cạnh bằng định lý cosin",
+          "problem": "Tam giác ABC có b = 7, c = 5 và góc A = 60°. Tính cạnh a.",
+          "solution": "a² = b² + c² − 2bc·cos A = 49 + 25 − 2·7·5·½ = 74 − 35 = 39. Vậy a = √39."
+        },
+        {
+          "title": "Tính diện tích tam giác",
+          "problem": "Tam giác ABC có a = 4, b = 5 và góc C = 30°. Tính diện tích tam giác.",
+          "solution": "S = ½ab·sin C = ½·4·5·sin 30° = 10·½ = 5."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Tam giác ABC có a = 6, b = 8, c = 10. Tính góc C.",
+          "answer": "cos C = (a² + b² − c²)/(2ab) = (36 + 64 − 100)/96 = 0 nên C = 90°."
+        },
+        {
+          "question": "Tam giác ABC có a = 5, B = 45°, C = 60°. Tính cạnh b (làm tròn hai chữ số thập phân).",
+          "answer": "A = 180° − 45° − 60° = 75°. Theo định lý sin: b = a·sin B/sin A = 5·sin 45°/sin 75° ≈ 3,66."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "a² = b² + c² − 2bc·cos A",
+          "back": "Định lý cosin, dùng khi biết hai cạnh và góc xen giữa."
+        },
+        {
+          "front": "a/sin A = b/sin B = c/sin C = 2R",
+          "back": "Định lý sin, dùng khi biết cạnh và góc đối diện."
+        },
+        {
+          "front": "S = ½ab·sin C = abc/(4R) = pr",
+          "back": "Các công thức tính diện tích tam giác thường gặp."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l10",
+      "title": "Chương 4. Vector",
+      "topic": "Vector",
+      "summary": "Vector, phép cộng, trừ, nhân vector với số, tích vô hướng và ứng dụng trong chứng minh hình học.",
+      "durationMin": 45,
+      "updatedAt": "2027-01-02T08:04:00.000Z",
+      "theory": [
+        "Vector là đoạn thẳng có hướng. Hai vector bằng nhau khi cùng hướng và cùng độ dài; vector không có độ dài 0 và cùng phương, cùng hướng với mọi vector.",
+        "Quy tắc ba điểm: AB + BC = AC. Quy tắc hình bình hành: nếu ABCD là hình bình hành thì AB + AD = AC. Hiệu hai vector cùng gốc: AB − AC = CB.",
+        "Tích của vector a với số k: nếu k > 0 thì cùng hướng, k < 0 thì ngược hướng, độ dài bằng |k|·|a|. Ba điểm A, B, C thẳng hàng ⇔ AB = k·AC.",
+        "Tích vô hướng a·b = |a|·|b|·cos(a, b); đặc biệt a ⊥ b ⇔ a·b = 0. Tích vô hướng dùng để tính độ dài, góc và chứng minh vuông góc."
+      ],
+      "examples": [
+        {
+          "title": "Quy tắc hình bình hành",
+          "problem": "Cho hình bình hành ABCD. Chứng minh AB + AD = AC.",
+          "solution": "Vì AD = BC (hai vector bằng nhau), ta có AB + AD = AB + BC = AC theo quy tắc ba điểm."
+        },
+        {
+          "title": "Tính tích vô hướng",
+          "problem": "Cho |a| = 3, |b| = 4 và góc giữa hai vector bằng 60°. Tính a·b.",
+          "solution": "a·b = |a|·|b|·cos 60° = 3·4·½ = 6."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Cho tam giác ABC, M là trung điểm BC. Chứng minh AM = ½(AB + AC).",
+          "answer": "Theo quy tắc ba điểm: AB = AM + MB, AC = AM + MC. Vì MB + MC = 0 (hai vector đối nhau) nên AB + AC = 2AM, suy ra AM = ½(AB + AC)."
+        },
+        {
+          "question": "Cho |a| = 2, |b| = 5 và góc giữa hai vector bằng 120°. Tính a·b.",
+          "answer": "a·b = 2·5·cos 120° = 10·(−½) = −5."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "AB + BC = AC",
+          "back": "Quy tắc ba điểm khi cộng hai vector liên tiếp."
+        },
+        {
+          "front": "a⃗·b⃗ = |a⃗|·|b⃗|·cos(a⃗, b⃗)",
+          "back": "Định nghĩa tích vô hướng của hai vector."
+        },
+        {
+          "front": "a⃗ ⊥ b⃗ ⇔ a⃗·b⃗ = 0",
+          "back": "Điều kiện vuông góc của hai vector khác vector không."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l11",
+      "title": "Chương 5. Các số đặc trưng của mẫu số liệu không ghép nhóm",
+      "topic": "Thống kê",
+      "summary": "Số trung bình, trung vị, tứ phân vị, mốt, khoảng biến thiên, phương sai và độ lệch chuẩn của mẫu số liệu.",
+      "durationMin": 45,
+      "updatedAt": "2027-01-02T08:05:00.000Z",
+      "theory": [
+        "Số trung bình cộng của mẫu số liệu x₁, …, xₙ là x̄ = (x₁ + … + xₙ)/n. Mốt M₀ là giá trị xuất hiện nhiều nhất trong mẫu.",
+        "Trung vị Mₑ: sắp xếp mẫu theo thứ tự không giảm; nếu n lẻ thì Mₑ là giá trị chính giữa, nếu n chẵn thì Mₑ là trung bình cộng của hai giá trị chính giữa. Tứ phân vị Q₁, Q₂, Q₃ chia mẫu thành bốn phần đều nhau, trong đó Q₂ = Mₑ.",
+        "Khoảng biến thiên R = x_max − x_min đo độ phân tán đơn giản nhất. Khoảng tứ phân vị ΔQ = Q₃ − Q₁ ít bị ảnh hưởng bởi giá trị bất thường; giá trị ngoại lệ nằm ngoài đoạn [Q₁ − 1,5·ΔQ; Q₃ + 1,5·ΔQ].",
+        "Phương sai s² = [Σ(xᵢ − x̄)²]/n; độ lệch chuẩn s = √s². Phương sai và độ lệch chuẩn càng nhỏ thì các số liệu càng tập trung gần số trung bình."
+      ],
+      "examples": [
+        {
+          "title": "Tính trung vị và tứ phân vị",
+          "problem": "Cho mẫu số liệu 2; 4; 5; 7; 8; 10. Tính số trung bình, trung vị và tứ phân vị.",
+          "solution": "n = 6, x̄ = (2 + 4 + 5 + 7 + 8 + 10)/6 = 36/6 = 6. Hai giá trị giữa là 5 và 7 nên Q₂ = Mₑ = (5 + 7)/2 = 6. Nửa dưới 2; 4; 5 có Q₁ = 4; nửa trên 7; 8; 10 có Q₃ = 8."
+        },
+        {
+          "title": "Tính phương sai và độ lệch chuẩn",
+          "problem": "Tính phương sai và độ lệch chuẩn của mẫu 2; 4; 6; 8.",
+          "solution": "x̄ = (2 + 4 + 6 + 8)/4 = 5. Các độ lệch: −3; −1; 1; 3. s² = (9 + 1 + 1 + 9)/4 = 5; s = √5 ≈ 2,24."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Tìm trung vị và mốt của mẫu số liệu 1; 2; 2; 3; 5.",
+          "answer": "Sắp xếp sẵn: 1; 2; 2; 3; 5. n = 5 lẻ nên trung vị là 2; giá trị 2 xuất hiện nhiều nhất nên mốt là 2."
+        },
+        {
+          "question": "Tính phương sai của mẫu 10; 12; 14; 16.",
+          "answer": "x̄ = 13. Các độ lệch: −3; −1; 1; 3. s² = (9 + 1 + 1 + 9)/4 = 5."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "x̄ = (x₁ + x₂ + … + xₙ) / n",
+          "back": "Số trung bình cộng của mẫu số liệu."
+        },
+        {
+          "front": "R = x_max − x_min; ΔQ = Q₃ − Q₁",
+          "back": "Khoảng biến thiên và khoảng tứ phân vị đo mức phân tán."
+        },
+        {
+          "front": "s² = [Σ(xᵢ − x̄)²] / n; s = √s²",
+          "back": "Phương sai và độ lệch chuẩn của mẫu số liệu."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": {
+        "kind": "quadratic",
+        "a": 1,
+        "b": -2,
+        "c": 0
+      },
+      "id": "l12",
+      "title": "Chương 6. Hàm số – đồ thị và ứng dụng",
+      "topic": "Hàm số",
+      "summary": "Khái niệm hàm số, tập xác định, sự biến thiên, đồ thị và ứng dụng của hàm số bậc nhất, bậc hai.",
+      "durationMin": 50,
+      "updatedAt": "2027-01-02T08:06:00.000Z",
+      "theory": [
+        "Hàm số f xác định trên tập D là quy tắc mỗi x ∈ D ứng với đúng một giá trị y = f(x). Tập xác định là tập hợp các x sao cho biểu thức f(x) có nghĩa.",
+        "Hàm số đồng biến trên K nếu x₁ < x₂ ⇒ f(x₁) < f(x₂); nghịch biến nếu x₁ < x₂ ⇒ f(x₁) > f(x₂). Đồ thị hàm số y = f(x) là tập hợp các điểm (x; f(x)) trên mặt phẳng toạ độ.",
+        "Hàm số bậc nhất y = ax + b (a ≠ 0) có tập xác định ℝ, hệ số góc a; a > 0 thì đồng biến, a < 0 thì nghịch biến. Đồ thị là một đường thẳng.",
+        "Hàm số bậc hai y = ax² + bx + c (a ≠ 0) có đồ thị là parabol với đỉnh I(−b/2a; −Δ/4a), trục đối xứng x = −b/2a. Khi a > 0 hàm số đạt giá trị nhỏ nhất tại đỉnh; khi a < 0 đạt giá trị lớn nhất tại đỉnh."
+      ],
+      "examples": [
+        {
+          "title": "Tìm tập xác định",
+          "problem": "Tìm tập xác định của hàm số y = √(2x − 3).",
+          "solution": "Biểu thức dưới căn không âm: 2x − 3 ≥ 0 ⇔ x ≥ 3/2. Tập xác định D = [3/2; +∞)."
+        },
+        {
+          "title": "Tìm giá trị lớn nhất của hàm số bậc hai",
+          "problem": "Tìm giá trị lớn nhất của hàm số y = −x² + 4x − 1.",
+          "solution": "a = −1 < 0 nên hàm số đạt giá trị lớn nhất tại đỉnh. Hoành độ đỉnh x = −b/2a = −4/(−2) = 2; y = −4 + 8 − 1 = 3. Vậy max y = 3 tại x = 2."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Xét tính đồng biến, nghịch biến của hàm số y = 2x − 5 trên ℝ.",
+          "answer": "Hệ số góc a = 2 > 0 nên hàm số đồng biến trên ℝ."
+        },
+        {
+          "question": "Xác định toạ độ đỉnh của parabol y = x² − 2x.",
+          "answer": "a = 1, b = −2, c = 0; x = −b/2a = 1; y = 1 − 2 = −1. Đỉnh I(1; −1)."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "Hàm số bậc nhất y = ax + b có hệ số góc a",
+          "back": "a > 0: hàm số đồng biến; a < 0: hàm số nghịch biến trên ℝ."
+        },
+        {
+          "front": "Đỉnh parabol: I(−b/2a; −Δ/4a)",
+          "back": "Trục đối xứng là đường thẳng x = −b/2a."
+        },
+        {
+          "front": "a > 0: GTNN tại đỉnh; a < 0: GTLN tại đỉnh",
+          "back": "Dùng để tìm giá trị lớn nhất, nhỏ nhất của hàm số bậc hai."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l13",
+      "title": "Chương 7. Phương pháp tọa độ trong mặt phẳng",
+      "topic": "Tọa độ",
+      "summary": "Toạ độ vector, tích vô hướng, phương trình đường thẳng, đường tròn và ứng dụng giải toán hình học phẳng.",
+      "durationMin": 50,
+      "updatedAt": "2027-01-02T08:07:00.000Z",
+      "theory": [
+        "Trong mặt phẳng toạ độ Oxy, điểm M(x; y) được biểu diễn bởi vector OM = (x; y). Vector u = (x; y) có độ dài |u| = √(x² + y²). Hai vector u = (x₁; y₁), v = (x₂; y₂) cùng phương khi x₁y₂ − x₂y₁ = 0.",
+        "Tích vô hướng u·v = x₁x₂ + y₁y₂. Góc giữa hai vector được tính qua cos(u, v) = (u·v)/(|u|·|v|); từ đó suy ra điều kiện vuông góc u ⊥ v ⇔ x₁x₂ + y₁y₂ = 0.",
+        "Đường thẳng Δ đi qua M(x₀; y₀) có vector pháp tuyến n = (a; b) thì phương trình tổng quát là a(x − x₀) + b(y − y₀) = 0; nếu có vector chỉ phương u = (a; b) thì phương trình tham số là x = x₀ + at, y = y₀ + bt.",
+        "Phương trình đường tròn tâm I(a; b), bán kính R là (x − a)² + (y − b)² = R². Khoảng cách từ M(x₀; y₀) đến đường thẳng ax + by + c = 0 là d(M, Δ) = |ax₀ + by₀ + c|/√(a² + b²)."
+      ],
+      "examples": [
+        {
+          "title": "Viết phương trình tổng quát của đường thẳng",
+          "problem": "Viết phương trình tổng quát của đường thẳng AB với A(1; 2), B(3; 4).",
+          "solution": "AB có vector chỉ phương AB = (2; 2), suy ra vector pháp tuyến n = (1; −1). Đường thẳng qua A(1; 2) có phương trình 1(x − 1) − 1(y − 2) = 0, hay x − y + 1 = 0."
+        },
+        {
+          "title": "Viết phương trình đường tròn",
+          "problem": "Viết phương trình đường tròn tâm I(1; −2) và bán kính R = 3.",
+          "solution": "Phương trình là (x − 1)² + (y + 2)² = 9."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Tính khoảng cách từ điểm M(0; 0) đến đường thẳng Δ: 3x − 4y + 5 = 0.",
+          "answer": "d(M, Δ) = |3·0 − 4·0 + 5|/√(3² + (−4)²) = 5/5 = 1."
+        },
+        {
+          "question": "Cho u = (2; −1), v = (1; 3). Tính tích vô hướng u·v.",
+          "answer": "u·v = 2·1 + (−1)·3 = 2 − 3 = −1."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "u⃗·v⃗ = x₁x₂ + y₁y₂",
+          "back": "Tích vô hướng của hai vector trong mặt phẳng toạ độ Oxy."
+        },
+        {
+          "front": "d(M, Δ) = |ax₀ + by₀ + c| / √(a² + b²)",
+          "back": "Khoảng cách từ M(x₀; y₀) đến đường thẳng ax + by + c = 0."
+        },
+        {
+          "front": "(x − a)² + (y − b)² = R²",
+          "back": "Phương trình đường tròn tâm I(a; b), bán kính R."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l14",
+      "title": "Chương 8. Đại số tổ hợp",
+      "topic": "Tổ hợp — Xác suất",
+      "summary": "Quy tắc cộng, quy tắc nhân, hoán vị, chỉnh hợp, tổ hợp và ứng dụng vào bài toán đếm.",
+      "durationMin": 45,
+      "updatedAt": "2027-01-02T08:08:00.000Z",
+      "theory": [
+        "Quy tắc cộng: nếu một công việc có thể thực hiện theo các phương án rời nhau thì số cách thực hiện bằng tổng số cách của từng phương án. Quy tắc nhân: nếu công việc gồm các bước liên tiếp thì số cách bằng tích các số cách của từng bước.",
+        "Hoán vị của n phần tử là một cách sắp xếp có thứ tự tất cả n phần tử: Pₙ = n! = n·(n − 1)·…·1; quy ước 0! = 1.",
+        "Chỉnh hợp chập k của n phần tử (1 ≤ k ≤ n) là cách chọn k phần tử và sắp xếp có thứ tự: A(n, k) = n!/(n − k)!.",
+        "Tổ hợp chập k của n phần tử (0 ≤ k ≤ n) là cách chọn k phần tử không phân biệt thứ tự: C(n, k) = n!/[k!(n − k)!]. Ta có C(n, k) = C(n, n − k) và C(n, 0) = C(n, n) = 1."
+      ],
+      "examples": [
+        {
+          "title": "Chọn nhóm không phân biệt thứ tự",
+          "problem": "Một lớp có 30 học sinh. Cần chọn 3 bạn vào ban cán sự. Có bao nhiêu cách chọn?",
+          "solution": "Mỗi cách chọn là một tổ hợp chập 3 của 30: C(30, 3) = 30!/(3!·27!) = (30·29·28)/(3·2·1) = 4060 cách."
+        },
+        {
+          "title": "Sắp xếp có thứ tự",
+          "problem": "Có bao nhiêu cách xếp 5 quyển sách khác nhau lên một kệ sách?",
+          "solution": "Mỗi cách xếp là một hoán vị của 5 phần tử: 5! = 120 cách."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Có bao nhiêu số tự nhiên gồm 3 chữ số khác nhau được lập từ các chữ số 1; 2; 3; 4; 5?",
+          "answer": "Chọn 3 chữ số và sắp xếp có thứ tự: A(5, 3) = 5!/2! = 5·4·3 = 60 số."
+        },
+        {
+          "question": "Giải phương trình C(n, 2) = 15 với n là số nguyên dương.",
+          "answer": "C(n, 2) = n(n − 1)/2 = 15 ⇔ n² − n − 30 = 0 ⇔ n = 6 hoặc n = −5 (loại). Vậy n = 6."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "Pₙ = n!",
+          "back": "Số hoán vị của n phần tử (sắp xếp có thứ tự tất cả)."
+        },
+        {
+          "front": "A(n, k) = n! / (n − k)!",
+          "back": "Số chỉnh hợp chập k của n: chọn k phần tử và sắp thứ tự."
+        },
+        {
+          "front": "C(n, k) = n! / [k!(n − k)!]",
+          "back": "Số tổ hợp chập k của n: chọn k phần tử không kể thứ tự."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l15",
+      "title": "Chương 9. Tính xác suất theo định nghĩa cổ điển",
+      "topic": "Tổ hợp — Xác suất",
+      "summary": "Không gian mẫu, biến cố, định nghĩa cổ điển của xác suất và các tính chất cơ bản.",
+      "durationMin": 45,
+      "updatedAt": "2027-01-02T08:09:00.000Z",
+      "theory": [
+        "Phép thử ngẫu nhiên là phép thử có tập hợp tất cả các kết quả có thể xảy ra, gọi là không gian mẫu Ω. Biến cố A liên quan đến phép thử là một tập con của Ω.",
+        "Định nghĩa cổ điển của xác suất: khi các kết quả của phép thử đồng khả năng, xác suất của biến cố A là P(A) = n(A)/n(Ω), trong đó n(A) là số kết quả thuận lợi cho A và n(Ω) là số kết quả của không gian mẫu.",
+        "Tính chất: 0 ≤ P(A) ≤ 1; P(Ω) = 1; P(∅) = 0. Biến cố đối của A, kí hiệu Ā, có xác suất P(Ā) = 1 − P(A).",
+        "Để tính xác suất chính xác cần đếm đúng n(Ω) và n(A), thường dùng quy tắc cộng, quy tắc nhân, hoán vị, chỉnh hợp, tổ hợp. Luôn kiểm tra điều kiện các kết quả đồng khả năng."
+      ],
+      "examples": [
+        {
+          "title": "Gieo hai đồng xu cân đối",
+          "problem": "Gieo hai đồng xu cân đối một lần. Tính xác suất để có ít nhất một mặt sấp.",
+          "solution": "Ω = {SS, SN, NS, NN} gồm 4 kết quả đồng khả năng. Biến cố A “có ít nhất một mặt sấp” có 3 kết quả: SS, SN, NS. Vậy P(A) = 3/4."
+        },
+        {
+          "title": "Chọn bi từ hộp",
+          "problem": "Một hộp có 4 viên bi đỏ và 3 viên bi xanh. Chọn ngẫu nhiên 2 viên. Tính xác suất chọn được 2 viên bi đỏ.",
+          "solution": "n(Ω) = C(7, 2) = 21; n(A) = C(4, 2) = 6. Vậy P(A) = 6/21 = 2/7."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Gieo một con xúc xắc cân đối. Tính xác suất để số chấm xuất hiện chia hết cho 3.",
+          "answer": "Ω = {1; 2; 3; 4; 5; 6}, n(Ω) = 6. Kết quả thuận lợi là 3 và 6 nên n(A) = 2. P(A) = 2/6 = 1/3."
+        },
+        {
+          "question": "Một hộp có 5 thẻ được đánh số 1; 2; 3; 4; 5. Rút ngẫu nhiên 1 thẻ. Tính xác suất rút được thẻ mang số chẵn.",
+          "answer": "n(Ω) = 5; các thẻ mang số chẵn là 2 và 4 nên n(A) = 2. P(A) = 2/5."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "P(A) = n(A) / n(Ω)",
+          "back": "Định nghĩa cổ điển của xác suất khi các kết quả đồng khả năng."
+        },
+        {
+          "front": "0 ≤ P(A) ≤ 1; P(Ā) = 1 − P(A)",
+          "back": "Xác suất luôn nằm trong [0; 1] và xác suất biến cố đối bù về 1."
+        },
+        {
+          "front": "P(Ω) = 1; P(∅) = 0",
+          "back": "Biến cố chắc chắn có xác suất 1; biến cố không thể có xác suất 0."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l16",
+      "title": "Hệ phương trình bậc nhất ba ẩn",
+      "topic": "Phương trình",
+      "summary": "Hệ ba phương trình bậc nhất ba ẩn, nghiệm của hệ và phương pháp giải bằng khử dần biến.",
+      "durationMin": 40,
+      "updatedAt": "2027-01-02T08:10:00.000Z",
+      "theory": [
+        "Hệ phương trình bậc nhất ba ẩn có dạng a₁x + b₁y + c₁z = d₁; a₂x + b₂y + c₂z = d₂; a₃x + b₃y + c₃z = d₃. Nghiệm là bộ ba số (x; y; z) thoả đồng thời cả ba phương trình.",
+        "Phương pháp khử dần (Gauss): dùng phép biến đổi tương đương để khử một ẩn giữa hai phương trình, đưa hệ về hệ tam giác, giải từ phương trình cuối lên rồi thế ngược tìm các ẩn còn lại.",
+        "Hệ có thể có nghiệm duy nhất, vô số nghiệm hoặc vô nghiệm. Về mặt hình học, mỗi phương trình biểu diễn một mặt phẳng, nghiệm của hệ là điểm chung của ba mặt phẳng.",
+        "Trong bài toán thực tế, cần chọn ẩn và đơn vị phù hợp, lập đủ ba phương trình từ các dữ kiện, sau đó kiểm tra điều kiện của ẩn trước khi kết luận."
+      ],
+      "examples": [
+        {
+          "title": "Giải hệ bằng khử dần",
+          "problem": "Giải hệ x + y + z = 6; x − y + z = 2; x + y − z = 0.",
+          "solution": "Lấy phương trình thứ nhất trừ phương trình thứ hai: 2y = 4 ⇒ y = 2. Từ phương trình thứ nhất suy ra x + z = 4; từ phương trình thứ ba suy ra x − z = −2. Giải hệ x + z = 4, x − z = −2 được x = 1, z = 3. Vậy nghiệm (x; y; z) = (1; 2; 3)."
+        },
+        {
+          "title": "Hệ có nghiệm đơn giản",
+          "problem": "Giải hệ x + y + z = 3; 2x + y − z = 2; x − y + z = 1.",
+          "solution": "Cộng phương trình thứ nhất với phương trình thứ ba: 2x + 2z = 4 ⇒ x + z = 2. Thay z = 2 − x vào phương trình thứ nhất được y = 1. Thay vào phương trình thứ hai: 2x + 1 − (2 − x) = 2 ⇔ 3x − 1 = 2 ⇔ x = 1, suy ra z = 1. Vậy nghiệm (1; 1; 1)."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Giải hệ x + y + z = 4; x − y + z = 2; x + y − z = 0.",
+          "answer": "Trừ hai phương trình đầu: 2y = 2 ⇒ y = 1. Từ phương trình đầu: x + z = 3; từ phương trình ba: x − z = −1. Giải ra x = 1, z = 2. Nghiệm (1; 1; 2)."
+        },
+        {
+          "question": "Giải hệ x + y = 2; y + z = 3; z + x = 4.",
+          "answer": "Cộng cả ba phương trình: 2(x + y + z) = 9 ⇒ x + y + z = 4,5. Suy ra z = 2,5; x = 1,5; y = 0,5. Nghiệm (1,5; 0,5; 2,5)."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "Hệ bậc nhất ba ẩn: a₁x + b₁y + c₁z = d₁, …",
+          "back": "Mỗi phương trình bậc nhất đối với cả ba ẩn x, y, z."
+        },
+        {
+          "front": "Nghiệm (x; y; z) thoả đồng thời cả ba phương trình",
+          "back": "Thay bộ ba số vào cả ba phương trình để kiểm tra."
+        },
+        {
+          "front": "Khử dần từng ẩn để đưa hệ về dạng tam giác",
+          "back": "Sau đó giải ngược từ phương trình cuối lên để tìm các ẩn."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l17",
+      "title": "Phương trình – hệ phương trình – bất phương trình",
+      "topic": "Phương trình",
+      "summary": "Chuyên đề ôn tập phương trình, bất phương trình, hệ phương trình và các phép biến đổi tương đương thường gặp.",
+      "durationMin": 45,
+      "updatedAt": "2027-01-02T08:11:00.000Z",
+      "theory": [
+        "Hai phương trình tương đương nếu có cùng tập nghiệm. Khi biến đổi phương trình cần chú ý phép biến đổi có thể sinh nghiệm ngoại lai, đặc biệt khi bình phương hai vế hoặc nhân với biểu thức chứa ẩn.",
+        "Phương trình bậc nhất ax + b = 0: nếu a ≠ 0 có nghiệm duy nhất x = −b/a; nếu a = 0 và b = 0 thì vô số nghiệm; nếu a = 0 và b ≠ 0 thì vô nghiệm. Phương trình bậc hai dùng biệt thức Δ và định lý Viète.",
+        "Phương trình chứa căn √f(x) = g(x) tương đương với g(x) ≥ 0 và f(x) = [g(x)]². Phương trình chứa ẩn ở mẫu cần đặt điều kiện mẫu khác 0 trước khi giải.",
+        "Hệ phương trình thường giải bằng phương pháp thế, cộng đại số hoặc đặt ẩn phụ. Bất phương trình bậc nhất một ẩn được giải bằng cách chuyển vế và đổi chiều khi nhân, chia với số âm."
+      ],
+      "examples": [
+        {
+          "title": "Phương trình chứa căn",
+          "problem": "Giải phương trình √(2x + 3) = x.",
+          "solution": "Điều kiện: x ≥ 0. Bình phương hai vế: 2x + 3 = x² ⇔ x² − 2x − 3 = 0 ⇔ x = 3 hoặc x = −1. Đối chiếu x ≥ 0, chỉ nhận x = 3."
+        },
+        {
+          "title": "Bài toán tham số",
+          "problem": "Tìm m để phương trình x² − 2mx + m + 2 = 0 có hai nghiệm trái dấu.",
+          "solution": "Hai nghiệm trái dấu ⇔ tích hai nghiệm P = c/a < 0 ⇔ m + 2 < 0 ⇔ m < −2. Khi đó tự động Δ > 0 nên điều kiện là m < −2."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Giải phương trình |2x − 1| = 5.",
+          "answer": "2x − 1 = 5 hoặc 2x − 1 = −5. Suy ra x = 3 hoặc x = −2."
+        },
+        {
+          "question": "Giải hệ phương trình x + y = 5, xy = 6.",
+          "answer": "x, y là hai nghiệm của phương trình t² − 5t + 6 = 0 ⇔ t = 2 hoặc t = 3. Vậy hệ có hai nghiệm (2; 3) và (3; 2)."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "√f(x) = g(x) ⇔ g(x) ≥ 0 và f(x) = [g(x)]²",
+          "back": "Bình phương hai vế phải kèm điều kiện vế phải không âm."
+        },
+        {
+          "front": "ax + b = 0: a ≠ 0 có nghiệm x = −b/a",
+          "back": "Nếu a = 0 cần xét riêng b = 0 hoặc b ≠ 0."
+        },
+        {
+          "front": "f(x)·g(x) = 0 ⇔ f(x) = 0 hoặc g(x) = 0",
+          "back": "Đặt điều kiện xác định trước khi kết luận nghiệm."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l18",
+      "title": "Bất đẳng thức và cực trị",
+      "topic": "Bất đẳng thức",
+      "summary": "Các bất đẳng thức cơ bản, bất đẳng thức Cô-si và phương pháp tìm giá trị lớn nhất, nhỏ nhất.",
+      "durationMin": 45,
+      "updatedAt": "2027-01-02T08:12:00.000Z",
+      "theory": [
+        "Tính chất bất đẳng thức: cộng cùng một số vào hai vế không đổi chiều; nhân hai vế với số dương giữ chiều, với số âm đổi chiều; có tính bắc cầu. Từ đó suy ra các bất đẳng thức cơ bản như a² + b² ≥ 2ab.",
+        "Bất đẳng thức Cô-si: với hai số không âm a, b, ta có (a + b)/2 ≥ √(ab), dấu “=” xảy ra khi a = b. Tổng quát cho n số không âm: trung bình cộng lớn hơn hoặc bằng trung bình nhân.",
+        "Bất đẳng thức chứa giá trị tuyệt đối: |a + b| ≤ |a| + |b| và |a − b| ≥ ||a| − |b||. Dấu “=” ở bất đẳng thức thứ nhất khi a, b cùng dấu hoặc có một số bằng 0.",
+        "Để tìm giá trị lớn nhất, nhỏ nhất cần chỉ rõ hai điều: chứng minh bất đẳng thức theo chiều mong muốn và chỉ ra dấu “=” xảy ra tại giá trị cụ thể của biến."
+      ],
+      "examples": [
+        {
+          "title": "Tìm giá trị nhỏ nhất bằng Cô-si",
+          "problem": "Với x > 0, tìm giá trị nhỏ nhất của y = x + 4/x.",
+          "solution": "Áp dụng Cô-si cho hai số dương x và 4/x: x + 4/x ≥ 2√(x·4/x) = 4. Dấu “=” xảy ra khi x = 4/x ⇔ x = 2 (do x > 0). Vậy min y = 4 tại x = 2."
+        },
+        {
+          "title": "Tìm giá trị nhỏ nhất của tổng bình phương",
+          "problem": "Cho a + b = 4. Tìm giá trị nhỏ nhất của a² + b².",
+          "solution": "Ta có (a + b)² ≤ 2(a² + b²) nên a² + b² ≥ (a + b)²/2 = 16/2 = 8. Dấu “=” xảy ra khi a = b = 2. Vậy min(a² + b²) = 8."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Chứng minh x² + y² ≥ 2xy với mọi số thực x, y.",
+          "answer": "x² + y² − 2xy = (x − y)² ≥ 0 với mọi x, y, do đó x² + y² ≥ 2xy. Dấu “=” xảy ra khi x = y."
+        },
+        {
+          "question": "Với x > 0, tìm giá trị nhỏ nhất của x + 9/x.",
+          "answer": "Theo Cô-si: x + 9/x ≥ 2√(x·9/x) = 6. Dấu “=” khi x = 9/x ⇔ x = 3. Vậy min = 6 tại x = 3."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "a² + b² ≥ 2ab",
+          "back": "Bất đẳng thức cơ bản, dấu “=” khi a = b."
+        },
+        {
+          "front": "Cô-si: (a + b)/2 ≥ √(ab) với a, b ≥ 0",
+          "back": "Dấu “=” xảy ra khi a = b."
+        },
+        {
+          "front": "|a + b| ≤ |a| + |b|",
+          "back": "Bất đẳng thức tam giác cho giá trị tuyệt đối."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l19",
+      "title": "Các quy tắc tính xác suất",
+      "topic": "Tổ hợp — Xác suất",
+      "summary": "Quy tắc cộng, quy tắc nhân xác suất và khái niệm biến cố xung khắc, biến cố độc lập.",
+      "durationMin": 40,
+      "updatedAt": "2027-01-02T08:13:00.000Z",
+      "theory": [
+        "Hai biến cố A và B xung khắc nếu không thể cùng xảy ra, tức A ∩ B = ∅. Khi đó quy tắc cộng: P(A ∪ B) = P(A) + P(B).",
+        "Với hai biến cố bất kỳ, công thức cộng tổng quát là P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+        "Hai biến cố A và B độc lập nếu việc xảy ra của biến cố này không làm thay đổi xác suất xảy ra của biến cố kia. Khi đó quy tắc nhân: P(A ∩ B) = P(A)·P(B).",
+        "Biến cố đối có xác suất P(Ā) = 1 − P(A). Với các bài toán “có ít nhất một”, nên tính xác suất của biến cố đối rồi lấy 1 trừ đi để đơn giản hơn."
+      ],
+      "examples": [
+        {
+          "title": "Quy tắc cộng với biến cố xung khắc",
+          "problem": "Gieo hai con xúc xắc cân đối. Tính xác suất tổng số chấm bằng 7 hoặc bằng 11.",
+          "solution": "Không gian mẫu có 36 kết quả. Tổng bằng 7 có 6 kết quả; tổng bằng 11 có 2 kết quả. Hai biến cố xung khắc nên P = (6 + 2)/36 = 8/36 = 2/9."
+        },
+        {
+          "title": "Quy tắc nhân với biến cố độc lập",
+          "problem": "Hai xạ thủ bắn độc lập vào bia với xác suất trúng lần lượt là 0,8 và 0,7. Tính xác suất cả hai đều trúng.",
+          "solution": "Gọi A, B lần lượt là biến cố xạ thủ thứ nhất, thứ hai bắn trúng. A và B độc lập nên P(A ∩ B) = P(A)·P(B) = 0,8·0,7 = 0,56."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Cho P(A) = 0,4; P(B) = 0,5 và A, B xung khắc. Tính P(A ∪ B).",
+          "answer": "P(A ∪ B) = P(A) + P(B) = 0,4 + 0,5 = 0,9."
+        },
+        {
+          "question": "Cho A, B độc lập với P(A) = 0,6; P(B) = 0,3. Tính P(A ∩ B).",
+          "answer": "P(A ∩ B) = P(A)·P(B) = 0,6·0,3 = 0,18."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "A, B xung khắc: P(A ∪ B) = P(A) + P(B)",
+          "back": "Quy tắc cộng cho hai biến cố không thể cùng xảy ra."
+        },
+        {
+          "front": "A, B độc lập: P(A ∩ B) = P(A)·P(B)",
+          "back": "Quy tắc nhân cho hai biến cố độc lập."
+        },
+        {
+          "front": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+          "back": "Công thức cộng cho hai biến cố bất kỳ."
+        }
+      ]
+    },
+    {
+      "ownerId": "u02",
+      "ownerName": "Lê Thị Hương",
+      "grade": 10,
+      "status": "published",
+      "steps": [],
+      "graph": null,
+      "id": "l20",
+      "title": "Xác suất có điều kiện",
+      "topic": "Tổ hợp — Xác suất",
+      "summary": "Khái niệm xác suất có điều kiện, công thức nhân xác suất và ứng dụng với bài toán chọn không hoàn lại.",
+      "durationMin": 40,
+      "updatedAt": "2027-01-02T08:14:00.000Z",
+      "theory": [
+        "Với hai biến cố A, B và P(B) > 0, xác suất của A với điều kiện B, kí hiệu P(A | B), được định nghĩa bởi P(A | B) = P(A ∩ B)/P(B).",
+        "Có thể hiểu P(A | B) là xác suất của A khi không gian mẫu được thu hẹp thành B: chỉ xét các kết quả thuận lợi cho B và đếm trong đó bao nhiêu kết quả thuận lợi cho A.",
+        "Công thức nhân xác suất: P(A ∩ B) = P(B)·P(A | B) = P(A)·P(B | A). Nếu A và B độc lập thì P(A | B) = P(A).",
+        "Xác suất có điều kiện thường gặp trong bài toán rút thẻ, chọn bi không hoàn lại, xét nghiệm và mô hình cây xác suất hai tầng."
+      ],
+      "examples": [
+        {
+          "title": "Rút bi không hoàn lại",
+          "problem": "Hộp có 5 bi đỏ và 3 bi xanh. Rút lần lượt 2 viên không hoàn lại. Biết viên đầu là bi đỏ, tính xác suất viên thứ hai cũng là bi đỏ.",
+          "solution": "Sau khi lấy viên đỏ đầu tiên, hộp còn 4 bi đỏ và 3 bi xanh, tổng 7 viên. Xác suất viên thứ hai là bi đỏ là 4/7."
+        },
+        {
+          "title": "Rút từ bộ bài",
+          "problem": "Rút ngẫu nhiên một lá bài từ bộ 52 lá. Biết lá bài rút được thuộc chất cơ, tính xác suất lá đó là lá Át.",
+          "solution": "Có 13 lá chất cơ, trong đó có 1 lá Át cơ. Vậy xác suất cần tìm là 1/13."
+        }
+      ],
+      "exercises": [
+        {
+          "question": "Hộp có 4 bi đỏ và 6 bi xanh. Rút lần lượt 2 viên không hoàn lại. Biết viên đầu là bi đỏ, tính xác suất viên thứ hai là bi xanh.",
+          "answer": "Sau khi lấy 1 bi đỏ, hộp còn 3 bi đỏ và 6 bi xanh, tổng 9 viên. Xác suất viên thứ hai là bi xanh là 6/9 = 2/3."
+        },
+        {
+          "question": "Cho P(A ∩ B) = 0,2 và P(B) = 0,5. Tính P(A | B).",
+          "answer": "P(A | B) = P(A ∩ B)/P(B) = 0,2/0,5 = 0,4."
+        }
+      ],
+      "formulas": [
+        {
+          "front": "P(A | B) = P(A ∩ B) / P(B), với P(B) > 0",
+          "back": "Định nghĩa xác suất có điều kiện của A khi biết B đã xảy ra."
+        },
+        {
+          "front": "P(A ∩ B) = P(B)·P(A | B)",
+          "back": "Công thức nhân xác suất cho hai biến cố."
+        },
+        {
+          "front": "Nếu A, B độc lập thì P(A | B) = P(A)",
+          "back": "Điều kiện B không làm thay đổi xác suất của A."
+        }
+      ]
+    }
   ],
   "quizzes": [
     {

@@ -1,4 +1,4 @@
-// EduMath LMS — tìm kiếm và lọc đề thi ở trang phòng luyện thi ĐGNL - ĐGTD (pages/exam-room.html)
+// EduMath LMS — tìm kiếm và lọc đề thi ở phòng luyện thi (pages/exam-room.html)
 (() => {
   "use strict";
 
@@ -27,7 +27,10 @@
     let shown = 0;
 
     cards.forEach((card) => {
-      const matchGroup = activeGroup === "all" || card.dataset.group === activeGroup;
+      const matchGroup =
+        activeGroup === "all" ||
+        card.dataset.category === activeGroup ||
+        card.dataset.group === activeGroup;
       const matchText = !keyword || fold(card.textContent).includes(keyword);
       card.hidden = !(matchGroup && matchText);
       if (!card.hidden) shown += 1;
@@ -40,6 +43,7 @@
 
   const setGroup = (group) => {
     activeGroup = group;
+    history.replaceState(null, "", group === "all" ? location.pathname + location.search : `#${group}`);
     filterBtns.forEach((btn) => {
       const on = btn.dataset.filter === group;
       btn.classList.toggle("is-active", on);
@@ -66,5 +70,20 @@
       setGroup("all");
       apply();
     });
+  });
+
+  const hashFilter = () => {
+    const value = location.hash.slice(1);
+    return filterBtns.some((btn) => btn.dataset.filter === value) ? value : "all";
+  };
+
+  setGroup(hashFilter());
+  apply();
+
+  window.addEventListener("hashchange", () => {
+    const next = hashFilter();
+    if (next === activeGroup) return;
+    setGroup(next);
+    apply();
   });
 })();

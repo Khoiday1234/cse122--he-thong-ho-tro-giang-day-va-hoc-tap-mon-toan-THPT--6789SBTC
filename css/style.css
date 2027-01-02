@@ -3602,6 +3602,10 @@ body[data-page="quiz"] {
   border-left: 1px solid var(--color-border);
 }
 
+.exam-tree > li + li {
+  margin-top: var(--space-2);
+}
+
 .exam-tree__item {
   display: flex;
   align-items: center;
@@ -3702,6 +3706,11 @@ body[data-page="quiz"] {
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+
+.exam-paper[data-category="thpt"] .exam-paper__tag {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
 }
 
 .exam-paper__title {
@@ -4203,4 +4212,88 @@ body[data-page="quiz"] {
   .geo__canvas-wrap {
     padding: var(--space-2);
   }
+}
+
+/* ---------- 33. Trang chủ tách riêng: landing page không có thanh bên ---------- */
+.landing-header .header-actions {
+  margin-left: auto;
+}
+
+.landing-header .btn--sm {
+  min-height: 40px;
+}
+
+.landing-header .svg-icon,
+.landing-enter .svg-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.landing-main {
+  display: block;
+}
+
+.landing-main .hero {
+  padding-block: var(--space-8);
+}
+
+.landing-main .hero__inner {
+  gap: var(--space-8);
+}
+
+.landing-main .hero__title {
+  font-size: clamp(2.15rem, 4.4vw, 3.1rem);
+  line-height: 1.12;
+}
+
+.landing-main .hero__panel {
+  padding: var(--space-5);
+}
+
+.hero__panel-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: var(--space-3);
+}
+
+.hero__panel-bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+}
+
+.hero__panel-bar span:nth-child(1) {
+  background: color-mix(in srgb, var(--color-accent) 70%, var(--color-surface));
+}
+
+.hero__panel-bar span:nth-child(2) {
+  background: color-mix(in srgb, var(--color-primary) 55%, var(--color-surface));
+}
+
+.hero__panel-bar span:nth-child(3) {
+  background: color-mix(in srgb, var(--color-text-muted) 35%, var(--color-surface));
+}
+
+/* ---------- 34. Trang bài học: nội dung bài học khi mở theo ?id= ---------- */
+.lesson-content {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.lesson-content__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lesson-content__title {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-lg);
+}
+
+.lesson-content .prose h2 {
+  margin-top: 0;
 }

@@ -5,6 +5,11 @@
   "use strict";
 
   const DB_KEY = "edumath-db-v2";
+  const CONTENT_PATCH_KEY = "edumath-content-g10-v1";
+  const G10_CHAPTER_IDS = [
+    "l07", "l08", "l09", "l10", "l11", "l12", "l13",
+    "l14", "l15", "l16", "l17", "l18", "l19", "l20",
+  ];
   const SESSION_KEY = "edumath-session-v1";
   const LATENCY = 260; // mô phỏng độ trễ mạng để thấy trạng thái "đang tải"
 
@@ -35,12 +40,35 @@
   // ---------- Nạp / lưu DB ----------
   async function loadDb() {
     const cached = localStorage.getItem(DB_KEY);
-    if (cached) return JSON.parse(cached);
+    if (cached) {
+      const data = JSON.parse(cached);
+      if (!localStorage.getItem(CONTENT_PATCH_KEY)) {
+        try {
+          const response = await fetch(DB_URL, { cache: "no-store" });
+          if (response.ok) {
+            const seed = await response.json();
+            const existing = new Set((data.lessons || []).map((row) => row.id));
+            const additions = (seed.lessons || []).filter(
+              (row) => G10_CHAPTER_IDS.includes(row.id) && !existing.has(row.id)
+            );
+            if (additions.length) {
+              data.lessons = [...(data.lessons || []), ...additions];
+              localStorage.setItem(DB_KEY, JSON.stringify(data));
+            }
+            localStorage.setItem(CONTENT_PATCH_KEY, "1");
+          }
+        } catch (_) {
+          // Mất kết nối: dùng bản cache hiện có.
+        }
+      }
+      return data;
+    }
 
     const response = await fetch(DB_URL, { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     localStorage.setItem(DB_KEY, JSON.stringify(data));
+    localStorage.setItem(CONTENT_PATCH_KEY, "1");
     return data;
   }
 

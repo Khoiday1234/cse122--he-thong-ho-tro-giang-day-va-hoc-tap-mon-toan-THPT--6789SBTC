@@ -530,3 +530,50 @@
     color: #000;
   }
 }
+
+/* ---------- Trang chủ tách riêng: thu gọn header landing trên màn hình nhỏ ---------- */
+@media (max-width: 640px) {
+  .landing-header .app-header__inner {
+    min-height: 60px;
+    gap: var(--space-2);
+  }
+
+  .landing-header .btn--sm {
+    padding-inline: var(--space-3);
+  }
+
+  .landing-main .hero {
+    padding-block: var(--space-6);
+  }
+}
+
+@media (max-width: 560px) {
+  .landing-header .brand__text {
+    display: none;
+  }
+
+  .landing-header .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .landing-logout {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .landing-logout span {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .landing-header .app-header__inner {
+    gap: var(--space-1);
+  }
+
+  .landing-enter .svg-icon {
+    display: none;
+  }
+}

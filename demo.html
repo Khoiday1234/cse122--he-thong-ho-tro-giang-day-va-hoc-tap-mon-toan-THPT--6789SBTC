@@ -3730,6 +3730,10 @@ body[data-page="quiz"] {
   border-left: 1px solid var(--color-border);
 }
 
+.exam-tree > li + li {
+  margin-top: var(--space-2);
+}
+
 .exam-tree__item {
   display: flex;
   align-items: center;
@@ -3830,6 +3834,11 @@ body[data-page="quiz"] {
   font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+
+.exam-paper[data-category="thpt"] .exam-paper__tag {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
 }
 
 .exam-paper__title {
@@ -4331,6 +4340,90 @@ body[data-page="quiz"] {
   .geo__canvas-wrap {
     padding: var(--space-2);
   }
+}
+
+/* ---------- 33. Trang chủ tách riêng: landing page không có thanh bên ---------- */
+.landing-header .header-actions {
+  margin-left: auto;
+}
+
+.landing-header .btn--sm {
+  min-height: 40px;
+}
+
+.landing-header .svg-icon,
+.landing-enter .svg-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.landing-main {
+  display: block;
+}
+
+.landing-main .hero {
+  padding-block: var(--space-8);
+}
+
+.landing-main .hero__inner {
+  gap: var(--space-8);
+}
+
+.landing-main .hero__title {
+  font-size: clamp(2.15rem, 4.4vw, 3.1rem);
+  line-height: 1.12;
+}
+
+.landing-main .hero__panel {
+  padding: var(--space-5);
+}
+
+.hero__panel-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: var(--space-3);
+}
+
+.hero__panel-bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+}
+
+.hero__panel-bar span:nth-child(1) {
+  background: color-mix(in srgb, var(--color-accent) 70%, var(--color-surface));
+}
+
+.hero__panel-bar span:nth-child(2) {
+  background: color-mix(in srgb, var(--color-primary) 55%, var(--color-surface));
+}
+
+.hero__panel-bar span:nth-child(3) {
+  background: color-mix(in srgb, var(--color-text-muted) 35%, var(--color-surface));
+}
+
+/* ---------- 34. Trang bài học: nội dung bài học khi mở theo ?id= ---------- */
+.lesson-content {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.lesson-content__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lesson-content__title {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-lg);
+}
+
+.lesson-content .prose h2 {
+  margin-top: 0;
 }
   </style>
   <style>
@@ -4866,6 +4959,53 @@ body[data-page="quiz"] {
     color: #000;
   }
 }
+
+/* ---------- Trang chủ tách riêng: thu gọn header landing trên màn hình nhỏ ---------- */
+@media (max-width: 640px) {
+  .landing-header .app-header__inner {
+    min-height: 60px;
+    gap: var(--space-2);
+  }
+
+  .landing-header .btn--sm {
+    padding-inline: var(--space-3);
+  }
+
+  .landing-main .hero {
+    padding-block: var(--space-6);
+  }
+}
+
+@media (max-width: 560px) {
+  .landing-header .brand__text {
+    display: none;
+  }
+
+  .landing-header .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .landing-logout {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .landing-logout span {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .landing-header .app-header__inner {
+    gap: var(--space-1);
+  }
+
+  .landing-enter .svg-icon {
+    display: none;
+  }
+}
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4878,6 +5018,11 @@ body[data-page="quiz"] {
   "use strict";
 
   const DB_KEY = "edumath-db-v2";
+  const CONTENT_PATCH_KEY = "edumath-content-g10-v1";
+  const G10_CHAPTER_IDS = [
+    "l07", "l08", "l09", "l10", "l11", "l12", "l13",
+    "l14", "l15", "l16", "l17", "l18", "l19", "l20",
+  ];
   const SESSION_KEY = "edumath-session-v1";
   const LATENCY = 260; // mô phỏng độ trễ mạng để thấy trạng thái "đang tải"
 
@@ -4908,12 +5053,35 @@ body[data-page="quiz"] {
   // ---------- Nạp / lưu DB ----------
   async function loadDb() {
     const cached = localStorage.getItem(DB_KEY);
-    if (cached) return JSON.parse(cached);
+    if (cached) {
+      const data = JSON.parse(cached);
+      if (!localStorage.getItem(CONTENT_PATCH_KEY)) {
+        try {
+          const response = await fetch(DB_URL, { cache: "no-store" });
+          if (response.ok) {
+            const seed = await response.json();
+            const existing = new Set((data.lessons || []).map((row) => row.id));
+            const additions = (seed.lessons || []).filter(
+              (row) => G10_CHAPTER_IDS.includes(row.id) && !existing.has(row.id)
+            );
+            if (additions.length) {
+              data.lessons = [...(data.lessons || []), ...additions];
+              localStorage.setItem(DB_KEY, JSON.stringify(data));
+            }
+            localStorage.setItem(CONTENT_PATCH_KEY, "1");
+          }
+        } catch (_) {
+          // Mất kết nối: dùng bản cache hiện có.
+        }
+      }
+      return data;
+    }
 
     const response = await fetch(DB_URL, { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     localStorage.setItem(DB_KEY, JSON.stringify(data));
+    localStorage.setItem(CONTENT_PATCH_KEY, "1");
     return data;
   }
 
@@ -5267,6 +5435,13 @@ body[data-page="quiz"] {
       slot.append(LMS.el("a", { class: "btn btn--ghost btn--sm", href: `${base}login.html`, text: "Đăng nhập" }));
       return;
     }
+    if (document.body.dataset.page === "landing") {
+      const enter = LMS.el("a", { class: "btn btn--primary btn--sm landing-enter", href: session.home });
+      enter.innerHTML =
+        '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg><span>Vào trang của tôi</span>';
+      slot.append(enter);
+      return;
+    }
     const initial = session.name.trim().charAt(0).toUpperCase() || "?";
     const label = session.grade ? `${session.name} · Lớp ${session.grade}` : session.name;
     slot.append(
@@ -5275,6 +5450,18 @@ body[data-page="quiz"] {
         LMS.el("span", { text: label }),
       ])
     );
+  };
+
+  const renderLandingState = (session) => {
+    if (document.body.dataset.page !== "landing") return;
+    document.querySelectorAll("[data-guest-only]").forEach((node) => {
+      node.hidden = Boolean(session);
+    });
+    document.querySelectorAll("[data-auth-only]").forEach((node) => {
+      node.hidden = !session;
+    });
+    const enter = document.getElementById("hero-enter");
+    if (enter && session) enter.href = session.home;
   };
 
   const applyRoleVisibility = (session) => {
@@ -5302,6 +5489,7 @@ body[data-page="quiz"] {
     }
     applyRoleVisibility(session);
     renderAuthSlot(session);
+    renderLandingState(session);
 
     const year = document.getElementById("current-year");
     if (year) year.textContent = String(new Date().getFullYear());
@@ -5309,10 +5497,10 @@ body[data-page="quiz"] {
 })();
   </script>
 </head>
-<body data-root="root">
+<body data-root="root" data-page="landing">
   <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
 
-  <header class="app-header">
+  <header class="app-header landing-header">
     <div class="container app-header__inner">
       <a class="brand" href="index.html">
         <span class="brand__mark" aria-hidden="true">∑</span>
@@ -5322,17 +5510,14 @@ body[data-page="quiz"] {
         </span>
       </a>
 
-      <form class="header-search" role="search" action="pages/lessons.html" method="get">
-        <label class="visually-hidden" for="site-search">Tìm bài học, chủ đề hoặc dạng bài</label>
-        <svg class="header-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>
-        <input class="input header-search__input" id="site-search" name="q" type="search" placeholder="Tìm bài học, công thức…" autocomplete="off" />
-      </form>
-
       <div class="header-actions">
         <span id="nav-auth">
           <a class="btn btn--ghost btn--sm" href="pages/login.html">Đăng nhập</a>
         </span>
-        <button type="button" class="btn btn--ghost btn--sm" data-role="student,teacher,admin" data-logout>Đăng xuất</button>
+        <button type="button" class="btn btn--ghost btn--sm landing-logout" data-role="student,teacher,admin" data-logout aria-label="Đăng xuất">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></svg>
+          <span>Đăng xuất</span>
+        </button>
         <button type="button" id="theme-toggle" class="icon-btn theme-toggle" aria-label="Chuyển sang giao diện tối" aria-pressed="false">
           <svg class="theme-toggle__icon--light svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
           <svg class="theme-toggle__icon--dark svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
@@ -5341,54 +5526,7 @@ body[data-page="quiz"] {
     </div>
   </header>
 
-    <div class="app-shell">
-    <aside class="app-sidebar" aria-label="Điều hướng chính">
-      <nav class="app-nav">
-        <a class="nav-link app-nav__item" href="index.html">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg>
-          <span>Trang chủ</span>
-        </a>
-        <a class="nav-link app-nav__item" href="portal.html">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
-          <span>Cổng tri thức</span>
-        </a>
-        <a class="nav-link app-nav__item" data-role="student" href="pages/dashboard.html">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
-          <span>Hôm nay & Tiến độ</span>
-        </a>
-        <a class="nav-link app-nav__item" href="pages/lessons.html">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg>
-          <span>Bài học 10–12</span>
-        </a>
-        <a class="nav-link app-nav__item" href="pages/quiz.html">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
-          <span>Luyện trắc nghiệm</span>
-        </a>
-        <a class="nav-link app-nav__item" href="pages/exam-room.html">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M9 12h6M9 16h6" /></svg>
-          <span>Phòng luyện thi</span>
-        </a>
-        <a class="nav-link app-nav__item" href="pages/lesson-detail.html">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>
-          <span>Đồ thị & Flashcard</span>
-        </a>
-        <a class="nav-link app-nav__item" data-role="teacher,admin" href="pages/teacher.html">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
-          <span>Bảng giảng dạy</span>
-        </a>
-        <a class="nav-link app-nav__item" data-role="teacher,admin" href="pages/lesson-editor.html">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /><path d="M16 13H8M16 17H8M10 9H8" /></svg>
-          <span>Soạn bài học</span>
-        </a>
-        <a class="nav-link app-nav__item" data-role="admin" href="pages/admin.html">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" /></svg>
-          <span>Quản trị</span>
-        </a>
-      </nav>
-      <p class="app-sidebar__note">Học phần CSE122 · Nhóm 6789SBTC</p>
-    </aside>
-
-<main id="main">
+  <main id="main" class="landing-main">
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__inner">
@@ -5400,8 +5538,13 @@ body[data-page="quiz"] {
             Giáo viên giao bài, học sinh làm và xem lời giải ngay lập tức.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="pages/lessons.html">Khám phá bài học</a>
-            <a class="btn btn--ghost" href="pages/register.html">Tạo tài khoản miễn phí</a>
+            <a class="btn btn--primary" data-guest-only href="pages/lessons.html">Khám phá bài học</a>
+            <a class="btn btn--ghost" data-guest-only href="pages/register.html">Tạo tài khoản miễn phí</a>
+            <a class="btn btn--primary landing-enter" id="hero-enter" data-auth-only href="pages/dashboard.html" hidden>
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg>
+              <span>Vào trang của tôi</span>
+            </a>
+            <a class="btn btn--ghost" data-auth-only href="portal.html" hidden>Mở cổng tri thức</a>
           </div>
           <dl class="hero__stats">
             <div class="stat">
@@ -5419,7 +5562,8 @@ body[data-page="quiz"] {
           </dl>
         </div>
 
-        <aside class="hero__panel" aria-label="Xem trước flashcard công thức">
+        <aside class="hero__panel hero__panel--preview" aria-label="Xem trước flashcard công thức">
+          <div class="hero__panel-bar" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="hero__panel-head">
             <h2>Flashcard công thức</h2>
             <span class="badge">Đang học: Đạo hàm</span>
@@ -5448,7 +5592,7 @@ body[data-page="quiz"] {
           <article class="card">
             <span class="card__icon" aria-hidden="true">📘</span>
             <h3 class="card__title">Bài học có cấu trúc</h3>
-            <p class="card__text">Lý thuyết, ví dụ minh họa và bài tập áp dụng tách theo tab để dễ tra cứu.</p>
+            <p class="card__text">Bài học theo lớp, flashcard công thức và đồ thị mô phỏng tách theo tab để dễ tra cứu.</p>
             <a class="card__link" href="pages/lesson-detail.html">Xem chi tiết bài học →</a>
           </article>
           <article class="card">
@@ -5520,18 +5664,15 @@ body[data-page="quiz"] {
       <div class="container">
         <div class="cta">
           <h2 id="cta-title">Bắt đầu với ba bước</h2>
-          <p>Đăng ký tài khoản → chọn lớp và chủ đề → làm quiz đầu tiên để xác định mức hiện tại.</p>
+          <p>Chọn lớp và chủ đề → học bài kèm mô phỏng → làm quiz đầu tiên để xác định mức hiện tại.</p>
           <div class="hero__actions">
-            <a class="btn btn--ghost" href="pages/register.html">Đăng ký tài khoản</a>
+            <a class="btn btn--ghost" href="portal.html">Mở cổng tri thức</a>
             <a class="btn btn--ghost" href="pages/lessons.html">Xem danh sách bài học</a>
           </div>
         </div>
       </div>
     </section>
   </main>
-
-  </div>
-
 
   <footer class="site-footer">
     <div class="container">

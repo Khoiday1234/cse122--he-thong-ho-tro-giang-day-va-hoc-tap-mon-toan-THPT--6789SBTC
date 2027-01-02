@@ -119,6 +119,13 @@
       slot.append(LMS.el("a", { class: "btn btn--ghost btn--sm", href: `${base}login.html`, text: "Đăng nhập" }));
       return;
     }
+    if (document.body.dataset.page === "landing") {
+      const enter = LMS.el("a", { class: "btn btn--primary btn--sm landing-enter", href: session.home });
+      enter.innerHTML =
+        '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg><span>Vào trang của tôi</span>';
+      slot.append(enter);
+      return;
+    }
     const initial = session.name.trim().charAt(0).toUpperCase() || "?";
     const label = session.grade ? `${session.name} · Lớp ${session.grade}` : session.name;
     slot.append(
@@ -127,6 +134,18 @@
         LMS.el("span", { text: label }),
       ])
     );
+  };
+
+  const renderLandingState = (session) => {
+    if (document.body.dataset.page !== "landing") return;
+    document.querySelectorAll("[data-guest-only]").forEach((node) => {
+      node.hidden = Boolean(session);
+    });
+    document.querySelectorAll("[data-auth-only]").forEach((node) => {
+      node.hidden = !session;
+    });
+    const enter = document.getElementById("hero-enter");
+    if (enter && session) enter.href = session.home;
   };
 
   const applyRoleVisibility = (session) => {
@@ -154,6 +173,7 @@
     }
     applyRoleVisibility(session);
     renderAuthSlot(session);
+    renderLandingState(session);
 
     const year = document.getElementById("current-year");
     if (year) year.textContent = String(new Date().getFullYear());
