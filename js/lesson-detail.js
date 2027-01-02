@@ -1,5 +1,5 @@
 // EduMath LMS — logic trang chi tiết bài học (pages/lesson-detail.html)
-// Nạp bài học theo ?id=, dựng 5 tab nội dung, vẽ đồ thị Canvas tương tác và chạy mô phỏng từng bước.
+// Nạp bài học theo ?id=, dựng 3 tab nội dung, vẽ đồ thị Canvas tương tác và chạy mô phỏng từng bước.
 (() => {
   "use strict";
 
@@ -37,15 +37,6 @@
   // ---------- Tiện ích định dạng ----------
   const round2 = (n) => Math.round(Number(n) * 100) / 100;
   const fmtNum = (n) => String(round2(n)).replace("-", "−");
-
-  const norm = (s) =>
-    String(s)
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/đ/g, "d")
-      .replace(/\s+/g, " ")
-      .trim();
 
   function polyLabel(pairs) {
     const parts = [];
@@ -105,6 +96,7 @@
       showState("success");
       syncProgressButton();
       loadComments();
+      loadLessonCatalog();
     } catch (err) {
       showState("error", err?.message ? `Không tải được dữ liệu: ${err.message}` : undefined);
     }
@@ -140,123 +132,95 @@
       lesson.ownerName ? el("span", { class: "badge", text: `Giáo viên: ${lesson.ownerName}` }) : null
     );
 
-    renderTheory();
-    renderExamples();
-    renderExercises();
     renderFlashcards();
     renderGraph();
     renderSteps();
     setupTabs();
   }
 
-  // ---------- Tab 1: Lý thuyết ----------
-  function renderTheory() {
-    const body = $("theory-body");
-    body.textContent = "";
-    body.append(el("h2", { text: "Tóm tắt lý thuyết" }));
-    const paragraphs = Array.isArray(lesson.theory) ? lesson.theory : [];
-    if (!paragraphs.length) {
-      body.append(el("p", { text: "Bài học chưa có nội dung lý thuyết." }));
-    }
-    paragraphs.forEach((text) => body.append(el("p", { text })));
+  // ---------- Tab 1: Bài học (danh sách từ Cổng tri thức) ----------
+  const LESSON_THUMBS = {
+    l01: "x²",
+    l02: "Δ",
+    l03: "sin",
+    l04: "uₙ",
+    l05: "∫",
+    l06: "P(A)",
+  };
 
-    const box = $("theory-formula");
-    const featured = Array.isArray(lesson.formulas) ? lesson.formulas[0] : null;
-    box.hidden = !featured;
-    if (featured) {
-      box.textContent = "";
-      box.append(
-        el("strong", { text: "Công thức cần nhớ — " }),
-        el("span", { text: featured.front }),
-        el("br"),
-        el("span", { text: featured.back })
-      );
-    }
-  }
-
-  // ---------- Tab 2: Ví dụ minh hoạ ----------
-  function renderExamples() {
-    const body = $("examples-body");
+  function renderLessonRows(rows) {
+    const body = $("lessons-body");
+    if (!body) return;
     body.textContent = "";
-    const list = Array.isArray(lesson.examples) ? lesson.examples : [];
-    if (!list.length) {
-      body.append(el("p", { text: "Bài học chưa có ví dụ minh hoạ." }));
-      return;
-    }
-    list.forEach((example, i) => {
-      const solution = el("p", { class: "card__text", id: `example-solution-${i}`, hidden: true, text: example.solution });
-      const toggle = el("button", {
-        type: "button",
-        class: "btn btn--ghost btn--sm",
-        "aria-controls": `example-solution-${i}`,
-        "aria-expanded": "false",
-        text: "Xem lời giải",
-        onclick: () => {
-          solution.hidden = !solution.hidden;
-          toggle.setAttribute("aria-expanded", String(!solution.hidden));
-          toggle.textContent = solution.hidden ? "Xem lời giải" : "Ẩn lời giải";
-        },
-      });
-      body.append(
-        el("article", { class: "card card--static" }, [
-          el("h3", { class: "card__title", text: `Ví dụ ${i + 1}. ${example.title}` }),
-          el("p", { class: "card__text", text: example.problem }),
-          solution,
-          toggle,
-        ])
+    rows.forEach((row) => {
+      const href = `lesson-detail.html?id=${encodeURIComponent(row.id)}`;
+      const isCurrent = lesson && row.id === lesson.id;
+      const metaChildren = [
+        el("span", { text: `Lớp ${row.grade ?? "—"}` }),
+        el("span", { text: "·" }),
+        el("span", { text: row.topic || "Chung" }),
+        el("span", { text: "·" }),
+        el("span", { text: `${row.durationMin ?? "?"} phút` }),
+      ];
+      if (row.status !== "published") {
+        metaChildren.push(el("span", { text: "·" }), el("span", { class: "lesson-row__status", text: "Bản nháp" }));
+      }
+      metaChildren.push(
+        el("span", { text: "·" }),
+        el("a", { href, text: isCurrent ? "Đang học" : "Mở bài học" })
       );
+
+      const titleLink = el("a", { href, text: row.title });
+      if (isCurrent) titleLink.setAttribute("aria-current", "page");
+
+      const article = el("article", { class: `lesson-row${isCurrent ? " is-current" : ""}` }, [
+        el("a", {
+          class: "lesson-row__thumb",
+          href,
+          "aria-hidden": "true",
+          tabindex: "-1",
+          text: LESSON_THUMBS[row.id] || row.title.charAt(0).toUpperCase(),
+        }),
+        el("div", { class: "lesson-row__body" }, [
+          el("h3", { class: "lesson-row__title" }, [titleLink]),
+          el("p", { class: "lesson-row__excerpt", text: row.summary || row.title }),
+          el("p", { class: "lesson-row__meta" }, metaChildren),
+        ]),
+      ]);
+      body.append(article);
     });
   }
 
-  // ---------- Tab 3: Bài tập áp dụng ----------
-  function renderExercises() {
-    const body = $("exercises-body");
-    body.textContent = "";
-    const list = Array.isArray(lesson.exercises) ? lesson.exercises : [];
-    if (!list.length) {
-      body.append(el("p", { text: "Bài học chưa có bài tập áp dụng." }));
-      return;
+  async function loadLessonCatalog() {
+    const loading = $("lessons-loading");
+    const body = $("lessons-body");
+    const empty = $("lessons-empty");
+    if (!body) return;
+    try {
+      const rows = await LMSApi.list("lessons");
+      if (loading) loading.hidden = true;
+      if (!rows.length) {
+        body.hidden = true;
+        if (empty) empty.hidden = false;
+        return;
+      }
+      renderLessonRows(rows);
+      body.hidden = false;
+      if (empty) empty.hidden = true;
+    } catch {
+      if (loading) loading.hidden = true;
+      body.hidden = true;
+      if (empty) {
+        empty.hidden = false;
+        const title = empty.querySelector("h3");
+        const text = empty.querySelector("p:last-child");
+        if (title) title.textContent = "Không tải được danh sách bài học";
+        if (text) text.textContent = "Kiểm tra kết nối rồi tải lại trang.";
+      }
     }
-    list.forEach((exercise, i) => {
-      const input = el("input", {
-        class: "input",
-        id: `exercise-input-${i}`,
-        type: "text",
-        placeholder: "Nhập đáp án của em…",
-        "aria-label": `Đáp án cho bài tập ${i + 1}`,
-      });
-      const feedback = el("p", { class: "alert", hidden: true });
-      const check = () => {
-        const answerNorm = norm(exercise.answer);
-        const userNorm = norm(input.value);
-        const ok = userNorm.length >= 2 && (answerNorm.includes(userNorm) || userNorm.includes(answerNorm));
-        feedback.className = `alert ${ok ? "alert--success" : "alert--error"}`;
-        feedback.hidden = false;
-        feedback.textContent = ok
-          ? "Chính xác! Em trả lời đúng ý của đáp án."
-          : `Chưa đúng. Đáp án tham khảo: ${exercise.answer}`;
-      };
-      input.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          check();
-        }
-      });
-      body.append(
-        el("article", { class: "card card--static" }, [
-          el("h3", { class: "card__title", text: `Bài tập ${i + 1}` }),
-          el("p", { class: "card__text", text: exercise.question }),
-          el("div", { class: "field" }, [input]),
-          el("div", { class: "row" }, [
-            el("button", { type: "button", class: "btn btn--primary btn--sm", text: "Kiểm tra", onclick: check }),
-          ]),
-          feedback,
-        ])
-      );
-    });
   }
 
-  // ---------- Tab 4: Flashcard ----------
+  // ---------- Tab 2: Flashcard ----------
   function renderFlashcards() {
     cards = Array.isArray(lesson.formulas) ? lesson.formulas : [];
     cardIndex = 0;
@@ -303,7 +267,7 @@
     $("card-next").disabled = cardIndex === cards.length - 1;
   }
 
-  // ---------- Tab 5: Đồ thị (Canvas) ----------
+  // ---------- Tab 3: Đồ thị (Canvas) ----------
   const SLIDER_DEFS = {
     quadratic: [["a", "Hệ số a", -5, 5, 0.1], ["b", "Hệ số b", -10, 10, 0.1], ["c", "Hệ số c", -10, 10, 0.1]],
     cubic: [["a", "Hệ số a", -2, 2, 0.05], ["b", "Hệ số b", -5, 5, 0.1], ["c", "Hệ số c", -8, 8, 0.1], ["d", "Hệ số d", -8, 8, 0.1]],
@@ -580,6 +544,12 @@
         }
       });
     });
+    const hashTabs = { "#lessons": "tab-lessons", "#cards": "tab-cards", "#graph": "tab-graph" };
+    const targetId = hashTabs[location.hash];
+    if (targetId) {
+      const idx = tabs.findIndex((tab) => tab.id === targetId);
+      if (idx >= 0) selectTab(tabs, idx, false);
+    }
   }
 
   function selectTab(tabs, index, focus) {

@@ -2194,6 +2194,15 @@ code,
   font-size: var(--text-xs);
 }
 
+.lesson-row.is-current {
+  background: var(--color-primary-soft);
+}
+
+.lesson-row__status {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
 /* 22.7 Bảng xếp hạng có số thứ tự màu nhấn */
 .rank-list {
   display: grid;
@@ -4021,5 +4030,177 @@ body[data-page="quiz"] {
 
   .app-shell {
     padding-inline: 12px;
+  }
+}
+
+/* 32. Hình học không gian trực quan trong tab Đồ thị & mô phỏng */
+.geo {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.geo__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.geo__title {
+  margin: 0 0 4px;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.geo__hint {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.geo__groups {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.geo__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.geo__group-label {
+  flex: 0 0 118px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.geo__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.geo-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.geo-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.geo-chip:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.geo-chip.is-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text);
+  font-weight: 600;
+}
+
+.geo__canvas-wrap {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: var(--space-3);
+}
+
+.geo canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  cursor: grab;
+  touch-action: none;
+}
+
+.geo canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.geo canvas:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.geo__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.geo__stat {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  font-family: var(--font-math);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.geo__stat--wide {
+  flex: 1 1 100%;
+}
+
+.geo__stat-formula {
+  color: var(--color-text-muted);
+}
+
+.geo__stat-value {
+  font-weight: 700;
+  color: var(--color-primary-text);
+}
+
+.geo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-4);
+}
+
+.geo__controls .field {
+  flex: 1 1 150px;
+  min-width: 140px;
+}
+
+@media (max-width: 640px) {
+  .geo__group-label {
+    flex-basis: 100%;
+  }
+
+  .geo__canvas-wrap {
+    padding: var(--space-2);
   }
 }

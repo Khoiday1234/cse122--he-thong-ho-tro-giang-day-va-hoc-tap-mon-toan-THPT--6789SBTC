@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Chi tiết bài học Toán phổ thông trên EduMath LMS: lý thuyết, ví dụ minh hoạ, bài tập áp dụng, flashcard công thức và đồ thị tương tác theo từng bước." />
+  <meta name="description" content="Chi tiết bài học Toán phổ thông trên EduMath LMS: danh sách bài học, flashcard công thức, đồ thị tương tác và hình học không gian trực quan." />
   <title>Chi tiết bài học — EduMath LMS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/reset.css" />
@@ -12,6 +12,7 @@
   <script src="../js/api.js" defer></script>
   <script src="../js/main.js" defer></script>
   <script src="../js/lesson-detail.js" defer></script>
+  <script src="../js/geometry-visual.js" defer></script>
   <script src="../js/search-suggest.js" defer></script>
 </head>
 <body data-page="lesson-detail">
@@ -140,24 +141,23 @@
     <!-- Trạng thái: thành công -->
     <div id="state-success" hidden>
       <div class="tabs" role="tablist" aria-label="Các phần của bài học">
-        <button type="button" class="tab" id="tab-theory" role="tab" aria-selected="true" aria-controls="panel-theory">Lý thuyết</button>
-        <button type="button" class="tab" id="tab-examples" role="tab" aria-selected="false" aria-controls="panel-examples" tabindex="-1">Ví dụ minh hoạ</button>
-        <button type="button" class="tab" id="tab-exercises" role="tab" aria-selected="false" aria-controls="panel-exercises" tabindex="-1">Bài tập áp dụng</button>
+        <button type="button" class="tab" id="tab-lessons" role="tab" aria-selected="true" aria-controls="panel-lessons">Bài học</button>
         <button type="button" class="tab" id="tab-cards" role="tab" aria-selected="false" aria-controls="panel-cards" tabindex="-1">Flashcard</button>
         <button type="button" class="tab" id="tab-graph" role="tab" aria-selected="false" aria-controls="panel-graph" tabindex="-1">Đồ thị &amp; mô phỏng</button>
       </div>
 
-      <section class="tabpanel" id="panel-theory" role="tabpanel" tabindex="0" aria-labelledby="tab-theory">
-        <div class="prose" id="theory-body"></div>
-        <div class="formula" id="theory-formula" hidden></div>
-      </section>
-
-      <section class="tabpanel" id="panel-examples" role="tabpanel" tabindex="0" aria-labelledby="tab-examples" hidden>
-        <div class="stack" id="examples-body"></div>
-      </section>
-
-      <section class="tabpanel" id="panel-exercises" role="tabpanel" tabindex="0" aria-labelledby="tab-exercises" hidden>
-        <div class="stack" id="exercises-body"></div>
+      <section class="tabpanel" id="panel-lessons" role="tabpanel" tabindex="0" aria-labelledby="tab-lessons">
+        <div id="lessons-loading">
+          <div class="skeleton skeleton--card"></div>
+          <div class="skeleton skeleton--line"></div>
+          <div class="skeleton skeleton--line"></div>
+        </div>
+        <div class="lesson-list" id="lessons-body" aria-label="Danh sách bài học" hidden></div>
+        <div class="empty-state" id="lessons-empty" hidden>
+          <p class="empty-state__icon" aria-hidden="true">📚</p>
+          <h3>Chưa có bài học nào</h3>
+          <p>Hệ thống chưa có bài học để hiển thị.</p>
+        </div>
       </section>
 
       <section class="tabpanel" id="panel-cards" role="tabpanel" tabindex="0" aria-labelledby="tab-cards" hidden>
@@ -194,6 +194,31 @@
           <h3>Chưa có đồ thị</h3>
           <p>Bài học này chưa được gắn đồ thị tương tác.</p>
         </div>
+
+        <section class="geo" id="geo-block" aria-labelledby="geo-title">
+          <header class="geo__head">
+            <div>
+              <h2 class="geo__title" id="geo-title">Hình học không gian trực quan</h2>
+              <p class="geo__hint">Chọn khối hoặc dạng tọa độ Oxyz, kéo thanh trượt để thay đổi kích thước. Kéo chuột trên hình (hoặc dùng phím mũi tên) để xoay góc nhìn.</p>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="geo-reset-view">Góc nhìn mặc định</button>
+          </header>
+          <div class="geo__groups">
+            <div class="geo__group">
+              <span class="geo__group-label">Khối cơ bản</span>
+              <div class="geo__chips" id="geo-chips-solid" role="group" aria-label="Khối hình học cơ bản"></div>
+            </div>
+            <div class="geo__group">
+              <span class="geo__group-label">Tọa độ Oxyz</span>
+              <div class="geo__chips" id="geo-chips-oxyz" role="group" aria-label="Hình học tọa độ Oxyz"></div>
+            </div>
+          </div>
+          <div class="geo__canvas-wrap">
+            <canvas id="geo-canvas" width="800" height="450" role="img" tabindex="0" aria-label="Hình minh họa hình học không gian tương tác"></canvas>
+          </div>
+          <div class="geo__stats" id="geo-stats" role="status" aria-live="polite"></div>
+          <div class="geo__controls" id="geo-controls"></div>
+        </section>
       </section>
 
       <!-- Hỏi đáp & bình luận bài học -->
